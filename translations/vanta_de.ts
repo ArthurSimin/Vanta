@@ -344,13 +344,13 @@
     </message>
     <message>
         <location filename="../src/core/LaunchPlan.cpp" line="322"/>
-        <location filename="../src/core/LaunchPlan.cpp" line="693"/>
+        <location filename="../src/core/LaunchPlan.cpp" line="698"/>
         <source>Wine was not found.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/core/LaunchPlan.cpp" line="344"/>
-        <location filename="../src/core/LaunchPlan.cpp" line="668"/>
+        <location filename="../src/core/LaunchPlan.cpp" line="673"/>
         <source>Proton was not found.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -390,17 +390,17 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/LaunchPlan.cpp" line="592"/>
+        <location filename="../src/core/LaunchPlan.cpp" line="597"/>
         <source>The wrapper command was not found: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/LaunchPlan.cpp" line="642"/>
+        <location filename="../src/core/LaunchPlan.cpp" line="647"/>
         <source>Installing software in a prefix needs a Wine or Proton game.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/LaunchPlan.cpp" line="648"/>
+        <location filename="../src/core/LaunchPlan.cpp" line="653"/>
         <source>The installer is missing: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -823,19 +823,19 @@
     </message>
     <message>
         <location filename="../src/core/RunnerInstaller.cpp" line="659"/>
-        <location filename="../src/core/UmuInstaller.cpp" line="88"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="90"/>
         <source>Could not reach GitHub: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/core/RunnerInstaller.cpp" line="664"/>
-        <location filename="../src/core/UmuInstaller.cpp" line="93"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="95"/>
         <source>GitHub returned HTTP %1 while looking up the latest release.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/core/RunnerInstaller.cpp" line="672"/>
-        <location filename="../src/core/UmuInstaller.cpp" line="101"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="103"/>
         <source>GitHub returned an unreadable release description: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -881,19 +881,19 @@
     </message>
     <message>
         <location filename="../src/core/RunnerInstaller.cpp" line="764"/>
-        <location filename="../src/core/UmuInstaller.cpp" line="162"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="191"/>
         <source>The download failed: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/core/RunnerInstaller.cpp" line="768"/>
-        <location filename="../src/core/UmuInstaller.cpp" line="166"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="195"/>
         <source>The download server returned HTTP %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/core/RunnerInstaller.cpp" line="773"/>
-        <location filename="../src/core/UmuInstaller.cpp" line="171"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="200"/>
         <source>The downloaded archive is empty.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -904,19 +904,19 @@
     </message>
     <message>
         <location filename="../src/core/RunnerInstaller.cpp" line="788"/>
-        <location filename="../src/core/UmuInstaller.cpp" line="181"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="210"/>
         <source>The tar command was not found; the downloaded archive cannot be extracted.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/core/RunnerInstaller.cpp" line="800"/>
-        <location filename="../src/core/UmuInstaller.cpp" line="193"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="227"/>
         <source>The downloaded archive could not be read.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/core/RunnerInstaller.cpp" line="810"/>
-        <location filename="../src/core/UmuInstaller.cpp" line="203"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="266"/>
         <source>The downloaded archive contains a path outside its own folder: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -932,6 +932,8 @@
     </message>
     <message>
         <location filename="../src/core/RunnerInstaller.cpp" line="848"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="241"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="308"/>
         <source>The tar command could not be started.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2007,8 +2009,8 @@ Alternatively install the portable Wine build from this dialog.</source>
         <location filename="../src/ui/AddEditDialog.cpp" line="420"/>
         <location filename="../src/ui/SettingsDialog.cpp" line="348"/>
         <location filename="../src/ui/UmuInstallDialog.cpp" line="15"/>
-        <location filename="../src/ui/UmuInstallDialog.cpp" line="79"/>
-        <location filename="../src/ui/UmuInstallDialog.cpp" line="105"/>
+        <location filename="../src/ui/UmuInstallDialog.cpp" line="86"/>
+        <location filename="../src/ui/UmuInstallDialog.cpp" line="112"/>
         <source>Install umu-launcher</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4851,12 +4853,17 @@ Scan cache: %3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="658"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="640"/>
+        <source>Vanta&apos;s own copy is installed, but a system umu-run takes precedence.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/SettingsDialog.cpp" line="662"/>
         <source>Detected Wine builds: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="659"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="663"/>
         <source>Detected Proton builds: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5404,158 +5411,187 @@ Continue only if you want to change the loader version.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuFixLookup.cpp" line="33"/>
+        <location filename="../src/core/UmuFixLookup.cpp" line="34"/>
         <source>The game has no numeric Steam app id, so the umu fix index cannot be checked.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuFixLookup.cpp" line="54"/>
+        <location filename="../src/core/UmuFixLookup.cpp" line="55"/>
         <source>The umu fix index could not be reached.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuFixLookup.cpp" line="66"/>
+        <location filename="../src/core/UmuFixLookup.cpp" line="67"/>
         <source>The umu fix index answered with HTTP status %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="66"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="68"/>
         <source>Checking GitHub for the latest umu-launcher release…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="111"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="113"/>
         <source>The latest umu-launcher release does not publish a zipapp archive.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="118"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="120"/>
         <source>Could not create a temporary folder for the download.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="123"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="125"/>
         <source>Downloading umu-launcher…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="135"/>
-        <source>Could not write the download to %1.</source>
+        <location filename="../src/core/UmuInstaller.cpp" line="138"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="187"/>
+        <source>Could not write the download to %1: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="185"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="214"/>
         <source>Extracting umu-launcher…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="209"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="278"/>
         <source>The downloaded archive does not contain the umu-run entry point.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="222"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="283"/>
+        <source>The umu-run entry point in the downloaded archive is not a regular file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/UmuInstaller.cpp" line="300"/>
         <source>The archive could not be extracted: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="239"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="321"/>
         <source>The extracted umu-run entry point is missing or is not a regular file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="246"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="328"/>
         <source>Checking that umu-launcher starts…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="263"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="345"/>
         <source>The downloaded umu-launcher did not start: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="264"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="346"/>
         <source>no output</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="274"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="356"/>
         <source>Installed %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="284"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="362"/>
+        <source>The downloaded umu-launcher could not be started. The temporary folder may not allow running programs.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/UmuInstaller.cpp" line="374"/>
         <source>Could not create the umu-launcher folder: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="294"/>
-        <source>Could not copy umu-run into %1.</source>
+        <location filename="../src/core/UmuInstaller.cpp" line="385"/>
+        <source>Another Vanta window is installing umu-launcher. Try again when it finishes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="305"/>
-        <source>Could not move umu-run into place at %1.</source>
+        <location filename="../src/core/UmuInstaller.cpp" line="392"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="411"/>
+        <source>Could not read the downloaded umu-run: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="318"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="402"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="419"/>
+        <source>Could not write umu-run into %1: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/UmuInstaller.cpp" line="431"/>
+        <source>Could not move umu-run into place at %1: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/UmuInstaller.cpp" line="454"/>
+        <source>Another Vanta window is using umu-launcher. Try again in a moment.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/UmuInstaller.cpp" line="458"/>
         <source>Could not remove %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="322"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="445"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="463"/>
         <source>umu-launcher was removed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/UmuInstallDialog.cpp" line="45"/>
+        <location filename="../src/ui/UmuInstallDialog.cpp" line="47"/>
         <source>umu-launcher is not installed. Vanta can install it for you without root access.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/UmuInstallDialog.cpp" line="46"/>
+        <location filename="../src/ui/UmuInstallDialog.cpp" line="48"/>
         <source>%1 is set to run through umu-launcher, which is not installed. Vanta can install it for you without root access.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/UmuInstallDialog.cpp" line="53"/>
+        <location filename="../src/ui/UmuInstallDialog.cpp" line="55"/>
         <source>Checking whether this game has an entry in the umu fix database…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/UmuInstallDialog.cpp" line="64"/>
+        <location filename="../src/ui/UmuInstallDialog.cpp" line="70"/>
         <source>The umu fix database lists workarounds umu applies while the game starts. An entry is not a promise that the game will work.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/UmuInstallDialog.cpp" line="73"/>
-        <location filename="../src/ui/UmuInstallDialog.cpp" line="102"/>
+        <location filename="../src/ui/UmuInstallDialog.cpp" line="80"/>
+        <location filename="../src/ui/UmuInstallDialog.cpp" line="109"/>
         <source>Not now</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/UmuInstallDialog.cpp" line="102"/>
+        <location filename="../src/ui/UmuInstallDialog.cpp" line="109"/>
         <source>Cancel install</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/UmuInstallDialog.cpp" line="122"/>
+        <location filename="../src/ui/UmuInstallDialog.cpp" line="132"/>
         <source>This game has an entry in the umu fix database.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/UmuInstallDialog.cpp" line="124"/>
+        <location filename="../src/ui/UmuInstallDialog.cpp" line="134"/>
         <source>The umu fix database could not be checked, so no fix entry was confirmed for this game.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/UmuInstallDialog.cpp" line="126"/>
+        <location filename="../src/ui/UmuInstallDialog.cpp" line="136"/>
         <source>No fix entry was confirmed for this game, so umu-launcher may not change how it runs.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/UmuInstallDialog.cpp" line="141"/>
+        <location filename="../src/ui/UmuInstallDialog.cpp" line="151"/>
         <source>Try again</source>
         <translation type="unfinished"></translation>
     </message>

@@ -1108,7 +1108,7 @@ void AddEditDialog::validateAndAccept()
     QMap<QString, QString> environment;
     QString environmentError;
     if (!UiHelp::parseEnvironment(m_environmentEdit->toPlainText(), &environment, &environmentError)) {
-        showError(environmentError, 3);
+        showError(environmentError, 4);
         return;
     }
     for (auto it = environment.constBegin(); it != environment.constEnd(); ++it) {

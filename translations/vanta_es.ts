@@ -346,13 +346,13 @@
     </message>
     <message>
         <location filename="../src/core/LaunchPlan.cpp" line="322"/>
-        <location filename="../src/core/LaunchPlan.cpp" line="698"/>
+        <location filename="../src/core/LaunchPlan.cpp" line="704"/>
         <source>Wine was not found.</source>
         <translation>No se encontró Wine.</translation>
     </message>
     <message>
         <location filename="../src/core/LaunchPlan.cpp" line="344"/>
-        <location filename="../src/core/LaunchPlan.cpp" line="673"/>
+        <location filename="../src/core/LaunchPlan.cpp" line="679"/>
         <source>Proton was not found.</source>
         <translation>No se encontró Proton.</translation>
     </message>
@@ -392,17 +392,17 @@
         <translation>No se pudo componer el comando de inicio.</translation>
     </message>
     <message>
-        <location filename="../src/core/LaunchPlan.cpp" line="597"/>
+        <location filename="../src/core/LaunchPlan.cpp" line="603"/>
         <source>The wrapper command was not found: %1</source>
         <translation>No se encontró el comando envoltorio: %1</translation>
     </message>
     <message>
-        <location filename="../src/core/LaunchPlan.cpp" line="647"/>
+        <location filename="../src/core/LaunchPlan.cpp" line="653"/>
         <source>Installing software in a prefix needs a Wine or Proton game.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/LaunchPlan.cpp" line="653"/>
+        <location filename="../src/core/LaunchPlan.cpp" line="659"/>
         <source>The installer is missing: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -827,19 +827,19 @@
     </message>
     <message>
         <location filename="../src/core/RunnerInstaller.cpp" line="659"/>
-        <location filename="../src/core/UmuInstaller.cpp" line="90"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="92"/>
         <source>Could not reach GitHub: %1</source>
         <translation>No se pudo conectar con GitHub: %1</translation>
     </message>
     <message>
         <location filename="../src/core/RunnerInstaller.cpp" line="664"/>
-        <location filename="../src/core/UmuInstaller.cpp" line="95"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="97"/>
         <source>GitHub returned HTTP %1 while looking up the latest release.</source>
         <translation>GitHub devolvió HTTP %1 al buscar la última versión.</translation>
     </message>
     <message>
         <location filename="../src/core/RunnerInstaller.cpp" line="672"/>
-        <location filename="../src/core/UmuInstaller.cpp" line="103"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="105"/>
         <source>GitHub returned an unreadable release description: %1</source>
         <translation>GitHub devolvió una descripción de versión ilegible: %1</translation>
     </message>
@@ -885,19 +885,19 @@
     </message>
     <message>
         <location filename="../src/core/RunnerInstaller.cpp" line="764"/>
-        <location filename="../src/core/UmuInstaller.cpp" line="191"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="208"/>
         <source>The download failed: %1</source>
         <translation>La descarga falló: %1</translation>
     </message>
     <message>
         <location filename="../src/core/RunnerInstaller.cpp" line="768"/>
-        <location filename="../src/core/UmuInstaller.cpp" line="195"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="212"/>
         <source>The download server returned HTTP %1.</source>
         <translation>El servidor de descargas devolvió HTTP %1.</translation>
     </message>
     <message>
         <location filename="../src/core/RunnerInstaller.cpp" line="773"/>
-        <location filename="../src/core/UmuInstaller.cpp" line="200"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="217"/>
         <source>The downloaded archive is empty.</source>
         <translation>El archivo descargado está vacío.</translation>
     </message>
@@ -908,19 +908,19 @@
     </message>
     <message>
         <location filename="../src/core/RunnerInstaller.cpp" line="788"/>
-        <location filename="../src/core/UmuInstaller.cpp" line="210"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="227"/>
         <source>The tar command was not found; the downloaded archive cannot be extracted.</source>
         <translation>No se encontró el comando tar; el archivo descargado no se puede extraer.</translation>
     </message>
     <message>
         <location filename="../src/core/RunnerInstaller.cpp" line="800"/>
-        <location filename="../src/core/UmuInstaller.cpp" line="227"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="244"/>
         <source>The downloaded archive could not be read.</source>
         <translation>No se pudo leer el archivo descargado.</translation>
     </message>
     <message>
         <location filename="../src/core/RunnerInstaller.cpp" line="810"/>
-        <location filename="../src/core/UmuInstaller.cpp" line="266"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="294"/>
         <source>The downloaded archive contains a path outside its own folder: %1</source>
         <translation>El archivo descargado contiene una ruta fuera de su propia carpeta: %1</translation>
     </message>
@@ -936,8 +936,8 @@
     </message>
     <message>
         <location filename="../src/core/RunnerInstaller.cpp" line="848"/>
-        <location filename="../src/core/UmuInstaller.cpp" line="241"/>
-        <location filename="../src/core/UmuInstaller.cpp" line="308"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="258"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="336"/>
         <source>The tar command could not be started.</source>
         <translation>No se pudo iniciar el comando tar.</translation>
     </message>
@@ -2023,8 +2023,8 @@ También puede instalar la versión portátil de Wine desde este diálogo.</tran
         <location filename="../src/ui/AddEditDialog.cpp" line="420"/>
         <location filename="../src/ui/SettingsDialog.cpp" line="348"/>
         <location filename="../src/ui/UmuInstallDialog.cpp" line="15"/>
-        <location filename="../src/ui/UmuInstallDialog.cpp" line="86"/>
-        <location filename="../src/ui/UmuInstallDialog.cpp" line="112"/>
+        <location filename="../src/ui/UmuInstallDialog.cpp" line="95"/>
+        <location filename="../src/ui/UmuInstallDialog.cpp" line="121"/>
         <source>Install umu-launcher</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3231,7 +3231,7 @@ Este juego se está ejecutando.</translation>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="479"/>
         <location filename="../src/ui/MainWindow.cpp" line="485"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1921"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1925"/>
         <source>Launch failed</source>
         <translation>Falló el inicio</translation>
     </message>
@@ -3655,116 +3655,116 @@ El registro de inicio contiene el comando completo y cualquier salida del proces
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="1703"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1748"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1772"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1752"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1776"/>
         <source>Launch cancelled.</source>
         <translation>Inicio cancelado.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1724"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1728"/>
         <source>Launching without umu-launcher.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1752"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1756"/>
         <source>Launching without Steam. Online play will not work.</source>
         <translation>Iniciando sin Steam. El juego en línea no funcionará.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1784"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1788"/>
         <source>Starting Steam…</source>
         <translation>Iniciando Steam...</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1786"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1790"/>
         <source>Vanta will launch the game once Steam is running and signed in.</source>
         <translation>Vanta iniciará el juego cuando Steam esté en ejecución y con la sesión iniciada.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1816"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1858"/>
-        <location filename="../src/ui/MainWindow.cpp" line="2059"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1820"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1862"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2063"/>
         <source>The game is no longer in the library.</source>
         <translation>El juego ya no está en la biblioteca.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1824"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1828"/>
         <source>Steam is not running. Online features will not work for this session.</source>
         <translation>Steam no está en ejecución. Las funciones en línea no funcionarán en esta sesión.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1828"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1832"/>
         <source>Applying OnlineFix configuration…</source>
         <translation>Aplicando la configuración de OnlineFix...</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1833"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1837"/>
         <source>Wrote: %1</source>
         <translation>Escrito: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1835"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1839"/>
         <source>Backup: %1</source>
         <translation>Copia de seguridad: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1837"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1841"/>
         <source>Error: %1</source>
         <translation>Error: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1840"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1844"/>
         <source>The OnlineFix configuration could not be updated.</source>
         <translation>No se pudo actualizar la configuración de OnlineFix.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1842"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1846"/>
         <source>OnlineFix configuration failed. The launch was stopped before starting the game.</source>
         <translation>La configuración de OnlineFix falló. El inicio se detuvo antes de arrancar el juego.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1873"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1877"/>
         <source>The launch plan could not be built.</source>
         <translation>No se pudo construir el plan de inicio.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1878"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1882"/>
         <source>Starting the game…</source>
         <translation>Iniciando el juego...</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1888"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1892"/>
         <source>The game could not be started.</source>
         <translation>No se pudo iniciar el juego.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1959"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1963"/>
         <source>Game stopped.</source>
         <translation>Juego detenido.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1963"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1967"/>
         <source>The game</source>
         <translation>El juego</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1964"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1968"/>
         <source>The game exited unexpectedly (code %1).</source>
         <translation>El juego se cerró inesperadamente (código %1).</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1981"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1988"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1985"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1992"/>
         <source>Game exited unexpectedly</source>
         <translation>El juego se cerró inesperadamente</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1982"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1986"/>
         <source>%1 exited with code %2. Diagnostics from the launch are below.</source>
         <translation>%1 se cerró con el código %2. Los diagnósticos del inicio aparecen a continuación.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1989"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1993"/>
         <source>%1 exited with code %2. Vanta saved the launch log, including everything the runner printed, so you can see what happened.
 
 Open the log now?</source>
@@ -3773,17 +3773,17 @@ Open the log now?</source>
 ¿Abrir el registro ahora?</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1997"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2001"/>
         <source>Game closed.</source>
         <translation>Juego cerrado.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2013"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2017"/>
         <source>%1 (the output points at this)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2018"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2022"/>
         <source>Vanta read the output of the failed launch and it points at software the game&apos;s prefix is missing. The game&apos;s folder ships installers that can add it:
 
 %1
@@ -3792,102 +3792,102 @@ Run them in the game&apos;s prefix now?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2043"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2047"/>
         <source>At least one installer did not finish. What each installer printed is above; Vanta cannot tell whether the game starts now.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2017"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2021"/>
         <source>Missing software</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2046"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2050"/>
         <source>The installers finished. Try launching the game again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2048"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2052"/>
         <source>The installers did not all finish.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2049"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2053"/>
         <source>The installers finished.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2077"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2081"/>
         <source>Installation cancelled.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2090"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2094"/>
         <source>Installing %1...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2097"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2101"/>
         <source>Running %1 in the game&apos;s prefix. This can take a few minutes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2161"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2165"/>
         <source>Added to favorites.</source>
         <translation>Añadido a favoritos.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2161"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2165"/>
         <source>Removed from favorites.</source>
         <translation>Quitado de favoritos.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2172"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2176"/>
         <source>Remove game</source>
         <translation>Quitar juego</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2173"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2177"/>
         <source>Remove %1 from the library?</source>
         <translation>¿Quitar %1 de la biblioteca?</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2174"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2178"/>
         <source>Game files are not touched. Only the library entry and its cached scan result are removed.</source>
         <translation>No se tocan los archivos del juego. Solo se eliminan la entrada de la biblioteca y su resultado de análisis en caché.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2185"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2189"/>
         <source>The game could not be removed from the library.</source>
         <translation>No se pudo quitar el juego de la biblioteca.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2190"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2194"/>
         <source>Removed %1.</source>
         <translation>Se quitó %1.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2213"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2217"/>
         <source>This game has no configured Wine prefix.</source>
         <translation>Este juego no tiene un prefijo de Wine configurado.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2217"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2221"/>
         <source>The prefix folder does not exist yet and could not be created.</source>
         <translation>La carpeta del prefijo aún no existe y no se pudo crear.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2226"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2230"/>
         <source>The folder no longer exists: %1</source>
         <translation>La carpeta ya no existe: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2237"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2241"/>
         <source>Quit Vanta</source>
         <translation>Salir de Vanta</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/MainWindow.cpp" line="2238"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2242"/>
         <source>%n game(s) still running. Quit anyway?</source>
         <translation>
             <numerusform>%n juego todavía en ejecución. ¿Salir de todos modos?</numerusform>
@@ -3895,7 +3895,7 @@ Run them in the game&apos;s prefix now?</source>
         </translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2239"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2243"/>
         <source>Running games will be stopped.</source>
         <translation>Los juegos en ejecución se detendrán.</translation>
     </message>
@@ -5398,7 +5398,7 @@ Continúa solo si quieres cambiar la versión del cargador.</translation>
         <translation>Estás usando %1. La actualización se instala a través del gestor de paquetes de tu distribución, por lo que Vanta solo abre la página de la versión.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2009"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2013"/>
         <location filename="../src/ui/UpdateBanner.cpp" line="119"/>
         <source>%1 — %2</source>
         <translation>%1 — %2</translation>
@@ -5444,136 +5444,172 @@ Continúa solo si quieres cambiar la versión del cargador.</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuFixLookup.cpp" line="34"/>
+        <location filename="../src/core/UmuFixLookup.cpp" line="36"/>
         <source>The game has no numeric Steam app id, so the umu fix index cannot be checked.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuFixLookup.cpp" line="55"/>
+        <location filename="../src/core/UmuFixLookup.cpp" line="57"/>
         <source>The umu fix index could not be reached.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuFixLookup.cpp" line="67"/>
+        <location filename="../src/core/UmuFixLookup.cpp" line="69"/>
         <source>The umu fix index answered with HTTP status %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="68"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="70"/>
         <source>Checking GitHub for the latest umu-launcher release…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="113"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="115"/>
         <source>The latest umu-launcher release does not publish a zipapp archive.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="120"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="121"/>
         <source>Could not create a temporary folder for the download.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="125"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="126"/>
         <source>Downloading umu-launcher…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="138"/>
-        <location filename="../src/core/UmuInstaller.cpp" line="187"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="139"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="204"/>
         <source>Could not write the download to %1: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="214"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="154"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="173"/>
+        <source>The download is larger than expected.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/UmuInstaller.cpp" line="231"/>
         <source>Extracting umu-launcher…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="278"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="265"/>
+        <source>Reading the downloaded archive timed out.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/UmuInstaller.cpp" line="306"/>
         <source>The downloaded archive does not contain the umu-run entry point.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="283"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="311"/>
         <source>The umu-run entry point in the downloaded archive is not a regular file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="300"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="328"/>
         <source>The archive could not be extracted: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="321"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="342"/>
+        <source>Extracting the downloaded archive timed out.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/UmuInstaller.cpp" line="353"/>
         <source>The extracted umu-run entry point is missing or is not a regular file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="328"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="360"/>
         <source>Checking that umu-launcher starts…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="345"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="377"/>
         <source>The downloaded umu-launcher did not start: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="346"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="378"/>
         <source>no output</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="356"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="388"/>
         <source>Installed %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="362"/>
-        <source>The downloaded umu-launcher could not be started. The temporary folder may not allow running programs.</source>
+        <location filename="../src/core/UmuInstaller.cpp" line="394"/>
+        <source>The downloaded umu-launcher could not be started. It needs python3 and a temporary folder that allows running programs.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="374"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="401"/>
+        <source>Checking the downloaded umu-launcher timed out.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/UmuInstaller.cpp" line="506"/>
+        <source>umu-run was removed, but the folder %1 could not be deleted.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/UmuInstaller.cpp" line="410"/>
         <source>Could not create the umu-launcher folder: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="385"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="421"/>
         <source>Another Vanta window is installing umu-launcher. Try again when it finishes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="392"/>
-        <location filename="../src/core/UmuInstaller.cpp" line="411"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="428"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="447"/>
         <source>Could not read the downloaded umu-run: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="402"/>
-        <location filename="../src/core/UmuInstaller.cpp" line="419"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="438"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="455"/>
         <source>Could not write umu-run into %1: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="431"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="466"/>
+        <source>Could not make umu-run executable in %1: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/UmuInstaller.cpp" line="473"/>
         <source>Could not move umu-run into place at %1: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="454"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="486"/>
+        <source>Removing umu-launcher...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/UmuInstaller.cpp" line="497"/>
         <source>Another Vanta window is using umu-launcher. Try again in a moment.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="458"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="501"/>
         <source>Could not remove %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/UmuInstaller.cpp" line="445"/>
-        <location filename="../src/core/UmuInstaller.cpp" line="463"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="488"/>
+        <location filename="../src/core/UmuInstaller.cpp" line="510"/>
         <source>umu-launcher was removed.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5599,32 +5635,37 @@ Continúa solo si quieres cambiar la versión del cargador.</translation>
     </message>
     <message>
         <location filename="../src/ui/UmuInstallDialog.cpp" line="80"/>
-        <location filename="../src/ui/UmuInstallDialog.cpp" line="109"/>
+        <location filename="../src/ui/UmuInstallDialog.cpp" line="118"/>
         <source>Not now</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/UmuInstallDialog.cpp" line="109"/>
+        <location filename="../src/ui/UmuInstallDialog.cpp" line="88"/>
+        <source>The install was cancelled.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/UmuInstallDialog.cpp" line="118"/>
         <source>Cancel install</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/UmuInstallDialog.cpp" line="132"/>
+        <location filename="../src/ui/UmuInstallDialog.cpp" line="141"/>
         <source>This game has an entry in the umu fix database.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/UmuInstallDialog.cpp" line="134"/>
+        <location filename="../src/ui/UmuInstallDialog.cpp" line="143"/>
         <source>The umu fix database could not be checked, so no fix entry was confirmed for this game.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/UmuInstallDialog.cpp" line="136"/>
+        <location filename="../src/ui/UmuInstallDialog.cpp" line="145"/>
         <source>No fix entry was confirmed for this game, so umu-launcher may not change how it runs.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/UmuInstallDialog.cpp" line="151"/>
+        <location filename="../src/ui/UmuInstallDialog.cpp" line="160"/>
         <source>Try again</source>
         <translation type="unfinished"></translation>
     </message>

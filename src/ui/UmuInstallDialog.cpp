@@ -80,7 +80,16 @@ void UmuInstallDialog::buildUi(const QString &gameName)
     m_declineButton = new QPushButton(Vanta::tr("Not now"), this);
     m_declineButton->setCursor(Qt::PointingHandCursor);
     m_declineButton->setAutoDefault(false);
-    connect(m_declineButton, &QPushButton::clicked, this, &QDialog::reject);
+    connect(m_declineButton, &QPushButton::clicked, this, [this] {
+        // Cancelling an install should leave the offer open so the user can
+        // start it again; only "Not now" declines the offer.
+        if (m_installer->busy()) {
+            m_installer->cancel();
+            setStatus(Vanta::tr("The install was cancelled."));
+            return;
+        }
+        reject();
+    });
     buttons->addWidget(m_declineButton);
 
     m_installButton = new QPushButton(Vanta::tr("Install umu-launcher"), this);

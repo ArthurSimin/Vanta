@@ -5,6 +5,8 @@
 #include <QString>
 #include <QStringList>
 
+#include <memory>
+
 class QNetworkAccessManager;
 class QNetworkReply;
 class QProcess;
@@ -36,7 +38,7 @@ signals:
     void failed(const QString &message);
 
 private:
-    enum class Operation { None, FetchingRelease, Downloading, Extracting, Verifying };
+    enum class Operation { None, FetchingRelease, Downloading, Extracting, Verifying, Removing };
 
     void beginOperation(Operation operation, const QString &message);
     void failOperation(const QString &message);
@@ -55,9 +57,10 @@ private:
     QNetworkAccessManager *m_network = nullptr;
     QPointer<QNetworkReply> m_reply;
     QPointer<QProcess> m_process;
-    QTemporaryDir *m_temporaryDir = nullptr;
+    std::unique_ptr<QTemporaryDir> m_temporaryDir;
     QString m_archivePath;
     QString m_version;
     bool m_writeFailed = false;
     QString m_writeError;
+    qint64 m_downloadedBytes = 0;
 };

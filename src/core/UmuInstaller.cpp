@@ -18,11 +18,16 @@
 #include <QSaveFile>
 #include <QStandardPaths>
 #include <QTemporaryDir>
+#include <QTimer>
 #include <QUrl>
 
 namespace {
 const QString kReleaseUrl = QStringLiteral(
     "https://api.github.com/repos/Open-Wine-Components/umu-launcher/releases/latest");
+
+// The zipapp is a few megabytes. A body far beyond that is not the release
+// asset, and refusing it keeps a bad response from filling the disk.
+constexpr qint64 kMaxArchiveBytes = 256LL * 1024 * 1024;
 
 // The zipapp archive carries the entry point Vanta runs. It is the only asset
 // that works on every distribution, because it does not depend on a package
@@ -55,10 +60,7 @@ UmuInstaller::UmuInstaller(QObject *parent)
 {
 }
 
-UmuInstaller::~UmuInstaller()
-{
-    delete m_temporaryDir;
-}
+UmuInstaller::~UmuInstaller() = default;
 
 void UmuInstaller::install()
 {
@@ -114,8 +116,7 @@ void UmuInstaller::handleReleaseReply(QNetworkReply *reply)
         return;
     }
 
-    delete m_temporaryDir;
-    m_temporaryDir = new QTemporaryDir;
+    m_temporaryDir = std::make_unique<QTemporaryDir>();
     if (!m_temporaryDir->isValid()) {
         failOperation(Vanta::tr("Could not create a temporary folder for the download."));
         return;
@@ -140,10 +141,20 @@ void UmuInstaller::handleReleaseReply(QNetworkReply *reply)
     }
     m_writeFailed = false;
     m_writeError.clear();
+    m_downloadedBytes = 0;
     connect(assetReply, &QNetworkReply::readyRead, this, [this, assetReply, file] {
-        const QByteArray data = assetReply->readAll();
-        if (data.isEmpty() || m_writeFailed)
+        if (m_operation != Operation::Downloading || m_reply != assetReply || m_writeFailed)
             return;
+        const QByteArray data = assetReply->readAll();
+        if (data.isEmpty())
+            return;
+        m_downloadedBytes += data.size();
+        if (m_downloadedBytes > kMaxArchiveBytes) {
+            m_writeFailed = true;
+            m_writeError = Vanta::tr("The download is larger than expected.");
+            assetReply->abort();
+            return;
+        }
         if (file->write(data) != data.size()) {
             // A full disk still lets the transfer finish, so the failure has
             // to stop it here instead of reaching tar with a partial archive.
@@ -155,9 +166,15 @@ void UmuInstaller::handleReleaseReply(QNetworkReply *reply)
     connect(assetReply, &QNetworkReply::finished, this, [this, assetReply, file] {
         if (file->isOpen()) {
             const QByteArray rest = assetReply->readAll();
-            if (!rest.isEmpty() && file->write(rest) != rest.size()) {
-                m_writeFailed = true;
-                m_writeError = file->errorString();
+            if (!rest.isEmpty()) {
+                m_downloadedBytes += rest.size();
+                if (m_downloadedBytes > kMaxArchiveBytes) {
+                    m_writeFailed = true;
+                    m_writeError = Vanta::tr("The download is larger than expected.");
+                } else if (file->write(rest) != rest.size()) {
+                    m_writeFailed = true;
+                    m_writeError = file->errorString();
+                }
             }
             if (!file->flush() && !m_writeFailed) {
                 m_writeFailed = true;
@@ -243,6 +260,10 @@ void UmuInstaller::beginExtraction()
     // -tv lists the type as well as the name, so a symlink entry is visible
     // before anything is written.
     listing->start(tar, {QStringLiteral("-tvf"), m_archivePath});
+    QTimer::singleShot(60000, listing, [this, listing] {
+        if (m_process == listing && m_operation == Operation::Extracting)
+            failOperation(Vanta::tr("Reading the downloaded archive timed out."));
+    });
 }
 
 bool UmuInstaller::validateArchive(const QStringList &listing, QString *error)
@@ -316,6 +337,10 @@ void UmuInstaller::beginExtractionStage(const QString &tar)
     });
     process->start(tar, {QStringLiteral("-xf"), m_archivePath, QStringLiteral("-C"),
                          m_temporaryDir->path(), QStringLiteral("umu/umu-run")});
+    QTimer::singleShot(60000, process, [this, process] {
+        if (m_process == process && m_operation == Operation::Extracting)
+            failOperation(Vanta::tr("Extracting the downloaded archive timed out."));
+    });
 }
 
 void UmuInstaller::beginVerification()
@@ -366,11 +391,15 @@ void UmuInstaller::beginVerification()
         // A staged copy on a noexec mount never starts, and Qt reports that
         // through errorOccurred instead of finished.
         if (error == QProcess::FailedToStart && m_operation == Operation::Verifying) {
-            failOperation(Vanta::tr("The downloaded umu-launcher could not be started. "
-                                    "The temporary folder may not allow running programs."));
+            failOperation(Vanta::tr("The downloaded umu-launcher could not be started. It needs python3 "
+                                    "and a temporary folder that allows running programs."));
         }
     });
     process->start(staged, {QStringLiteral("--version")});
+    QTimer::singleShot(60000, process, [this, process] {
+        if (m_process == process && m_operation == Operation::Verifying)
+            failOperation(Vanta::tr("Checking the downloaded umu-launcher timed out."));
+    });
 }
 
 bool UmuInstaller::commit(const QString &stagedExecutable, QString *error)
@@ -387,7 +416,7 @@ bool UmuInstaller::commit(const QString &stagedExecutable, QString *error)
     // still writing.
     QLockFile lock(QDir(root).filePath(QStringLiteral("install.lock")));
     lock.setStaleLockTime(30000);
-    if (!lock.tryLock(10000)) {
+    if (!lock.tryLock(1000)) {
         if (error)
             *error = Vanta::tr("Another Vanta window is installing umu-launcher. Try again when it finishes.");
         return false;
@@ -454,6 +483,7 @@ void UmuInstaller::remove()
         return;
     const QString root = UmuLauncher::managedRoot();
     const QString target = UmuLauncher::managedExecutable();
+    beginOperation(Operation::Removing, Vanta::tr("Removing umu-launcher..."));
     if (!QDir(root).exists()) {
         completeOperation(Vanta::tr("umu-launcher was removed."));
         return;
@@ -463,7 +493,7 @@ void UmuInstaller::remove()
         // before the folder can go.
         QLockFile lock(QDir(root).filePath(QStringLiteral("install.lock")));
         lock.setStaleLockTime(30000);
-        if (!lock.tryLock(5000)) {
+        if (!lock.tryLock(1000)) {
             failOperation(Vanta::tr("Another Vanta window is using umu-launcher. Try again in a moment."));
             return;
         }
@@ -472,7 +502,11 @@ void UmuInstaller::remove()
             return;
         }
     }
-    QDir().rmdir(root);
+    if (!QDir().rmdir(root) && QDir(root).exists()) {
+        failOperation(Vanta::tr("umu-run was removed, but the folder %1 could not be deleted.")
+                          .arg(QDir::toNativeSeparators(root)));
+        return;
+    }
     completeOperation(Vanta::tr("umu-launcher was removed."));
 }
 
@@ -516,10 +550,10 @@ void UmuInstaller::resetOperation()
         m_reply->deleteLater();
         m_reply.clear();
     }
-    delete m_temporaryDir;
-    m_temporaryDir = nullptr;
+    m_temporaryDir.reset();
     m_archivePath.clear();
     m_writeFailed = false;
     m_writeError.clear();
+    m_downloadedBytes = 0;
     emit busyChanged(false);
 }

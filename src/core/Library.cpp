@@ -4,6 +4,20 @@
 
 #include <algorithm>
 
+namespace {
+
+// Freeze the tile colour as the game enters the library. The library keeps its
+// games in memory for the whole session, so resolving the slot only on save
+// would leave this copy unset and a later rename would pick a different slot
+// than the one already written to disk.
+Game withResolvedFallbackColor(Game game)
+{
+    game.fallbackColor = game.fallbackColorIndex();
+    return game;
+}
+
+} // namespace
+
 GameLibrary::GameLibrary(Storage &storage, QObject *parent)
     : QObject(parent)
     , m_storage(storage)
@@ -44,7 +58,7 @@ bool GameLibrary::addGame(const Game &game)
 {
     if (game.id.isEmpty() || hasGame(game.id))
         return false;
-    m_games.append(game);
+    m_games.append(withResolvedFallbackColor(game));
     if (!saveLibrary()) {
         m_games.removeLast();
         return false;
@@ -71,7 +85,7 @@ int GameLibrary::addGames(const QList<Game> &newGames)
         }
         if (alreadyStaged)
             continue;
-        appended.append(game);
+        appended.append(withResolvedFallbackColor(game));
     }
     if (appended.isEmpty())
         return 0;
@@ -94,7 +108,7 @@ bool GameLibrary::updateGame(const Game &game)
     if (index < 0)
         return false;
     const Game previous = m_games.at(index);
-    Game updated = game;
+    Game updated = withResolvedFallbackColor(game);
     updated.modifiedAt = QDateTime::currentDateTime();
     m_games[index] = updated;
     if (!saveLibrary()) {

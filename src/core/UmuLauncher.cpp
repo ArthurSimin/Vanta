@@ -123,7 +123,11 @@ QString UmuLauncher::protonDirectoryFor(const QString &protonCommand)
     if (info.isDir())
         return hasToolManifest(info.absoluteFilePath()) ? info.absoluteFilePath() : QString();
 
-    const QString directory = info.absolutePath();
+    // A launcher on PATH or a path the user picked can be a symlink into the
+    // build. The manifest lives next to the target, not next to the link.
+    const QString canonical = info.canonicalFilePath();
+    const QString script = canonical.isEmpty() ? info.absoluteFilePath() : canonical;
+    const QString directory = QFileInfo(script).absolutePath();
     if (hasToolManifest(directory))
         return directory;
     // A build keeps its proton script at the top level, but a few layouts put

@@ -27,7 +27,12 @@ UmuInstallDialog::UmuInstallDialog(const QString &gameName, const QString &appId
     connect(m_installer, &UmuInstaller::finished, this, &UmuInstallDialog::showCompleted);
     connect(m_installer, &UmuInstaller::failed, this, &UmuInstallDialog::showFailure);
     connect(m_lookup, &UmuFixLookup::finished, this, &UmuInstallDialog::onLookupFinished);
-    m_lookup->check(appId);
+    // Settings opens the dialog without a game, and there is nothing to look
+    // up there.
+    if (appId.trimmed().isEmpty())
+        m_statusLabel->setVisible(false);
+    else
+        m_lookup->check(appId);
 }
 
 void UmuInstallDialog::buildUi(const QString &gameName)
@@ -36,10 +41,12 @@ void UmuInstallDialog::buildUi(const QString &gameName)
     layout->setContentsMargins(2, 2, 2, 2);
     layout->setSpacing(12);
 
-    m_bodyLabel = new QLabel(Vanta::tr("%1 is set to run through umu-launcher, which is not installed. "
-                                       "Vanta can install it for you without root access.")
-                                 .arg(gameName),
-                             this);
+    const QString offer = gameName.trimmed().isEmpty()
+        ? Vanta::tr("umu-launcher is not installed. Vanta can install it for you without root access.")
+        : Vanta::tr("%1 is set to run through umu-launcher, which is not installed. "
+                    "Vanta can install it for you without root access.")
+              .arg(gameName);
+    m_bodyLabel = new QLabel(offer, this);
     m_bodyLabel->setWordWrap(true);
     layout->addWidget(m_bodyLabel);
 

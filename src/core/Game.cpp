@@ -37,6 +37,26 @@ bool Game::executableExists() const
     return !executable.isEmpty() && QFileInfo::exists(executable) && QFileInfo(executable).isFile();
 }
 
+bool Game::umuEnabled(const AppSettings &settings) const
+{
+    return resolveToolToggle(umuToggle, settings.defaultUmu);
+}
+
+bool Game::gameModeEnabled(const AppSettings &settings) const
+{
+    return resolveToolToggle(gameModeToggle, settings.defaultGameMode);
+}
+
+bool Game::mangoHudEnabled(const AppSettings &settings) const
+{
+    return resolveToolToggle(mangoHudToggle, settings.defaultMangoHud);
+}
+
+bool Game::gamescopeEnabled(const AppSettings &settings) const
+{
+    return resolveToolToggle(gamescopeToggle, settings.defaultGamescope);
+}
+
 QString Game::effectiveDirectory() const
 {
     if (!gameDirectory.isEmpty())
@@ -79,6 +99,11 @@ QJsonObject Game::toJson() const
     object.insert(QStringLiteral("nativeWayland"), nativeWayland);
     object.insert(QStringLiteral("steamOverlay"), steamOverlay);
     object.insert(QStringLiteral("useSteamRuntime"), useSteamRuntime);
+    object.insert(QStringLiteral("umuToggle"), toolToggleName(umuToggle));
+    object.insert(QStringLiteral("gameModeToggle"), toolToggleName(gameModeToggle));
+    object.insert(QStringLiteral("mangoHudToggle"), toolToggleName(mangoHudToggle));
+    object.insert(QStringLiteral("gamescopeToggle"), toolToggleName(gamescopeToggle));
+    object.insert(QStringLiteral("gamescopeArguments"), gamescopeArguments);
     object.insert(QStringLiteral("bepinexCompatibility"), bepinexCompatibility);
     object.insert(QStringLiteral("thunderstoreCommunity"), thunderstoreCommunity);
     object.insert(QStringLiteral("wineDllOverrides"), wineDllOverrides);
@@ -124,6 +149,11 @@ Game Game::fromJson(const QJsonObject &object)
     game.nativeWayland = object.value(QStringLiteral("nativeWayland")).toBool(false);
     game.steamOverlay = object.value(QStringLiteral("steamOverlay")).toBool(true);
     game.useSteamRuntime = object.value(QStringLiteral("useSteamRuntime")).toBool(false);
+    game.umuToggle = toolToggleFromName(object.value(QStringLiteral("umuToggle")).toString());
+    game.gameModeToggle = toolToggleFromName(object.value(QStringLiteral("gameModeToggle")).toString());
+    game.mangoHudToggle = toolToggleFromName(object.value(QStringLiteral("mangoHudToggle")).toString());
+    game.gamescopeToggle = toolToggleFromName(object.value(QStringLiteral("gamescopeToggle")).toString());
+    game.gamescopeArguments = object.value(QStringLiteral("gamescopeArguments")).toString();
     game.bepinexCompatibility = object.value(QStringLiteral("bepinexCompatibility")).toBool(false);
     game.thunderstoreCommunity = object.value(QStringLiteral("thunderstoreCommunity")).toString();
     game.wineDllOverrides = object.value(QStringLiteral("wineDllOverrides")).toString();
@@ -180,6 +210,11 @@ QJsonObject AppSettings::toJson() const
     object.insert(QStringLiteral("steamGridDbApiKey"), steamGridDbApiKey);
     object.insert(QStringLiteral("fetchCoversAutomatically"), fetchCoversAutomatically);
     object.insert(QStringLiteral("wineLogLevel"), wineLogLevelName(wineLogLevel));
+    object.insert(QStringLiteral("defaultUmu"), defaultUmu);
+    object.insert(QStringLiteral("defaultGameMode"), defaultGameMode);
+    object.insert(QStringLiteral("defaultMangoHud"), defaultMangoHud);
+    object.insert(QStringLiteral("defaultGamescope"), defaultGamescope);
+    object.insert(QStringLiteral("defaultGamescopeArguments"), defaultGamescopeArguments);
     QJsonArray hiddenRunnersArray;
     for (const QString &runner : hiddenRunners)
         hiddenRunnersArray.append(runner);
@@ -234,6 +269,11 @@ AppSettings AppSettings::fromJson(const QJsonObject &object)
     settings.steamGridDbApiKey = object.value(QStringLiteral("steamGridDbApiKey")).toString();
     settings.fetchCoversAutomatically = object.value(QStringLiteral("fetchCoversAutomatically")).toBool(true);
     settings.wineLogLevel = wineLogLevelFromName(object.value(QStringLiteral("wineLogLevel")).toString());
+    settings.defaultUmu = object.value(QStringLiteral("defaultUmu")).toBool(false);
+    settings.defaultGameMode = object.value(QStringLiteral("defaultGameMode")).toBool(false);
+    settings.defaultMangoHud = object.value(QStringLiteral("defaultMangoHud")).toBool(false);
+    settings.defaultGamescope = object.value(QStringLiteral("defaultGamescope")).toBool(false);
+    settings.defaultGamescopeArguments = object.value(QStringLiteral("defaultGamescopeArguments")).toString();
     settings.hideNeedsAttention = object.value(QStringLiteral("hideNeedsAttention")).toBool(false);
     const QJsonArray hiddenRunnersArray = object.value(QStringLiteral("hiddenRunners")).toArray();
     for (const QJsonValue &value : hiddenRunnersArray) {

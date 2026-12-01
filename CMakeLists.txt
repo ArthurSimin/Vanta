@@ -117,6 +117,8 @@ set(VANTA_SOURCES
     src/core/UmuLauncher.h
     src/core/UmuFixLookup.cpp
     src/core/UmuFixLookup.h
+    src/core/UmuInstaller.cpp
+    src/core/UmuInstaller.h
     src/Version.h
 
     src/ui/AboutDialog.cpp

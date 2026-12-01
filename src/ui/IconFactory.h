@@ -64,10 +64,10 @@ QPixmap onlineFixTopPixmap(int size, const QColor &color, qreal devicePixelRatio
 QIcon onlineFixIcon(const QColor &color, int size = 20);
 QPixmap coverPixmap(const QString &path, const QSize &pixelSize);
 QPixmap roundedCover(const QString &path, const QSize &size, const QString &initials,
-                     const QColor &accentSoft, const QColor &accent, qreal radius = 8.0);
+                     const QColor &baseColor, qreal radius = 8.0);
 QPixmap placeholderCover(const QSize &size, const QString &initials,
-                         const QColor &accentSoft, const QColor &accent);
+                         const QColor &baseColor);
 QIcon coverIcon(const QString &path, const QSize &size, const QString &initials,
-                const QColor &accentSoft, const QColor &accent);
+                const QColor &baseColor);
 QColor colorForName(const QString &name, const QColor &fallback);
 }

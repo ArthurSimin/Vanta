@@ -255,7 +255,7 @@ void GameCard::updatePlaceholder()
     const qreal dpr = devicePixelRatioF();
     const QSize pixels(qRound(cover.width() * dpr), qRound(cover.height() * dpr));
     m_placeholder = Icons::placeholderCover(pixels, initialsForGame(m_game.name),
-                                            m_theme->colors().accentSoft, m_theme->colors().accent);
+                                            gameFallbackColor(m_game.fallbackColorIndex()));
     m_placeholder.setDevicePixelRatio(dpr);
 }
 
@@ -331,7 +331,7 @@ void GameCard::paintEvent(QPaintEvent *event)
     } else if (!m_placeholder.isNull()) {
         painter.drawPixmap(cover, m_placeholder);
     } else {
-        painter.fillRect(cover, colors.accentSoft);
+        painter.fillRect(cover, gameFallbackColor(m_game.fallbackColorIndex()));
     }
 
     QLinearGradient shade(cover.topLeft(), cover.bottomLeft());

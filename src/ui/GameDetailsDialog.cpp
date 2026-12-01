@@ -104,10 +104,9 @@ void GameDetailsDialog::buildUi()
     auto *cover = new QLabel(content);
     cover->setFixedSize(150, 200);
     cover->setAlignment(Qt::AlignCenter);
-    const ThemeColors colors = m_theme ? m_theme->colors() : ThemeColors();
     cover->setPixmap(Icons::roundedCover(m_game.coverPath, QSize(150, 200),
-                                         initialsForGame(m_game.name), colors.accentSoft,
-                                         colors.accent, 13));
+                                         initialsForGame(m_game.name),
+                                         gameFallbackColor(m_game.fallbackColorIndex()), 13));
     hero->addWidget(cover, 0, Qt::AlignTop);
 
     auto *summary = new QVBoxLayout;

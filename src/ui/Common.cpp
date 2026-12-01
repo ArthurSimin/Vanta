@@ -451,8 +451,9 @@ void fadeIn(QWidget *widget, ThemeManager *theme, int duration)
         if (widget->graphicsEffect() == effect)
             widget->setGraphicsEffect(nullptr);
     });
-    QObject::connect(animation, &QPropertyAnimation::finished, animation, &QObject::deleteLater);
-    animation->start();
+    // A fade that is replaced before it finishes never emits finished, so the
+    // animation has to own its own deletion too.
+    animation->start(QAbstractAnimation::DeleteWhenStopped);
 }
 
 void crossFade(QStackedWidget *stack, int index, ThemeManager *theme, int duration)

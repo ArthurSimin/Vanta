@@ -24,6 +24,9 @@ public:
 
     void install();
     void remove();
+    // Stops an install in flight. Nothing has been written to the managed
+    // folder before the last step, so cancelling leaves no partial copy behind.
+    void cancel();
 
 signals:
     void busyChanged(bool busy);

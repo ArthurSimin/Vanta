@@ -171,6 +171,8 @@ set(VANTA_SOURCES
     src/ui/TutorialOverlay.h
     src/ui/UpdateBanner.cpp
     src/ui/UpdateBanner.h
+    src/ui/UmuInstallDialog.cpp
+    src/ui/UmuInstallDialog.h
 
     resources.qrc
 )

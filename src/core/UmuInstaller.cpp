@@ -321,6 +321,13 @@ void UmuInstaller::remove()
     completeOperation(Vanta::tr("umu-launcher was removed."));
 }
 
+void UmuInstaller::cancel()
+{
+    if (!busy())
+        return;
+    resetOperation();
+}
+
 void UmuInstaller::beginOperation(Operation operation, const QString &message)
 {
     m_operation = operation;

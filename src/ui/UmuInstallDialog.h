@@ -38,7 +38,6 @@ private:
 
     UmuInstaller *m_installer = nullptr;
     UmuFixLookup *m_lookup = nullptr;
-    QLabel *m_bodyLabel = nullptr;
     QLabel *m_statusLabel = nullptr;
     QProgressBar *m_progress = nullptr;
     QPushButton *m_installButton = nullptr;

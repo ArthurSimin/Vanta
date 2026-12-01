@@ -46,9 +46,9 @@ void UmuInstallDialog::buildUi(const QString &gameName)
         : Vanta::tr("%1 is set to run through umu-launcher, which is not installed. "
                     "Vanta can install it for you without root access.")
               .arg(gameName);
-    m_bodyLabel = new QLabel(offer, this);
-    m_bodyLabel->setWordWrap(true);
-    layout->addWidget(m_bodyLabel);
+    auto *bodyLabel = new QLabel(offer, this);
+    bodyLabel->setWordWrap(true);
+    layout->addWidget(bodyLabel);
 
     m_statusLabel = new QLabel(Vanta::tr("Checking whether this game has an entry in the umu fix database…"), this);
     m_statusLabel->setWordWrap(true);
@@ -60,10 +60,15 @@ void UmuInstallDialog::buildUi(const QString &gameName)
     m_progress->setVisible(false);
     layout->addWidget(m_progress);
 
-    layout->addWidget(UiHelp::helpLabel(
-        Vanta::tr("The umu fix database lists workarounds umu applies while the game starts. "
-                  "An entry is not a promise that the game will work."),
-        this));
+    // Settings opens the dialog without a game and never runs the lookup, so
+    // the note about the fix database would describe something that is not
+    // happening.
+    if (!gameName.trimmed().isEmpty()) {
+        layout->addWidget(UiHelp::helpLabel(
+            Vanta::tr("The umu fix database lists workarounds umu applies while the game starts. "
+                      "An entry is not a promise that the game will work."),
+            this));
+    }
 
     bodyLayout()->addLayout(layout);
     bodyLayout()->addStretch(1);

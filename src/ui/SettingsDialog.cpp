@@ -143,8 +143,12 @@ void SettingsDialog::buildUi()
                   "settings are saved."),
         appearance));
 
-    m_animationsCheck = new QCheckBox(Vanta::tr("Enable subtle hover and selection animations"), appearance);
+    m_animationsCheck = new QCheckBox(Vanta::tr("Enable interface animations"), appearance);
     appearanceForm->addRow(QString(), m_animationsCheck);
+    appearanceForm->addRow(UiHelp::helpLabel(
+        Vanta::tr("Hover, selection, page and dialog transitions. Turning this off makes every change "
+                  "instant, including switching between the grid and the list."),
+        appearance));
 
     m_coverSizeCombo = new QComboBox(appearance);
     m_coverSizeCombo->addItem(coverSizeDisplayName(CoverSize::Small), static_cast<int>(CoverSize::Small));

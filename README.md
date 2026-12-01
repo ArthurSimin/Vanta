@@ -43,6 +43,12 @@ Vanta never adds entries on its own.
 - **Runner installation.** A built-in dialog can install Wine with your
   distribution's package manager, or download a portable Wine build or the latest
   GE-Proton release from its official GitHub release page.
+- **umu-launcher, gamescope, GameMode and MangoHud.** Proton games can run
+  through umu-launcher so their protonfixes apply without Steam. Each game can
+  turn gamescope, GameMode and MangoHud on or off in its own Tools tab, or follow
+  the Settings default. Vanta installs umu-launcher itself when a game asks for
+  it and the launcher is missing. See
+  [Tool wrappers](#tool-wrappers).
 - **BepInEx and mods.** Vanta detects a BepInEx installation next to the
   executable, lists its plugins and patchers, and enables or disables a mod by
   renaming it between `.dll` and `.dll.disabled`. You never rename or move files
@@ -247,7 +253,7 @@ Run it from the application menu or with `vanta`.
 ### Adding a game
 
 Press **Add game** (`Ctrl+N`) or the `+` button in the header. The editor has
-four tabs:
+five tabs:
 
 - **General** — name, source, executable, arguments, working folder and cover
   image. There is no separate game folder field: the folder is always the
@@ -255,6 +261,9 @@ four tabs:
 - **Runner** — runner type, platform, runner path, prefix folder, WineD3D,
   native Wayland, Steam overlay, SteamLinuxRuntime wrapping, BepInEx
   compatibility, DLL overrides and wrapper arguments.
+- **Tools** — umu-launcher, GameMode, MangoHud and gamescope, each either
+  following the Settings default or overridden for this game, plus the
+  gamescope arguments.
 - **OnlineFix** — per-game mode (Auto, Force, Disabled), detection, app IDs, fix
   folder and Photon folder.
 - **Environment** — one `KEY=VALUE` pair per line. Blank lines and lines starting
@@ -309,7 +318,8 @@ the launch:
 `WINEPREFIX`, `WINEDLLOVERRIDES`, `WINEDEBUG`, `STEAM_COMPAT_DATA_PATH`,
 `STEAM_COMPAT_CLIENT_INSTALL_PATH`, `PROTON_USE_WINED3D`, `PROTON_ENABLE_WAYLAND`,
 `STEAMAPPID`, `STEAMGAMEID`, `STEAMOVERLAYGAMEID`,
-`ENABLE_VK_LAYER_VALVE_STEAM_OVERLAY_1` and `LD_PRELOAD`.
+`ENABLE_VK_LAYER_VALVE_STEAM_OVERLAY_1`, `LD_PRELOAD`, `GAMEID` and
+`PROTONPATH`.
 
 ### Runner management
 
@@ -330,6 +340,34 @@ Managed runners are unpacked under
 `$XDG_DATA_HOME/vanta/runners/{wine,proton}` and appear in the editor
 immediately. Downloads run through `QNetworkAccessManager` with progress,
 cancellation and a size/`bin/` sanity check after extraction.
+
+### Tool wrappers
+
+Games can be wrapped with four tools. Each game chooses **Always on**, **Always
+off** or **Use the default** in its **Tools** tab, and **Settings → Tools** sets
+the defaults for the games that follow them.
+
+- **umu-launcher** replaces Vanta's Proton command so the game's protonfixes
+  apply without Steam. It only runs Proton builds, and only a build with a
+  `toolmanifest.vdf` file: without one the launch stops and names the reason
+  instead of running plain Proton while the toggle still says umu.
+- **gamescope**, **GameMode** and **MangoHud** wrap the runner from the outside,
+  in that order: `gamescope <arguments> -- gamemoderun mangohud <runner>`. Your
+  own wrapper command from the Runner tab stays outermost.
+
+Vanta checks the umu fix index before offering an install, and the offer says
+which of the two cases applies: an entry was confirmed, or no entry was. An
+entry lists workarounds umu applies; it is not a promise that the game works.
+
+When umu is missing and a Proton game asks for it, the launch offers to install
+it from the official zipapp release under
+`$XDG_DATA_HOME/vanta/tools/umu/`. The zipapp needs only the system `python3`,
+so it works without root. A `umu-run` from your distribution is used first and
+is never touched by Vanta; **Remove** in Settings only deletes Vanta's own copy.
+
+A wrapper that is not installed is written to the launch log and the launch
+continues without it. Vanta never downloads gamescope, MangoHud or GameMode:
+those come from your distribution.
 
 ### Mods and BepInEx
 
@@ -430,6 +468,7 @@ it.
 | Settings | `$XDG_CONFIG_HOME/vanta/settings.json` |
 | Scan cache | `$XDG_CACHE_HOME/vanta/scan-cache.json` |
 | Managed runners | `$XDG_DATA_HOME/vanta/runners/` |
+| Managed umu-launcher | `$XDG_DATA_HOME/vanta/tools/umu/` |
 | Downloaded cover art | `$XDG_DATA_HOME/vanta/covers/` |
 | Launch logs | `$XDG_DATA_HOME/vanta/logs/<game id>/` |
 
@@ -440,7 +479,7 @@ overwriting your data.
 
 ## Privacy
 
-Vanta makes network requests in exactly four situations:
+Vanta makes network requests in exactly five situations:
 
 1. Checking for a newer release when Vanta starts and when you choose
    **Check for updates…**. The request reads the public GitHub releases API,
@@ -453,6 +492,10 @@ Vanta makes network requests in exactly four situations:
 4. Browsing or installing from [Thunderstore](https://thunderstore.io/), which
    sends the community slug, the package or search text you entered, and the
    package downloads themselves. Opening the mod manager alone makes no request.
+5. Installing umu-launcher, which reads its GitHub release metadata and downloads
+   the zipapp asset. The offer also asks whether the game has an entry in umu's
+   fix index, a request that carries the game's Steam app id and nothing else.
+   Both happen only when you ask for the install or the offer is shown at launch.
 
 Nothing else leaves the machine. There is no telemetry, no analytics and no
 account.
@@ -480,6 +523,13 @@ and, for Windows executables, the PE header architecture.
   whether a Thunderstore package is compatible with the installed BepInEx build.
 - Thunderstore support covers BepInEx communities. Games that use a different
   loader (MelonLoader, and packs that only ship `r2modman`) are not supported.
+- umu-launcher support runs the game's protonfixes; it cannot tell whether a fix
+  applies to your build, and an entry in the fix index is not proof that a game
+  works. A game without a known app id is passed to umu as a non-Steam entry.
+- gamescope, MangoHud and GameMode are host programs Vanta launches, not parts of
+  Vanta. A missing program is logged and the game starts without it. umu clears
+  `LD_PRELOAD` inside a gamescope session, so MangoHud may stay hidden in that
+  combination.
 - The update check only reports a newer release. Vanta does not download or
   install it, and cannot tell whether your distribution has packaged that
   version yet.

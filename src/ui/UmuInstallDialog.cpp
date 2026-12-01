@@ -28,11 +28,13 @@ UmuInstallDialog::UmuInstallDialog(const QString &gameName, const QString &appId
     connect(m_installer, &UmuInstaller::failed, this, &UmuInstallDialog::showFailure);
     connect(m_lookup, &UmuFixLookup::finished, this, &UmuInstallDialog::onLookupFinished);
     // Settings opens the dialog without a game, and there is nothing to look
-    // up there.
-    if (appId.trimmed().isEmpty())
+    // up there. A game with no real Steam app id still reaches the lookup so
+    // the dialog can say the index cannot be checked.
+    if (gameName.trimmed().isEmpty()) {
         m_statusLabel->setVisible(false);
-    else
+    } else {
         m_lookup->check(appId);
+    }
 }
 
 void UmuInstallDialog::buildUi(const QString &gameName)
@@ -114,6 +116,9 @@ void UmuInstallDialog::setBusy(bool busy)
 
 void UmuInstallDialog::setStatus(const QString &text, const QString &kind)
 {
+    // Settings hides the line before an install because there is no lookup
+    // there, so progress and errors have to bring it back.
+    m_statusLabel->setVisible(true);
     m_statusLabel->setText(text);
     m_statusLabel->setProperty("class", kind.isEmpty() ? QStringLiteral("muted") : kind);
     m_statusLabel->style()->unpolish(m_statusLabel);

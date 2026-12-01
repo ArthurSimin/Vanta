@@ -8,6 +8,56 @@
 #include <QRegularExpression>
 #include <QUuid>
 
+namespace {
+
+constexpr int kFallbackColorCount = 12;
+
+// Append-only: a stored slot is an index into this table, so changing a value
+// or reordering entries would recolour existing libraries. Every entry keeps at
+// least 4.5:1 contrast against the white initials.
+const QColor kFallbackPalette[kFallbackColorCount] = {
+    QColor(QStringLiteral("#b91c1c")), QColor(QStringLiteral("#be185d")),
+    QColor(QStringLiteral("#6d28d9")), QColor(QStringLiteral("#4338ca")),
+    QColor(QStringLiteral("#1d4ed8")), QColor(QStringLiteral("#0e7490")),
+    QColor(QStringLiteral("#0f766e")), QColor(QStringLiteral("#047857")),
+    QColor(QStringLiteral("#4d7c0f")), QColor(QStringLiteral("#a16207")),
+    QColor(QStringLiteral("#c2410c")), QColor(QStringLiteral("#78350f")),
+};
+
+} // namespace
+
+int gameFallbackColorCount()
+{
+    return kFallbackColorCount;
+}
+
+int gameFallbackColorIndexForName(const QString &name)
+{
+    // FNV-1a over the folded UTF-8 bytes: stable across platforms and runs, and
+    // insensitive to the case and surrounding whitespace a user might retype.
+    const QByteArray bytes = name.trimmed().toCaseFolded().toUtf8();
+    quint32 hash = 2166136261u;
+    for (char byte : bytes) {
+        hash ^= static_cast<quint8>(byte);
+        hash *= 16777619u;
+    }
+    return static_cast<int>(hash % static_cast<quint32>(kFallbackColorCount));
+}
+
+QColor gameFallbackColor(int index)
+{
+    if (index < 0 || index >= kFallbackColorCount)
+        index = 0;
+    return kFallbackPalette[index];
+}
+
+int Game::fallbackColorIndex() const
+{
+    if (fallbackColor >= 0 && fallbackColor < gameFallbackColorCount())
+        return fallbackColor;
+    return gameFallbackColorIndexForName(name);
+}
+
 static QString dateToString(const QDateTime &dateTime)
 {
     return dateTime.isValid() ? dateTime.toUTC().toString(Qt::ISODateWithMs) : QString();
@@ -108,6 +158,7 @@ QJsonObject Game::toJson() const
     object.insert(QStringLiteral("thunderstoreCommunity"), thunderstoreCommunity);
     object.insert(QStringLiteral("wineDllOverrides"), wineDllOverrides);
     object.insert(QStringLiteral("coverPath"), coverPath);
+    object.insert(QStringLiteral("fallbackColor"), fallbackColorIndex());
     object.insert(QStringLiteral("onlineFixMode"), onlineFixModeName(onlineFixMode));
     object.insert(QStringLiteral("fixKind"), fixKindName(fixKind));
     object.insert(QStringLiteral("realAppId"), realAppId);
@@ -158,6 +209,9 @@ Game Game::fromJson(const QJsonObject &object)
     game.thunderstoreCommunity = object.value(QStringLiteral("thunderstoreCommunity")).toString();
     game.wineDllOverrides = object.value(QStringLiteral("wineDllOverrides")).toString();
     game.coverPath = object.value(QStringLiteral("coverPath")).toString();
+    const int fallback = object.value(QStringLiteral("fallbackColor")).toInt(-1);
+    game.fallbackColor = fallback >= 0 && fallback < gameFallbackColorCount()
+        ? fallback : gameFallbackColorIndexForName(game.name);
     game.onlineFixMode = onlineFixModeFromName(object.value(QStringLiteral("onlineFixMode")).toString());
     game.fixKind = fixKindFromName(object.value(QStringLiteral("fixKind")).toString());
     game.realAppId = object.value(QStringLiteral("realAppId")).toString();

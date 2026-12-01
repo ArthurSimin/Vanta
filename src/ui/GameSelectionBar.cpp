@@ -273,7 +273,6 @@ void GameSelectionBar::updateContent()
         parts.append(Vanta::tr("Executable missing"));
     m_meta->setText(parts.join(QStringLiteral("   ·   ")));
 
-    const ThemeColors colors = m_theme ? m_theme->colors() : ThemeColors();
     const qreal dpr = devicePixelRatioF();
     const QSize pixels(qRound(kCoverWidth * dpr), qRound(kCoverHeight * dpr));
     QPixmap cover;
@@ -281,7 +280,7 @@ void GameSelectionBar::updateContent()
         cover = Icons::coverPixmap(m_game.coverPath, pixels);
     if (cover.isNull()) {
         cover = Icons::placeholderCover(pixels, initialsForGame(m_game.name),
-                                       colors.accentSoft, colors.accent);
+                                        gameFallbackColor(m_game.fallbackColorIndex()));
     }
     if (!cover.isNull()) {
         cover.setDevicePixelRatio(dpr);

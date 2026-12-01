@@ -3,6 +3,7 @@
 #include "Types.h"
 
 #include <QByteArray>
+#include <QColor>
 #include <QDateTime>
 #include <QJsonObject>
 #include <QMap>
@@ -41,6 +42,10 @@ struct Game
     QString thunderstoreCommunity;
     QString wineDllOverrides;
     QString coverPath;
+    // Palette slot for the tile shown when the game has no cover. -1 means the
+    // slot has not been resolved yet; fallbackColorIndex() derives it from the
+    // name. A stored slot is kept so renaming a game does not recolour it.
+    int fallbackColor = -1;
     OnlineFixMode onlineFixMode = OnlineFixMode::Auto;
     FixKind fixKind = FixKind::Unknown;
     QString realAppId;
@@ -56,6 +61,8 @@ struct Game
     QDateTime modifiedAt;
 
     bool executableExists() const;
+
+    int fallbackColorIndex() const;
 
     bool umuEnabled(const AppSettings &settings) const;
     bool gameModeEnabled(const AppSettings &settings) const;
@@ -135,3 +142,6 @@ struct AppSettings
 QString formatPlaytime(qint64 seconds);
 QString formatLastPlayed(const QDateTime &dateTime);
 QString initialsForGame(const QString &name);
+int gameFallbackColorCount();
+int gameFallbackColorIndexForName(const QString &name);
+QColor gameFallbackColor(int index);

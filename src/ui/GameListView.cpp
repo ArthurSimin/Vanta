@@ -130,7 +130,7 @@ void GameListView::setGames(const QList<Game> &games)
         const qreal dpr = devicePixelRatioF();
         const QSize pixels(qRound(iconSize.width() * dpr), qRound(iconSize.height() * dpr));
         nameItem->setIcon(Icons::coverIcon(game.coverPath, pixels, initialsForGame(game.name),
-                                           colors.accentSoft, colors.accent));
+                                           gameFallbackColor(game.fallbackColorIndex())));
         QFont nameFont = nameItem->font();
         nameFont.setWeight(QFont::DemiBold);
         nameItem->setFont(nameFont);

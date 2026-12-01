@@ -383,17 +383,17 @@ Glyph glyphForSource(const QString &source)
 }
 
 void drawCoverPlaceholder(QPainter &painter, const QRectF &rect, const QString &initials,
-                          const QColor &accentSoft, const QColor &accent)
+                          const QColor &baseColor)
 {
     QLinearGradient gradient(rect.topLeft(), rect.bottomRight());
-    gradient.setColorAt(0.0, accentSoft.darker(115));
-    gradient.setColorAt(0.58, accentSoft);
-    gradient.setColorAt(1.0, accent.darker(130));
+    gradient.setColorAt(0.0, baseColor.darker(115));
+    gradient.setColorAt(0.58, baseColor);
+    gradient.setColorAt(1.0, baseColor.darker(140));
     painter.fillRect(rect, gradient);
 
     painter.save();
     painter.setPen(Qt::NoPen);
-    QColor glow = accent;
+    QColor glow = baseColor.lighter(150);
     glow.setAlpha(48);
     painter.setBrush(glow);
     painter.drawEllipse(QPointF(rect.left() + rect.width() * 0.78, rect.top() + rect.height() * 0.2),
@@ -592,7 +592,7 @@ QPixmap Icons::coverPixmap(const QString &path, const QSize &pixelSize)
 }
 
 QPixmap Icons::placeholderCover(const QSize &size, const QString &initials,
-                                const QColor &accentSoft, const QColor &accent)
+                                const QColor &baseColor)
 {
     if (size.isEmpty())
         return {};
@@ -600,19 +600,19 @@ QPixmap Icons::placeholderCover(const QSize &size, const QString &initials,
     pixmap.fill(Qt::transparent);
     QPainter painter(&pixmap);
     painter.setRenderHint(QPainter::Antialiasing, true);
-    drawCoverPlaceholder(painter, QRectF(QPointF(0, 0), QSizeF(size)), initials, accentSoft, accent);
+    drawCoverPlaceholder(painter, QRectF(QPointF(0, 0), QSizeF(size)), initials, baseColor);
     painter.end();
     return pixmap;
 }
 
 QPixmap Icons::roundedCover(const QString &path, const QSize &size, const QString &initials,
-                            const QColor &accentSoft, const QColor &accent, qreal radius)
+                            const QColor &baseColor, qreal radius)
 {
     if (size.isEmpty())
         return {};
     QPixmap source = coverPixmap(path, size);
     if (source.isNull())
-        source = placeholderCover(size, initials, accentSoft, accent);
+        source = placeholderCover(size, initials, baseColor);
     QPixmap rounded(size);
     rounded.fill(Qt::transparent);
     QPainter painter(&rounded);
@@ -626,10 +626,10 @@ QPixmap Icons::roundedCover(const QString &path, const QSize &size, const QStrin
 }
 
 QIcon Icons::coverIcon(const QString &path, const QSize &size, const QString &initials,
-                       const QColor &accentSoft, const QColor &accent)
+                       const QColor &baseColor)
 {
     QIcon iconResult;
-    const QPixmap pixmap = roundedCover(path, size, initials, accentSoft, accent, 5);
+    const QPixmap pixmap = roundedCover(path, size, initials, baseColor, 5);
     if (!pixmap.isNull())
         iconResult.addPixmap(pixmap);
     return iconResult;

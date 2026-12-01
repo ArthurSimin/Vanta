@@ -16,6 +16,10 @@ QString managedExecutable();
 QString systemExecutable();
 QString executable();
 bool isManaged();
+// True when Vanta's own copy exists, even if a system umu-run currently wins.
+// Settings needs this to offer removal of a copy that discovery no longer
+// resolves to.
+bool hasManagedCopy();
 
 // The id umu uses for protonfixes: the game's Steam app id when one is known,
 // otherwise a slug, which umu treats as a non-Steam entry.

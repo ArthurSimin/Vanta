@@ -256,7 +256,6 @@ LaunchPlan LaunchPlanBuilder::build(const Game &game, const AppSettings &setting
             "The game starts with the configured runner."));
     }
 
-
     const QString executable = QFileInfo(game.executable).absoluteFilePath();
     QStringList command;
     QStringList postArgs = splitArguments(game.launchArguments);

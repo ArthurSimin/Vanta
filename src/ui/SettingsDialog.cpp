@@ -639,7 +639,7 @@ void SettingsDialog::refreshToolsUi()
     m_umuToolsStatus->style()->polish(m_umuToolsStatus);
 
     m_umuInstallButton->setVisible(umu.isEmpty());
-    m_umuRemoveButton->setVisible(UmuLauncher::isManaged());
+    m_umuRemoveButton->setVisible(UmuLauncher::hasManagedCopy());
     m_defaultGamescopeArgsEdit->setEnabled(m_defaultGamescopeCheck->isChecked());
 }
 

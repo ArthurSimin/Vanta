@@ -72,6 +72,11 @@ bool UmuLauncher::isManaged()
     return !resolved.isEmpty() && resolved == managedExecutable();
 }
 
+bool UmuLauncher::hasManagedCopy()
+{
+    return QFileInfo::exists(managedExecutable());
+}
+
 QString UmuLauncher::gameIdFor(const Game &game)
 {
     const QString real = game.realAppId.trimmed();

@@ -9,6 +9,7 @@
 #include <QDir>
 #include <QFileInfo>
 #include <QGraphicsDropShadowEffect>
+#include <QGraphicsOpacityEffect>
 #include <QHBoxLayout>
 #include <QMouseEvent>
 #include <QPropertyAnimation>
@@ -16,6 +17,7 @@
 #include <QRegularExpression>
 #include <QToolButton>
 #include <QScreen>
+#include <QStackedWidget>
 #include <QStyle>
 #include <QStyleOption>
 #include <QUrl>
@@ -419,5 +421,49 @@ void openContainingDirectory(const QString &path)
     if (directory.isEmpty())
         directory = QDir::homePath();
     QDesktopServices::openUrl(QUrl::fromLocalFile(directory));
+}
+}
+
+namespace UiMotion
+{
+void fadeIn(QWidget *widget, ThemeManager *theme, int duration)
+{
+    if (!widget || !theme || !theme->animationsEnabled())
+        return;
+
+    // A widget that already carries an effect would keep it if the new one
+    // replaced it without cleaning up, so the old one is removed first.
+    if (widget->graphicsEffect())
+        widget->setGraphicsEffect(nullptr);
+
+    auto *effect = new QGraphicsOpacityEffect(widget);
+    effect->setOpacity(0.0);
+    widget->setGraphicsEffect(effect);
+
+    auto *animation = new QPropertyAnimation(effect, "opacity", widget);
+    animation->setDuration(duration);
+    animation->setStartValue(0.0);
+    animation->setEndValue(1.0);
+    animation->setEasingCurve(QEasingCurve::OutCubic);
+    // The effect is dropped at the end of the transition: an opacity effect
+    // left on a widget forces an off-screen composition for every repaint.
+    QObject::connect(animation, &QPropertyAnimation::finished, widget, [widget, effect] {
+        if (widget->graphicsEffect() == effect)
+            widget->setGraphicsEffect(nullptr);
+    });
+    QObject::connect(animation, &QPropertyAnimation::finished, animation, &QObject::deleteLater);
+    animation->start();
+}
+
+void crossFade(QStackedWidget *stack, int index, ThemeManager *theme, int duration)
+{
+    if (!stack || index < 0 || index >= stack->count() || stack->currentIndex() == index)
+        return;
+    // The stack is built before the window is shown, so the first page must not
+    // animate behind the window.
+    const bool animate = stack->isVisible();
+    stack->setCurrentIndex(index);
+    if (animate)
+        fadeIn(stack->currentWidget(), theme, duration);
 }
 }

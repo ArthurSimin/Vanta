@@ -205,6 +205,7 @@ private:
     QString m_pendingPickName;
     OnlineFixInfo m_pendingInfo;
     bool m_pendingApplyFix = false;
+    bool m_pendingUmuPrompted = false;
     bool m_pendingSteamSkipped = false;
     QStringList m_pendingDiagnostics;
     bool m_launchCancelled = false;

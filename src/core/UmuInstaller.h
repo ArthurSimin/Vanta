@@ -3,6 +3,7 @@
 #include <QObject>
 #include <QPointer>
 #include <QString>
+#include <QStringList>
 
 class QNetworkAccessManager;
 class QNetworkReply;
@@ -45,6 +46,8 @@ private:
     void handleReleaseReply(QNetworkReply *reply);
     void handleDownloadFinished(QNetworkReply *reply);
     void beginExtraction();
+    void beginExtractionStage(const QString &tar);
+    bool validateArchive(const QStringList &listing, QString *error);
     void beginVerification();
     bool commit(const QString &stagedExecutable, QString *error);
 
@@ -55,4 +58,6 @@ private:
     QTemporaryDir *m_temporaryDir = nullptr;
     QString m_archivePath;
     QString m_version;
+    bool m_writeFailed = false;
+    QString m_writeError;
 };

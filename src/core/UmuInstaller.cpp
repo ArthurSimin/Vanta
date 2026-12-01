@@ -10,10 +10,12 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QLockFile>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QNetworkRequest>
 #include <QProcess>
+#include <QSaveFile>
 #include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QUrl>
@@ -131,14 +133,36 @@ void UmuInstaller::handleReleaseReply(QNetworkReply *reply)
     auto *file = new QFile(m_archivePath, this);
     if (!file->open(QIODevice::WriteOnly | QIODevice::Truncate)) {
         assetReply->abort();
+        const QString error = file->errorString();
         file->deleteLater();
-        failOperation(Vanta::tr("Could not write the download to %1.").arg(m_archivePath));
+        failOperation(Vanta::tr("Could not write the download to %1: %2").arg(m_archivePath, error));
         return;
     }
-    connect(assetReply, &QNetworkReply::readyRead, this, [assetReply, file] { file->write(assetReply->readAll()); });
+    m_writeFailed = false;
+    m_writeError.clear();
+    connect(assetReply, &QNetworkReply::readyRead, this, [this, assetReply, file] {
+        const QByteArray data = assetReply->readAll();
+        if (data.isEmpty() || m_writeFailed)
+            return;
+        if (file->write(data) != data.size()) {
+            // A full disk still lets the transfer finish, so the failure has
+            // to stop it here instead of reaching tar with a partial archive.
+            m_writeFailed = true;
+            m_writeError = file->errorString();
+            assetReply->abort();
+        }
+    });
     connect(assetReply, &QNetworkReply::finished, this, [this, assetReply, file] {
         if (file->isOpen()) {
-            file->write(assetReply->readAll());
+            const QByteArray rest = assetReply->readAll();
+            if (!rest.isEmpty() && file->write(rest) != rest.size()) {
+                m_writeFailed = true;
+                m_writeError = file->errorString();
+            }
+            if (!file->flush() && !m_writeFailed) {
+                m_writeFailed = true;
+                m_writeError = file->errorString();
+            }
             file->close();
         }
         file->deleteLater();
@@ -158,6 +182,11 @@ void UmuInstaller::handleDownloadFinished(QNetworkReply *reply)
     const QVariant status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute);
     reply->deleteLater();
 
+    if (m_writeFailed) {
+        const QString error = m_writeError;
+        failOperation(Vanta::tr("Could not write the download to %1: %2").arg(m_archivePath, error));
+        return;
+    }
     if (error != QNetworkReply::NoError) {
         failOperation(Vanta::tr("The download failed: %1").arg(errorText));
         return;
@@ -184,32 +213,88 @@ void UmuInstaller::beginExtraction()
 
     beginOperation(Operation::Extracting, Vanta::tr("Extracting umu-launcher…"));
 
-    // The archive is network-sourced, so its member names are checked before
-    // anything is written, and only the entry point is extracted.
-    QProcess listing;
-    listing.start(tar, {QStringLiteral("-tf"), m_archivePath});
-    if (!listing.waitForFinished(30000) || listing.exitStatus() != QProcess::NormalExit
-        || listing.exitCode() != 0) {
-        failOperation(Vanta::tr("The downloaded archive could not be read."));
-        return;
-    }
-    const QStringList members = QString::fromLocal8Bit(listing.readAllStandardOutput())
-                                    .split(QLatin1Char('\n'), Qt::SkipEmptyParts);
-    for (const QString &rawMember : members) {
-        const QString member = rawMember.trimmed();
+    // Listing runs as its own process so the dialog keeps repainting and
+    // Cancel can stop it while a slow archive is read.
+    auto *listing = new QProcess(this);
+    m_process = listing;
+    connect(listing, QOverload<int, QProcess::ExitStatus>::of(&QProcess::finished), this,
+            [this, listing, tar](int exitCode, QProcess::ExitStatus status) {
+                listing->deleteLater();
+                m_process.clear();
+                if (m_operation != Operation::Extracting)
+                    return;
+                if (status != QProcess::NormalExit || exitCode != 0) {
+                    failOperation(Vanta::tr("The downloaded archive could not be read."));
+                    return;
+                }
+                const QStringList members = QString::fromLocal8Bit(listing->readAllStandardOutput())
+                                                .split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+                QString error;
+                if (!validateArchive(members, &error)) {
+                    failOperation(error);
+                    return;
+                }
+                beginExtractionStage(tar);
+            });
+    connect(listing, &QProcess::errorOccurred, this, [this](QProcess::ProcessError error) {
+        if (error == QProcess::FailedToStart && m_operation == Operation::Extracting)
+            failOperation(Vanta::tr("The tar command could not be started."));
+    });
+    // -tv lists the type as well as the name, so a symlink entry is visible
+    // before anything is written.
+    listing->start(tar, {QStringLiteral("-tvf"), m_archivePath});
+}
+
+bool UmuInstaller::validateArchive(const QStringList &listing, QString *error)
+{
+    bool found = false;
+    bool regular = false;
+    for (const QString &rawLine : listing) {
+        const QString line = rawLine.trimmed();
+        if (line.isEmpty())
+            continue;
+        const QStringList fields = line.split(QLatin1Char(' '), Qt::SkipEmptyParts);
+        if (fields.isEmpty())
+            continue;
+        // umu's own archive has no member names with spaces, so the last field
+        // is the path and the first character is the member type. A symlink
+        // line ends with " -> target", so the member is before the arrow.
+        QString member = fields.constLast();
+        const int arrow = line.indexOf(QStringLiteral(" -> "));
+        if (arrow >= 0) {
+            const QStringList linkFields = line.left(arrow).split(QLatin1Char(' '), Qt::SkipEmptyParts);
+            if (!linkFields.isEmpty())
+                member = linkFields.constLast();
+        }
         const QStringList parts = member.split(QLatin1Char('/'), Qt::SkipEmptyParts);
         if (member.startsWith(QLatin1Char('/')) || member.startsWith(QLatin1Char('\\'))
             || parts.contains(QStringLiteral(".."))) {
-            failOperation(Vanta::tr("The downloaded archive contains a path outside its own folder: %1")
-                              .arg(member));
-            return;
+            if (error) {
+                *error = Vanta::tr("The downloaded archive contains a path outside its own folder: %1")
+                             .arg(member);
+            }
+            return false;
+        }
+        if (member == QStringLiteral("umu/umu-run")) {
+            found = true;
+            regular = line.startsWith(QLatin1Char('-'));
         }
     }
-    if (!members.contains(QStringLiteral("umu/umu-run"))) {
-        failOperation(Vanta::tr("The downloaded archive does not contain the umu-run entry point."));
-        return;
+    if (!found) {
+        if (error)
+            *error = Vanta::tr("The downloaded archive does not contain the umu-run entry point.");
+        return false;
     }
+    if (!regular) {
+        if (error)
+            *error = Vanta::tr("The umu-run entry point in the downloaded archive is not a regular file.");
+        return false;
+    }
+    return true;
+}
 
+void UmuInstaller::beginExtractionStage(const QString &tar)
+{
     auto *process = new QProcess(this);
     m_process = process;
     connect(process, QOverload<int, QProcess::ExitStatus>::of(&QProcess::finished), this,
@@ -225,6 +310,10 @@ void UmuInstaller::beginExtraction()
                 }
                 beginVerification();
             });
+    connect(process, &QProcess::errorOccurred, this, [this](QProcess::ProcessError error) {
+        if (error == QProcess::FailedToStart && m_operation == Operation::Extracting)
+            failOperation(Vanta::tr("The tar command could not be started."));
+    });
     process->start(tar, {QStringLiteral("-xf"), m_archivePath, QStringLiteral("-C"),
                          m_temporaryDir->path(), QStringLiteral("umu/umu-run")});
 }
@@ -273,6 +362,14 @@ void UmuInstaller::beginVerification()
                 }
                 completeOperation(Vanta::tr("Installed %1.").arg(m_version));
             });
+    connect(process, &QProcess::errorOccurred, this, [this](QProcess::ProcessError error) {
+        // A staged copy on a noexec mount never starts, and Qt reports that
+        // through errorOccurred instead of finished.
+        if (error == QProcess::FailedToStart && m_operation == Operation::Verifying) {
+            failOperation(Vanta::tr("The downloaded umu-launcher could not be started. "
+                                    "The temporary folder may not allow running programs."));
+        }
+    });
     process->start(staged, {QStringLiteral("--version")});
 }
 
@@ -365,5 +462,7 @@ void UmuInstaller::resetOperation()
     delete m_temporaryDir;
     m_temporaryDir = nullptr;
     m_archivePath.clear();
+    m_writeFailed = false;
+    m_writeError.clear();
     emit busyChanged(false);
 }

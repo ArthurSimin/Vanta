@@ -19,6 +19,8 @@ UmuFixLookup::UmuFixLookup(QObject *parent)
 void UmuFixLookup::check(const QString &appId)
 {
     if (m_reply) {
+        // abort() still emits finished, which would deliver a second answer
+        // for the previous request.
         m_reply->disconnect(this);
         m_reply->abort();
         m_reply->deleteLater();

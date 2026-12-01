@@ -25,13 +25,14 @@ bool hasManagedCopy();
 // per id without leading zeros, so "022380" has to become "22380".
 QString normalizeAppId(const QString &appId);
 
-// The id umu uses for protonfixes: the game's Steam app id when one is known,
-// otherwise a slug, which umu treats as a non-Steam entry.
+// The id umu uses for protonfixes: the game's real Steam app id when one is
+// known, otherwise a slug, which umu treats as a non-Steam entry. A fake
+// overlay id is not an identity: it names a different title, so using it would
+// apply that title's fixes.
 QString gameIdFor(const Game &game);
-// The same rule applied to ids resolved for a single launch, which can differ
-// from the stored ones after live OnlineFix detection.
-QString gameIdFor(const QString &realAppId, const QString &fakeAppId, const QString &name,
-                  const QString &fallbackId);
+// The same rule applied to the id resolved for a single launch, which can
+// differ from the stored one after live OnlineFix detection.
+QString gameIdFor(const QString &realAppId, const QString &name, const QString &fallbackId);
 
 // The id the fix index can answer for. Only a real Steam app id names a title
 // there; a fake overlay id names a different game, so it is not used.

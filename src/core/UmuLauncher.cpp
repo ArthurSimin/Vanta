@@ -79,18 +79,14 @@ bool UmuLauncher::hasManagedCopy()
 
 QString UmuLauncher::gameIdFor(const Game &game)
 {
-    return gameIdFor(game.realAppId, game.fakeAppId, game.name, game.id);
+    return gameIdFor(game.realAppId, game.name, game.id);
 }
 
-QString UmuLauncher::gameIdFor(const QString &realAppId, const QString &fakeAppId, const QString &name,
-                               const QString &fallbackId)
+QString UmuLauncher::gameIdFor(const QString &realAppId, const QString &name, const QString &fallbackId)
 {
     const QString real = normalizeAppId(realAppId);
     if (!real.isEmpty())
         return real;
-    const QString fake = normalizeAppId(fakeAppId);
-    if (!fake.isEmpty())
-        return fake;
     const QString slug = slugFor(name);
     if (!slug.isEmpty())
         return QStringLiteral("umu-") + slug;
@@ -142,20 +138,27 @@ QString UmuLauncher::versionString(const QString &executablePath)
 {
     if (executablePath.isEmpty())
         return {};
+    // The key includes size and mtime so reinstalling or upgrading the copy
+    // does not keep reporting the version that was there when the app opened.
+    const QFileInfo info(executablePath);
+    const QString key = QStringLiteral("%1|%2|%3")
+                            .arg(executablePath)
+                            .arg(info.size())
+                            .arg(info.lastModified().toMSecsSinceEpoch());
     static QHash<QString, QString> cache;
-    const auto cached = cache.constFind(executablePath);
+    const auto cached = cache.constFind(key);
     if (cached != cache.constEnd())
         return cached.value();
 
     QProcess process;
     process.start(executablePath, {QStringLiteral("--version")});
     QString version;
-    if (process.waitForStarted(3000) && process.waitForFinished(3000)) {
+    if (process.waitForStarted(1000) && process.waitForFinished(1000)) {
         const QString output = QString::fromLocal8Bit(process.readAllStandardOutput()).trimmed();
         version = output.section(QLatin1Char('\n'), 0, 0).trimmed();
     }
     if (version.isEmpty())
         return {};
-    cache.insert(executablePath, version);
+    cache.insert(key, version);
     return version;
 }

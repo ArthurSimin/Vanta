@@ -89,9 +89,9 @@ Environment, on top of what the Proton path already sets:
 
 | Variable | Value |
 | --- | --- |
-| `GAMEID` | real app id, else fake app id, else `umu-<slug of the game name>` |
+| `GAMEID` | real app id, else `umu-<slug of the game name>` |
 | `PROTONPATH` | the directory holding the Proton build's `toolmanifest.vdf` |
-| `WINEPREFIX` | `LaunchPlan::winePrefix` — the same `pfx` Vanta already uses |
+| `WINEPREFIX` | `LaunchPlan::prefixBase` — the compat data folder, whose `pfx` Vanta already uses |
 | `WINEDLLOVERRIDES` | unchanged, from the existing composition |
 | `WINEDEBUG` | unchanged, from `AppSettings::wineLogLevel` |
 | `PROTON_USE_WINED3D` | when `Game::wineD3D` |
@@ -99,8 +99,15 @@ Environment, on top of what the Proton path already sets:
 
 umu reads `WINEPREFIX` when it is set and then sets `STEAM_COMPAT_DATA_PATH` to
 the same directory, so the prefix stays where Vanta expects it and playtime,
-backups and the mod manager keep working. Vanta must not set
+backups and the mod manager keep working. Proton creates `pfx` inside that
+directory; pointing `WINEPREFIX` at the `pfx` itself would create `pfx/pfx`
+and strand everything the plain Proton launch installed. Vanta must not set
 `STEAM_COMPAT_DATA_PATH` itself in this branch; umu derives it.
+
+`GAMEID` is the identity umu keys its fixes on, so it never uses the fake
+overlay app id: that id names a different title and would apply that title's
+fixes. A game without a real Steam app id launches as `umu-<slug>`, which umu
+treats as a non-Steam entry.
 
 `PROTONPATH` must be a directory containing `toolmanifest.vdf`. It is resolved
 from the build the launch would already use — `Game::runnerPath`, and otherwise
@@ -244,7 +251,9 @@ not need a compositor.
 Default is empty, which runs a plain nested gamescope window. Guessing `-f` or
 a resolution would take over the screen on configurations the user did not ask
 for. The per-game arguments field holds whatever the user wants, for example
-`-f -W 1920 -H 1080`, and is passed verbatim before `--`.
+`-f -W 1920 -H 1080`, and is passed verbatim before `--`. A game that follows
+the default and has no arguments of its own uses the default arguments saved in
+Settings; a game that overrides the toggle uses only its own field.
 
 ## Launch flow
 
@@ -281,7 +290,8 @@ A new **Tools** tab with the four defaults and the default gamescope arguments.
 The tab states that a game can override each default.
 
 This is also where the managed umu copy is removed, with a **Remove** button
-that appears only while Vanta's own copy is the one in use. Uninstalling belongs
+that appears whenever Vanta's own copy exists, even when a system `umu-run`
+currently takes precedence (the button then removes only Vanta's copy). Uninstalling belongs
 next to the control that installed it, and the editor is the wrong place for it:
 that tab is about one game, while the install is machine-wide. A system
 `umu-run` is never removed from either place.

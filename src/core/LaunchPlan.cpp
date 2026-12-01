@@ -372,7 +372,7 @@ LaunchPlan LaunchPlanBuilder::build(const Game &game, const AppSettings &setting
                 }
                 plan.umuApplied = true;
                 plan.umuExecutable = umu;
-                plan.umuGameId = UmuLauncher::gameIdFor(plan.realAppId, plan.fakeAppId, game.name, game.id);
+                plan.umuGameId = UmuLauncher::gameIdFor(plan.realAppId, game.name, game.id);
                 plan.diagnostics.append(QStringLiteral("umu-launcher: %1").arg(umu));
                 plan.diagnostics.append(QStringLiteral("umu game id: %1").arg(plan.umuGameId));
             }
@@ -533,15 +533,20 @@ LaunchPlan LaunchPlanBuilder::build(const Game &game, const AppSettings &setting
     // SteamLinuxRuntime wrapper, which is why this runs after the command is
     // complete. A missing binary is a diagnostic, never a failed launch.
     QStringList toolPrefix;
+    bool gamescopeApplied = false;
+    bool mangoHudApplied = false;
     if (game.gamescopeEnabled(settings)) {
         const QString gamescope = QStandardPaths::findExecutable(QStringLiteral("gamescope"));
         if (gamescope.isEmpty()) {
             plan.diagnostics.append(QStringLiteral(
                 "gamescope was requested for this launch, but it was not found on PATH. Launching without it."));
         } else {
-            // A game with no arguments of its own follows the global ones it
-            // inherited when it uses the default.
-            const QString configuredArguments = game.gamescopeArguments.trimmed().isEmpty()
+            // A game that follows the default inherits the global arguments
+            // when it has none of its own. A game that overrides the toggle
+            // uses its own field, so turning gamescope on for one game never
+            // picks up arguments meant for the default.
+            const bool followsDefault = game.gamescopeToggle == ToolToggle::UseDefault;
+            const QString configuredArguments = followsDefault && game.gamescopeArguments.trimmed().isEmpty()
                 ? settings.defaultGamescopeArguments
                 : game.gamescopeArguments;
             QStringList gamescopeArgs = splitArguments(configuredArguments);
@@ -552,6 +557,7 @@ LaunchPlan LaunchPlanBuilder::build(const Game &game, const AppSettings &setting
             toolPrefix << gamescope;
             toolPrefix << gamescopeArgs;
             toolPrefix << QStringLiteral("--");
+            gamescopeApplied = true;
         }
     }
     if (game.gameModeEnabled(settings)) {
@@ -570,6 +576,7 @@ LaunchPlan LaunchPlanBuilder::build(const Game &game, const AppSettings &setting
                 "MangoHud was requested for this launch, but mangohud was not found on PATH. Launching without it."));
         } else {
             toolPrefix << mangohud;
+            mangoHudApplied = true;
         }
     }
     if (!toolPrefix.isEmpty()) {
@@ -580,8 +587,7 @@ LaunchPlan LaunchPlanBuilder::build(const Game &game, const AppSettings &setting
         plan.arguments = wrapped;
         plan.diagnostics.append(QStringLiteral("Tool wrappers: %1").arg(toolPrefix.join(QLatin1Char(' '))));
     }
-    if (plan.umuApplied && !toolPrefix.isEmpty() && game.gamescopeEnabled(settings)
-        && game.mangoHudEnabled(settings)) {
+    if (plan.umuApplied && gamescopeApplied && mangoHudApplied) {
         plan.diagnostics.append(QStringLiteral(
             "MangoHud was requested together with gamescope and umu-launcher. umu-launcher clears "
             "LD_PRELOAD inside a gamescope session, so the overlay may not appear."));

@@ -1709,7 +1709,6 @@ void MainWindow::requestLaunch(const QString &gameId, bool applyOnlineFix)
 
 void MainWindow::continueLaunchWithPolicy(const QString &gameId, const OnlineFixInfo &info, bool applyFix)
 {
-    Q_UNUSED(info);
     m_pendingApplyFix = applyFix;
 
     // umu-launcher is the one wrapper Vanta can install itself, so a launch
@@ -1720,7 +1719,12 @@ void MainWindow::continueLaunchWithPolicy(const QString &gameId, const OnlineFix
         const Game game = m_library.gameById(gameId);
         if (game.runner == RunnerType::Proton && game.umuEnabled(m_library.settings())
             && UmuLauncher::executable().isEmpty()) {
-            if (!UmuInstallDialog::offer(game.name, UmuLauncher::lookupAppIdFor(game), &m_theme, this))
+            // Live detection can know the real app id before the library
+            // stores it, and that is the id the launch will use.
+            QString appId = UmuLauncher::normalizeAppId(info.realAppId);
+            if (appId.isEmpty())
+                appId = UmuLauncher::lookupAppIdFor(game);
+            if (!UmuInstallDialog::offer(game.name, appId, &m_theme, this))
                 setStatusMessage(Vanta::tr("Launching without umu-launcher."), 8000);
         }
     }

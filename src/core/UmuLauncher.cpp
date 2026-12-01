@@ -79,16 +79,40 @@ bool UmuLauncher::hasManagedCopy()
 
 QString UmuLauncher::gameIdFor(const Game &game)
 {
-    const QString real = game.realAppId.trimmed();
+    return gameIdFor(game.realAppId, game.fakeAppId, game.name, game.id);
+}
+
+QString UmuLauncher::gameIdFor(const QString &realAppId, const QString &fakeAppId, const QString &name,
+                               const QString &fallbackId)
+{
+    const QString real = normalizeAppId(realAppId);
     if (!real.isEmpty())
         return real;
-    const QString fake = game.fakeAppId.trimmed();
+    const QString fake = normalizeAppId(fakeAppId);
     if (!fake.isEmpty())
         return fake;
-    const QString slug = slugFor(game.name);
+    const QString slug = slugFor(name);
     if (!slug.isEmpty())
         return QStringLiteral("umu-") + slug;
-    return QStringLiteral("umu-") + game.id;
+    return QStringLiteral("umu-") + fallbackId;
+}
+
+QString UmuLauncher::lookupAppIdFor(const Game &game)
+{
+    return normalizeAppId(game.realAppId);
+}
+
+QString UmuLauncher::normalizeAppId(const QString &appId)
+{
+    QString id = appId.trimmed();
+    if (id.isEmpty())
+        return {};
+    int first = 0;
+    while (first + 1 < id.size() && id.at(first) == QLatin1Char('0'))
+        ++first;
+    if (first > 0)
+        id.remove(0, first);
+    return id;
 }
 
 QString UmuLauncher::protonDirectoryFor(const QString &protonCommand)

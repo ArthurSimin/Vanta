@@ -429,7 +429,7 @@ void AddEditDialog::buildToolsTab()
         probe.name = m_nameEdit->text().trimmed();
         probe.realAppId = m_realAppIdEdit->text().trimmed();
         probe.fakeAppId = m_fakeAppIdEdit->text().trimmed();
-        if (UmuInstallDialog::offer(probe.name, UmuLauncher::gameIdFor(probe), themeManager(), this))
+        if (UmuInstallDialog::offer(probe.name, UmuLauncher::lookupAppIdFor(probe), themeManager(), this))
             updateToolsUi();
     });
 

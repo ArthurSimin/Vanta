@@ -21,9 +21,21 @@ bool isManaged();
 // resolves to.
 bool hasManagedCopy();
 
+// The canonical form of a numeric Steam app id. Upstream names one fix file
+// per id without leading zeros, so "022380" has to become "22380".
+QString normalizeAppId(const QString &appId);
+
 // The id umu uses for protonfixes: the game's Steam app id when one is known,
 // otherwise a slug, which umu treats as a non-Steam entry.
 QString gameIdFor(const Game &game);
+// The same rule applied to ids resolved for a single launch, which can differ
+// from the stored ones after live OnlineFix detection.
+QString gameIdFor(const QString &realAppId, const QString &fakeAppId, const QString &name,
+                  const QString &fallbackId);
+
+// The id the fix index can answer for. Only a real Steam app id names a title
+// there; a fake overlay id names a different game, so it is not used.
+QString lookupAppIdFor(const Game &game);
 
 // The Proton build directory umu needs, which is the one holding a
 // toolmanifest.vdf. Empty when the command does not resolve to such a build.

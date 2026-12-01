@@ -1,6 +1,7 @@
 #include "UmuFixLookup.h"
 
 #include "I18n.h"
+#include "UmuLauncher.h"
 #include "Version.h"
 
 #include <QNetworkAccessManager>
@@ -24,7 +25,7 @@ void UmuFixLookup::check(const QString &appId)
         m_reply = nullptr;
     }
 
-    const QString trimmed = appId.trimmed();
+    const QString trimmed = UmuLauncher::normalizeAppId(appId);
     static const QRegularExpression digits(QStringLiteral("^\\d+$"));
     if (!digits.match(trimmed).hasMatch()) {
         // A slug or an empty id cannot name a file in the index, so say the

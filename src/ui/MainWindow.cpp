@@ -1720,7 +1720,7 @@ void MainWindow::continueLaunchWithPolicy(const QString &gameId, const OnlineFix
         const Game game = m_library.gameById(gameId);
         if (game.runner == RunnerType::Proton && game.umuEnabled(m_library.settings())
             && UmuLauncher::executable().isEmpty()) {
-            if (!UmuInstallDialog::offer(game.name, UmuLauncher::gameIdFor(game), &m_theme, this))
+            if (!UmuInstallDialog::offer(game.name, UmuLauncher::lookupAppIdFor(game), &m_theme, this))
                 setStatusMessage(Vanta::tr("Launching without umu-launcher."), 8000);
         }
     }

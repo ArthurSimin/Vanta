@@ -372,7 +372,7 @@ LaunchPlan LaunchPlanBuilder::build(const Game &game, const AppSettings &setting
                 }
                 plan.umuApplied = true;
                 plan.umuExecutable = umu;
-                plan.umuGameId = UmuLauncher::gameIdFor(game);
+                plan.umuGameId = UmuLauncher::gameIdFor(plan.realAppId, plan.fakeAppId, game.name, game.id);
                 plan.diagnostics.append(QStringLiteral("umu-launcher: %1").arg(umu));
                 plan.diagnostics.append(QStringLiteral("umu game id: %1").arg(plan.umuGameId));
             }

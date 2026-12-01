@@ -120,7 +120,11 @@ bool LaunchPlanBuilder::isControlledEnvironmentKey(const QString &key)
         QStringLiteral("STEAMGAMEID"),
         QStringLiteral("STEAMOVERLAYGAMEID"),
         QStringLiteral("ENABLE_VK_LAYER_VALVE_STEAM_OVERLAY_1"),
-        QStringLiteral("LD_PRELOAD")
+        QStringLiteral("LD_PRELOAD"),
+        // umu-launcher reads these, so a stored value would be overwritten at
+        // launch and silently ignored otherwise.
+        QStringLiteral("GAMEID"),
+        QStringLiteral("PROTONPATH")
     };
     return controlled.contains(key.trimmed().toUpper());
 }

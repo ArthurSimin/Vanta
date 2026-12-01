@@ -104,7 +104,6 @@ void UmuInstaller::handleReleaseReply(QNetworkReply *reply)
     }
 
     const QJsonObject release = document.object();
-    m_releaseTag = release.value(QStringLiteral("tag_name")).toString();
     const QJsonArray assets = release.value(QStringLiteral("assets")).toArray();
     const QString name = zipappAssetName(assets);
     const QString url = zipappAssetUrl(assets, name);
@@ -234,8 +233,10 @@ void UmuInstaller::beginVerification()
 {
     const QString staged = QDir(m_temporaryDir->path()).filePath(QStringLiteral("umu/umu-run"));
     const QFileInfo info(staged);
-    if (!info.isFile()) {
-        failOperation(Vanta::tr("The extracted umu-run entry point is missing."));
+    // tar would happily extract a symlink member, and following one would make
+    // Vanta copy whatever it points at into its own folder.
+    if (!info.isFile() || info.isSymLink()) {
+        failOperation(Vanta::tr("The extracted umu-run entry point is missing or is not a regular file."));
         return;
     }
     QFile::setPermissions(staged, QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner

@@ -54,6 +54,5 @@ private:
     QPointer<QProcess> m_process;
     QTemporaryDir *m_temporaryDir = nullptr;
     QString m_archivePath;
-    QString m_releaseTag;
     QString m_version;
 };

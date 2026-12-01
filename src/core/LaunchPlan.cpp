@@ -389,12 +389,13 @@ LaunchPlan LaunchPlanBuilder::build(const Game &game, const AppSettings &setting
         setEnvironment(QStringLiteral("WINEDLLOVERRIDES"), overrides);
         setEnvironment(QStringLiteral("WINEDEBUG"), wineDebugValue(settings.wineLogLevel));
         if (plan.umuApplied) {
-            // umu reads WINEPREFIX and then sets STEAM_COMPAT_DATA_PATH to it,
-            // so the game lands in the same pfx Vanta already keeps. Setting
-            // STEAM_COMPAT_DATA_PATH here would fight that.
+            // umu passes WINEPREFIX to Proton as STEAM_COMPAT_DATA_PATH, and
+            // Proton puts its prefix in <compat data>/pfx. Pointing umu at
+            // plan.winePrefix (the pfx itself) would create <pfx>/pfx and
+            // strand every prerequisite the plain Proton launch installed.
             setEnvironment(QStringLiteral("GAMEID"), plan.umuGameId);
             setEnvironment(QStringLiteral("PROTONPATH"), umuProtonDirectory);
-            setEnvironment(QStringLiteral("WINEPREFIX"), plan.winePrefix);
+            setEnvironment(QStringLiteral("WINEPREFIX"), plan.prefixBase);
         } else {
             setEnvironment(QStringLiteral("STEAM_COMPAT_DATA_PATH"), plan.prefixBase);
             setEnvironment(QStringLiteral("STEAM_COMPAT_CLIENT_INSTALL_PATH"), SteamIntegration::steamInstallRoot());

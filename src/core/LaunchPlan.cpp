@@ -539,7 +539,12 @@ LaunchPlan LaunchPlanBuilder::build(const Game &game, const AppSettings &setting
             plan.diagnostics.append(QStringLiteral(
                 "gamescope was requested for this launch, but it was not found on PATH. Launching without it."));
         } else {
-            QStringList gamescopeArgs = splitArguments(game.gamescopeArguments);
+            // A game with no arguments of its own follows the global ones it
+            // inherited when it uses the default.
+            const QString configuredArguments = game.gamescopeArguments.trimmed().isEmpty()
+                ? settings.defaultGamescopeArguments
+                : game.gamescopeArguments;
+            QStringList gamescopeArgs = splitArguments(configuredArguments);
             // Vanta adds its own separator, so a trailing one here would end up
             // splitting the command twice.
             if (!gamescopeArgs.isEmpty() && gamescopeArgs.last() == QStringLiteral("--"))

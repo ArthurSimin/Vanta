@@ -340,6 +340,35 @@ WineLogLevel wineLogLevelFromName(const QString &name)
     return WineLogLevel::Errors;
 }
 
+QString toolToggleName(ToolToggle value)
+{
+    switch (value) {
+    case ToolToggle::AlwaysOn: return QStringLiteral("on");
+    case ToolToggle::AlwaysOff: return QStringLiteral("off");
+    case ToolToggle::UseDefault: return QStringLiteral("default");
+    }
+    return QStringLiteral("default");
+}
+
+ToolToggle toolToggleFromName(const QString &name)
+{
+    if (name.compare(QStringLiteral("on"), Qt::CaseInsensitive) == 0) return ToolToggle::AlwaysOn;
+    if (name.compare(QStringLiteral("off"), Qt::CaseInsensitive) == 0) return ToolToggle::AlwaysOff;
+    // A token this version does not know must not switch a wrapper on, so an
+    // unknown value behaves like the settings default.
+    return ToolToggle::UseDefault;
+}
+
+bool resolveToolToggle(ToolToggle value, bool defaultValue)
+{
+    switch (value) {
+    case ToolToggle::AlwaysOn: return true;
+    case ToolToggle::AlwaysOff: return false;
+    case ToolToggle::UseDefault: break;
+    }
+    return defaultValue;
+}
+
 bool runnerIsWineLike(RunnerType type)
 {
     return type == RunnerType::Wine || type == RunnerType::Proton;

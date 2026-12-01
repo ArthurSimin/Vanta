@@ -24,6 +24,14 @@ struct LaunchPlan
     QString fakeAppId;
     bool onlineFixApplied = false;
     bool bepinexApplied = false;
+    // umu-launcher: requested means the game asked for it, applied means the
+    // launch really goes through it, missing means it was asked for and not
+    // found, in which case the plan still runs and says so in the diagnostics.
+    bool umuRequested = false;
+    bool umuApplied = false;
+    bool umuMissing = false;
+    QString umuExecutable;
+    QString umuGameId;
     bool usedSteamRuntime = false;
     bool steamRuntimeRequested = false;
     bool steamRuntimeUnavailable = false;

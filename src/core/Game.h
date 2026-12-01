@@ -9,6 +9,8 @@
 #include <QString>
 #include <QStringList>
 
+struct AppSettings;
+
 struct Game
 {
     QString id;
@@ -28,6 +30,13 @@ struct Game
     bool nativeWayland = false;
     bool steamOverlay = true;
     bool useSteamRuntime = false;
+    // Tools this game may be wrapped with. Each is a three-state choice so a
+    // game can follow the Settings default or override it in either direction.
+    ToolToggle umuToggle = ToolToggle::UseDefault;
+    ToolToggle gameModeToggle = ToolToggle::UseDefault;
+    ToolToggle mangoHudToggle = ToolToggle::UseDefault;
+    ToolToggle gamescopeToggle = ToolToggle::UseDefault;
+    QString gamescopeArguments;
     bool bepinexCompatibility = false;
     QString thunderstoreCommunity;
     QString wineDllOverrides;
@@ -47,6 +56,11 @@ struct Game
     QDateTime modifiedAt;
 
     bool executableExists() const;
+
+    bool umuEnabled(const AppSettings &settings) const;
+    bool gameModeEnabled(const AppSettings &settings) const;
+    bool mangoHudEnabled(const AppSettings &settings) const;
+    bool gamescopeEnabled(const AppSettings &settings) const;
 
     // True when the library should present an OnlineFix marker for this game.
     // A disabled mode hides every marker, because a badge the launch path
@@ -98,6 +112,14 @@ struct AppSettings
     QString steamGridDbApiKey;
     bool fetchCoversAutomatically = true;
     WineLogLevel wineLogLevel = WineLogLevel::Errors;
+
+    // Defaults for the per-game tool toggles. A game set to UseDefault follows
+    // these; an explicit per-game value overrides them.
+    bool defaultUmu = false;
+    bool defaultGameMode = false;
+    bool defaultMangoHud = false;
+    bool defaultGamescope = false;
+    QString defaultGamescopeArguments;
 
     // Persisted filter list. `hideNeedsAttention` removes the games the scan
     // flagged from every view, and `hiddenRunners` holds the display name of

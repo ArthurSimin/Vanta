@@ -14,6 +14,7 @@ class QBoxLayout;
 class QFrame;
 class QMouseEvent;
 class QPushButton;
+class QStackedWidget;
 class QVBoxLayout;
 class ThemeManager;
 
@@ -87,4 +88,12 @@ bool parseEnvironment(const QString &text, QMap<QString, QString> *environment, 
 QString environmentToText(const QMap<QString, QString> &environment);
 QString dataSize(qint64 bytes);
 void openContainingDirectory(const QString &path);
+}
+
+// Page transitions share one implementation so a new view gets the same timing
+// and the same respect for the animations setting.
+namespace UiMotion
+{
+void fadeIn(QWidget *widget, ThemeManager *theme, int duration = 160);
+void crossFade(QStackedWidget *stack, int index, ThemeManager *theme, int duration = 160);
 }

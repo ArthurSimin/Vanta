@@ -8,6 +8,8 @@
 #include "Scanner.h"
 #include "OnlineFix.h"
 #include "ThemeManager.h"
+#include "UmuInstallDialog.h"
+#include "UmuLauncher.h"
 
 #include <QCheckBox>
 #include <QComboBox>
@@ -96,6 +98,7 @@ AddEditDialog::AddEditDialog(const Game &game, bool adding, const AppSettings &s
 
     buildGeneralTab();
     buildRunnerTab();
+    buildToolsTab();
     buildOnlineFixTab();
     buildEnvironmentTab();
 
@@ -377,6 +380,149 @@ void AddEditDialog::buildRunnerTab()
     m_tabs->addTab(makeScrollArea(content, m_tabs), Vanta::tr("Runner"));
 }
 
+void AddEditDialog::buildToolsTab()
+{
+    auto *content = new QWidget;
+    auto *form = formFor(content);
+
+    const auto makeCombo = [content](bool defaultValue) {
+        auto *combo = new QComboBox(content);
+        combo->addItem(Vanta::tr("Use the default (%1)").arg(defaultValue ? Vanta::tr("on") : Vanta::tr("off")),
+                       static_cast<int>(ToolToggle::UseDefault));
+        combo->addItem(Vanta::tr("Always on"), static_cast<int>(ToolToggle::AlwaysOn));
+        combo->addItem(Vanta::tr("Always off"), static_cast<int>(ToolToggle::AlwaysOff));
+        return combo;
+    };
+    // Each row is a chooser with the state of the program underneath, so an
+    // empty "not found" is visible before the game is launched rather than only
+    // in the launch log.
+    const auto addRow = [content, form](const QString &label, QComboBox *combo,
+                                        QLabel **status) -> QWidget * {
+        auto *cell = new QWidget(content);
+        auto *layout = new QVBoxLayout(cell);
+        layout->setContentsMargins(0, 0, 0, 0);
+        layout->setSpacing(3);
+        layout->addWidget(combo);
+        auto *statusLabel = new QLabel(cell);
+        statusLabel->setWordWrap(true);
+        layout->addWidget(statusLabel);
+        form->addRow(label, cell);
+        *status = statusLabel;
+        return cell;
+    };
+
+    m_umuCombo = makeCombo(m_settings.defaultUmu);
+    m_umuCombo->setObjectName(QStringLiteral("umuToggleCombo"));
+    m_umuCombo->setToolTip(Vanta::tr(
+        "Runs the Proton build through umu-launcher so the game's protonfixes apply outside Steam."));
+    QWidget *umuCell = addRow(Vanta::tr("umu-launcher"), m_umuCombo, &m_umuStatus);
+
+    m_umuInstallButton = new QPushButton(Vanta::tr("Install umu-launcher"), umuCell);
+    m_umuInstallButton->setCursor(Qt::PointingHandCursor);
+    m_umuInstallButton->setAutoDefault(false);
+    UiHelp::makeFlat(m_umuInstallButton);
+    qobject_cast<QVBoxLayout *>(umuCell->layout())->addWidget(m_umuInstallButton, 0, Qt::AlignLeft);
+    connect(m_umuInstallButton, &QPushButton::clicked, this, [this] {
+        // The editor may hold unsaved edits, so the offer uses what is on
+        // screen instead of the stored game.
+        Game probe = m_game;
+        probe.name = m_nameEdit->text().trimmed();
+        probe.realAppId = m_realAppIdEdit->text().trimmed();
+        probe.fakeAppId = m_fakeAppIdEdit->text().trimmed();
+        if (UmuInstallDialog::offer(probe.name, UmuLauncher::lookupAppIdFor(probe), themeManager(), this))
+            updateToolsUi();
+    });
+
+    m_gameModeCombo = makeCombo(m_settings.defaultGameMode);
+    m_gameModeCombo->setObjectName(QStringLiteral("gameModeToggleCombo"));
+    addRow(Vanta::tr("GameMode"), m_gameModeCombo, &m_gameModeStatus);
+
+    m_mangoHudCombo = makeCombo(m_settings.defaultMangoHud);
+    m_mangoHudCombo->setObjectName(QStringLiteral("mangoHudToggleCombo"));
+    addRow(Vanta::tr("MangoHud"), m_mangoHudCombo, &m_mangoHudStatus);
+
+    m_gamescopeCombo = makeCombo(m_settings.defaultGamescope);
+    m_gamescopeCombo->setObjectName(QStringLiteral("gamescopeToggleCombo"));
+    addRow(Vanta::tr("gamescope"), m_gamescopeCombo, &m_gamescopeStatus);
+    connect(m_gamescopeCombo, QOverload<int>::of(&QComboBox::currentIndexChanged), this,
+            [this] { updateToolsUi(); });
+
+    m_gamescopeArgsEdit = new QLineEdit(content);
+    m_gamescopeArgsEdit->setObjectName(QStringLiteral("gamescopeArgumentsEdit"));
+    m_gamescopeArgsEdit->setPlaceholderText(QStringLiteral("-f -W 1920 -H 1080"));
+    form->addRow(Vanta::tr("gamescope arguments"), m_gamescopeArgsEdit);
+
+    form->addRow(UiHelp::helpLabel(
+        Vanta::tr("These wrappers run on the host, outside the game's runner. A program that is not "
+                  "installed is reported in the launch log and the game starts without it."),
+        content));
+    form->addRow(UiHelp::helpLabel(
+        Vanta::tr("umu-launcher replaces Vanta's Proton command. It needs a Proton build that ships a "
+                  "toolmanifest.vdf file, which every modern GE-Proton and Proton build does."),
+        content));
+
+    m_tabs->addTab(makeScrollArea(content, m_tabs), Vanta::tr("Tools"));
+}
+
+void AddEditDialog::updateToolsUi()
+{
+    const auto runner = static_cast<RunnerType>(m_runnerCombo->currentData().toInt());
+    const bool proton = runner == RunnerType::Proton;
+
+    const auto setStatus = [](QLabel *label, const QString &text, bool warning) {
+        label->setText(text);
+        label->setProperty("class", warning ? QStringLiteral("warning") : QStringLiteral("muted"));
+        label->style()->unpolish(label);
+        label->style()->polish(label);
+    };
+
+    const auto describe = [&setStatus](QLabel *label, const QString &program, const QString &path,
+                                       const QString &missingText) {
+        if (path.isEmpty()) {
+            setStatus(label, missingText, true);
+            return;
+        }
+        setStatus(label, Vanta::tr("%1: %2").arg(program, QDir::toNativeSeparators(path)), false);
+    };
+
+    describe(m_gameModeStatus, QStringLiteral("gamemoderun"),
+             QStandardPaths::findExecutable(QStringLiteral("gamemoderun")),
+             Vanta::tr("gamemoderun was not found on PATH. Install GameMode to use it."));
+    describe(m_mangoHudStatus, QStringLiteral("mangohud"),
+             QStandardPaths::findExecutable(QStringLiteral("mangohud")),
+             Vanta::tr("mangohud was not found on PATH. Install MangoHud to use it."));
+    describe(m_gamescopeStatus, QStringLiteral("gamescope"),
+             QStandardPaths::findExecutable(QStringLiteral("gamescope")),
+             Vanta::tr("gamescope was not found on PATH. Install it to use it."));
+
+    const QString umu = UmuLauncher::executable();
+    if (umu.isEmpty()) {
+        setStatus(m_umuStatus,
+                  proton ? Vanta::tr("umu-run was not found. Install it here, or leave umu off for this game.")
+                         : Vanta::tr("umu-launcher needs the Proton runner, and this game runs %1.")
+                               .arg(runnerDisplayName(runner)),
+                  true);
+    } else {
+        const QString version = UmuLauncher::versionString(umu);
+        QString text = version.isEmpty()
+            ? Vanta::tr("umu-run: %1").arg(QDir::toNativeSeparators(umu))
+            : Vanta::tr("%1 at %2").arg(version, QDir::toNativeSeparators(umu));
+        if (UmuLauncher::isManaged())
+            text += QLatin1Char(' ') + Vanta::tr("(installed by Vanta)");
+        if (!proton) {
+            text += QLatin1Char(' ')
+                + Vanta::tr("It is not used while this game runs %1.").arg(runnerDisplayName(runner));
+        }
+        setStatus(m_umuStatus, text, !proton);
+    }
+    m_umuCombo->setEnabled(proton);
+    m_umuInstallButton->setVisible(umu.isEmpty() && proton);
+
+    const bool gamescopeOn = resolveToolToggle(
+        static_cast<ToolToggle>(m_gamescopeCombo->currentData().toInt()), m_settings.defaultGamescope);
+    m_gamescopeArgsEdit->setEnabled(gamescopeOn);
+}
+
 void AddEditDialog::buildOnlineFixTab()
 {
     auto *content = new QWidget;
@@ -476,6 +622,16 @@ void AddEditDialog::loadFromGame()
     m_overridesEdit->setText(m_game.wineDllOverrides);
     m_preArgumentsEdit->setText(m_game.preArguments);
 
+    const auto selectToggle = [](QComboBox *combo, ToolToggle value) {
+        const int index = combo->findData(static_cast<int>(value));
+        combo->setCurrentIndex(index >= 0 ? index : 0);
+    };
+    selectToggle(m_umuCombo, m_game.umuToggle);
+    selectToggle(m_gameModeCombo, m_game.gameModeToggle);
+    selectToggle(m_mangoHudCombo, m_game.mangoHudToggle);
+    selectToggle(m_gamescopeCombo, m_game.gamescopeToggle);
+    m_gamescopeArgsEdit->setText(m_game.gamescopeArguments);
+
     const int modeIndex = m_onlineFixModeCombo->findData(static_cast<int>(m_game.onlineFixMode));
     m_onlineFixModeCombo->setCurrentIndex(modeIndex >= 0 ? modeIndex : 0);
     m_realAppIdEdit->setText(m_game.realAppId);
@@ -559,6 +715,8 @@ void AddEditDialog::updateRunnerUi()
         m_bepInExCheck->setToolTip(Vanta::tr(
             "BepInEx can only be loaded for Native, Wine and Proton launches."));
     }
+
+    updateToolsUi();
 }
 
 void AddEditDialog::refreshDetection(bool applyDetectedValues)
@@ -939,23 +1097,23 @@ void AddEditDialog::validateAndAccept()
     const QString fakeAppId = m_fakeAppIdEdit->text().trimmed();
     const QRegularExpression digits(QStringLiteral("^\\d*$"));
     if (!realAppId.isEmpty() && !digits.match(realAppId).hasMatch()) {
-        showError(Vanta::tr("The real app ID must contain digits only."), 2);
+        showError(Vanta::tr("The real app ID must contain digits only."), 3);
         return;
     }
     if (!fakeAppId.isEmpty() && !digits.match(fakeAppId).hasMatch()) {
-        showError(Vanta::tr("The fake app ID must contain digits only."), 2);
+        showError(Vanta::tr("The fake app ID must contain digits only."), 3);
         return;
     }
 
     QMap<QString, QString> environment;
     QString environmentError;
     if (!UiHelp::parseEnvironment(m_environmentEdit->toPlainText(), &environment, &environmentError)) {
-        showError(environmentError, 3);
+        showError(environmentError, 4);
         return;
     }
     for (auto it = environment.constBegin(); it != environment.constEnd(); ++it) {
         if (LaunchPlanBuilder::isControlledEnvironmentKey(it.key())) {
-            showError(Vanta::tr("%1 is controlled by Vanta and cannot be stored per game. Set it through the Runner options instead.").arg(it.key()), 3);
+            showError(Vanta::tr("%1 is controlled by Vanta and cannot be stored per game. Set it through the Runner options instead.").arg(it.key()), 4);
             return;
         }
     }
@@ -969,6 +1127,11 @@ void AddEditDialog::validateAndAccept()
     game.executable = executable;
     game.launchArguments = m_argumentsEdit->text();
     game.preArguments = m_preArgumentsEdit->text();
+    game.umuToggle = static_cast<ToolToggle>(m_umuCombo->currentData().toInt());
+    game.gameModeToggle = static_cast<ToolToggle>(m_gameModeCombo->currentData().toInt());
+    game.mangoHudToggle = static_cast<ToolToggle>(m_mangoHudCombo->currentData().toInt());
+    game.gamescopeToggle = static_cast<ToolToggle>(m_gamescopeCombo->currentData().toInt());
+    game.gamescopeArguments = m_gamescopeArgsEdit->text().trimmed();
     game.workingDirectory = workingDirectory;
     game.runner = runner;
     game.platform = static_cast<Platform>(m_platformCombo->currentData().toInt());

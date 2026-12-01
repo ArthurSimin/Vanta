@@ -115,6 +115,9 @@ src/
     LaunchPlan.*        Builds the argv/env for a launch
     RunnerDetector.*    Finds Wine/Proton installs across launchers
     RunnerInstaller.*   Installs and uninstalls Wine/GE-Proton
+    UmuLauncher.*       Finds umu-run, the game id and the Proton build it needs
+    UmuFixLookup.*      Reads the umu fix index for a Steam app id
+    UmuInstaller.*      Installs, verifies and removes the managed umu zipapp
     LibraryImporter.*   Read-only Lutris/Heroic discovery and porting
     OnlineFix.*         Signature detection and confirmed INI writes
     Prerequisites.*     Missing Windows runtimes and the installers a game ships
@@ -140,6 +143,7 @@ src/
     CoverPickerDialog.* Artwork grid with preview
     LibraryImportDialog.* External library picker with duplicate marking
     RunnerInstallDialog.* Runner download/uninstall with version picker
+    UmuInstallDialog.*  Fix-index answer and the managed umu install
     SettingsDialog.*    Preferences and runner/import entry points
     Sidebar.*           Source grouping and filter list
     UpdateBanner.*      Newer-release strip above the library

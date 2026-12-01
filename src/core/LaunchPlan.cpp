@@ -3,6 +3,7 @@
 #include "OnlineFix.h"
 #include "RunnerDetector.h"
 #include "SteamPrecondition.h"
+#include "UmuLauncher.h"
 
 #include <QDir>
 #include <QFileInfo>
@@ -119,7 +120,11 @@ bool LaunchPlanBuilder::isControlledEnvironmentKey(const QString &key)
         QStringLiteral("STEAMGAMEID"),
         QStringLiteral("STEAMOVERLAYGAMEID"),
         QStringLiteral("ENABLE_VK_LAYER_VALVE_STEAM_OVERLAY_1"),
-        QStringLiteral("LD_PRELOAD")
+        QStringLiteral("LD_PRELOAD"),
+        // umu-launcher reads these, so a stored value would be overwritten at
+        // launch and silently ignored otherwise.
+        QStringLiteral("GAMEID"),
+        QStringLiteral("PROTONPATH")
     };
     return controlled.contains(key.trimmed().toUpper());
 }
@@ -242,6 +247,15 @@ LaunchPlan LaunchPlanBuilder::build(const Game &game, const AppSettings &setting
     if (plan.fakeAppId.isEmpty())
         plan.fakeAppId = game.fakeAppId;
 
+    // A runner change can leave umu switched on for a game that no longer runs
+    // Proton. It cannot do anything there, and a stale toggle must not fail a
+    // launch the user did not touch.
+    if (game.runner != RunnerType::Proton && game.umuEnabled(settings)) {
+        plan.diagnostics.append(QStringLiteral(
+            "umu-launcher is enabled for this game, but it only runs Proton builds. "
+            "The game starts with the configured runner."));
+    }
+
     const QString executable = QFileInfo(game.executable).absoluteFilePath();
     QStringList command;
     QStringList postArgs = splitArguments(game.launchArguments);
@@ -332,12 +346,59 @@ LaunchPlan LaunchPlanBuilder::build(const Game &game, const AppSettings &setting
         }
         const QString overrides = OnlineFixOverrides::compose(game, onlineFixInfo, onlineFixActive, plan.bepinexApplied);
         plan.composedOverrides = overrides;
-        command << proton << QStringLiteral("run") << executable;
-        command << postArgs;
+
+        // umu replaces the plain `proton run` command. It needs a build with a
+        // toolmanifest.vdf, because that is how it asks Proton which runtime
+        // container to use; a build without one is a wrong setting, not a
+        // missing optional tool, so it fails instead of running plain Proton
+        // while the toggle still says umu.
+        plan.umuRequested = game.umuEnabled(settings);
+        QString umuProtonDirectory;
+        if (plan.umuRequested) {
+            const QString umu = UmuLauncher::executable();
+            if (umu.isEmpty()) {
+                plan.umuMissing = true;
+                plan.diagnostics.append(QStringLiteral(
+                    "umu-launcher was requested for this launch but is not installed. Launching with plain Proton."));
+            } else {
+                umuProtonDirectory = UmuLauncher::protonDirectoryFor(proton);
+                if (umuProtonDirectory.isEmpty()) {
+                    if (error) {
+                        *error = Vanta::tr("umu-launcher needs a Proton build with a toolmanifest.vdf file. "
+                                           "%1 has none. Choose another build in the Runner tab.")
+                                     .arg(proton);
+                    }
+                    return {};
+                }
+                plan.umuApplied = true;
+                plan.umuExecutable = umu;
+                plan.umuGameId = UmuLauncher::gameIdFor(plan.realAppId, game.name, game.id);
+                plan.diagnostics.append(QStringLiteral("umu-launcher: %1").arg(umu));
+                plan.diagnostics.append(QStringLiteral("umu game id: %1").arg(plan.umuGameId));
+            }
+        }
+
+        if (plan.umuApplied) {
+            command << plan.umuExecutable << executable;
+            command << postArgs;
+        } else {
+            command << proton << QStringLiteral("run") << executable;
+            command << postArgs;
+        }
         setEnvironment(QStringLiteral("WINEDLLOVERRIDES"), overrides);
         setEnvironment(QStringLiteral("WINEDEBUG"), wineDebugValue(settings.wineLogLevel));
-        setEnvironment(QStringLiteral("STEAM_COMPAT_DATA_PATH"), plan.prefixBase);
-        setEnvironment(QStringLiteral("STEAM_COMPAT_CLIENT_INSTALL_PATH"), SteamIntegration::steamInstallRoot());
+        if (plan.umuApplied) {
+            // umu passes WINEPREFIX to Proton as STEAM_COMPAT_DATA_PATH, and
+            // Proton puts its prefix in <compat data>/pfx. Pointing umu at
+            // plan.winePrefix (the pfx itself) would create <pfx>/pfx and
+            // strand every prerequisite the plain Proton launch installed.
+            setEnvironment(QStringLiteral("GAMEID"), plan.umuGameId);
+            setEnvironment(QStringLiteral("PROTONPATH"), umuProtonDirectory);
+            setEnvironment(QStringLiteral("WINEPREFIX"), plan.prefixBase);
+        } else {
+            setEnvironment(QStringLiteral("STEAM_COMPAT_DATA_PATH"), plan.prefixBase);
+            setEnvironment(QStringLiteral("STEAM_COMPAT_CLIENT_INSTALL_PATH"), SteamIntegration::steamInstallRoot());
+        }
         if (game.wineD3D)
             setEnvironment(QStringLiteral("PROTON_USE_WINED3D"), QStringLiteral("1"));
         if (game.nativeWayland)
@@ -348,40 +409,50 @@ LaunchPlan LaunchPlanBuilder::build(const Game &game, const AppSettings &setting
         }
 
         if (game.steamOverlay) {
-            const QString steam = SteamIntegration::steamInstallRoot();
-            QStringList overlayPaths;
-            for (const QString &relative : {QStringLiteral("ubuntu12_32/gameoverlayrenderer.so"),
-                                            QStringLiteral("ubuntu12_64/gameoverlayrenderer.so")}) {
-                const QString candidate = QDir(steam).filePath(relative);
-                if (QFileInfo(candidate).isFile())
-                    overlayPaths.append(candidate);
-            }
-            if (!overlayPaths.isEmpty()) {
-                const QString existing = plan.environment.value(QStringLiteral("LD_PRELOAD"));
-                QString preload = QStringLiteral(":") + overlayPaths.join(QLatin1Char(':'));
-                if (!existing.isEmpty())
-                    preload += QLatin1Char(':') + existing;
-                setEnvironment(QStringLiteral("LD_PRELOAD"), preload);
-                setEnvironment(QStringLiteral("ENABLE_VK_LAYER_VALVE_steam_overlay_1"), QStringLiteral("1"));
-                const QString overlayId = plan.fakeAppId.isEmpty() ? QStringLiteral("480") : plan.fakeAppId;
-                setEnvironment(QStringLiteral("SteamOverlayGameId"), overlayId);
+            if (plan.umuApplied) {
+                plan.diagnostics.append(QStringLiteral(
+                    "The Steam overlay was skipped: umu-launcher clears LD_PRELOAD before starting the game."));
             } else {
-                plan.diagnostics.append(QStringLiteral("The Steam overlay was requested, but its renderer libraries were not found under %1.").arg(steam));
+                const QString steam = SteamIntegration::steamInstallRoot();
+                QStringList overlayPaths;
+                for (const QString &relative : {QStringLiteral("ubuntu12_32/gameoverlayrenderer.so"),
+                                                QStringLiteral("ubuntu12_64/gameoverlayrenderer.so")}) {
+                    const QString candidate = QDir(steam).filePath(relative);
+                    if (QFileInfo(candidate).isFile())
+                        overlayPaths.append(candidate);
+                }
+                if (!overlayPaths.isEmpty()) {
+                    const QString existing = plan.environment.value(QStringLiteral("LD_PRELOAD"));
+                    QString preload = QStringLiteral(":") + overlayPaths.join(QLatin1Char(':'));
+                    if (!existing.isEmpty())
+                        preload += QLatin1Char(':') + existing;
+                    setEnvironment(QStringLiteral("LD_PRELOAD"), preload);
+                    setEnvironment(QStringLiteral("ENABLE_VK_LAYER_VALVE_steam_overlay_1"), QStringLiteral("1"));
+                    const QString overlayId = plan.fakeAppId.isEmpty() ? QStringLiteral("480") : plan.fakeAppId;
+                    setEnvironment(QStringLiteral("SteamOverlayGameId"), overlayId);
+                } else {
+                    plan.diagnostics.append(QStringLiteral("The Steam overlay was requested, but its renderer libraries were not found under %1.").arg(steam));
+                }
             }
         }
 
         plan.steamRuntimeRequested = game.useSteamRuntime;
         if (game.useSteamRuntime) {
-            const QString runtime = SteamIntegration::findSteamRuntime(proton);
-            if (runtime.isEmpty()) {
-                plan.steamRuntimeUnavailable = true;
-                plan.diagnostics.append(QStringLiteral("SteamLinuxRuntime was requested but could not be resolved. Launching without the runtime wrapper."));
+            if (plan.umuApplied) {
+                plan.diagnostics.append(QStringLiteral(
+                    "The SteamLinuxRuntime wrapper was skipped: umu-launcher runs the game in its own runtime container."));
             } else {
-                plan.usedSteamRuntime = true;
-                plan.diagnostics.append(QStringLiteral("SteamLinuxRuntime wrapper: %1").arg(runtime));
-                QStringList wrapped;
-                wrapped << runtime << QStringLiteral("--") << command;
-                command = wrapped;
+                const QString runtime = SteamIntegration::findSteamRuntime(proton);
+                if (runtime.isEmpty()) {
+                    plan.steamRuntimeUnavailable = true;
+                    plan.diagnostics.append(QStringLiteral("SteamLinuxRuntime was requested but could not be resolved. Launching without the runtime wrapper."));
+                } else {
+                    plan.usedSteamRuntime = true;
+                    plan.diagnostics.append(QStringLiteral("SteamLinuxRuntime wrapper: %1").arg(runtime));
+                    QStringList wrapped;
+                    wrapped << runtime << QStringLiteral("--") << command;
+                    command = wrapped;
+                }
             }
         }
         plan.wineServer = wineServerFor(game, proton);
@@ -453,6 +524,73 @@ LaunchPlan LaunchPlanBuilder::build(const Game &game, const AppSettings &setting
         if (error)
             *error = Vanta::tr("The working directory does not exist: %1").arg(plan.workingDirectory);
         return {};
+    }
+
+    // Gamescope, GameMode and MangoHud wrap the whole command from the outside
+    // in, so they sit around the runner instead of inside it. Gamescope is
+    // outermost: the overlay and GameMode have to live in the session it
+    // creates. These are host programs, so they also go outside a
+    // SteamLinuxRuntime wrapper, which is why this runs after the command is
+    // complete. A missing binary is a diagnostic, never a failed launch.
+    QStringList toolPrefix;
+    bool gamescopeApplied = false;
+    bool mangoHudApplied = false;
+    if (game.gamescopeEnabled(settings)) {
+        const QString gamescope = QStandardPaths::findExecutable(QStringLiteral("gamescope"));
+        if (gamescope.isEmpty()) {
+            plan.diagnostics.append(QStringLiteral(
+                "gamescope was requested for this launch, but it was not found on PATH. Launching without it."));
+        } else {
+            // A game that follows the default inherits the global arguments
+            // when it has none of its own. A game that overrides the toggle
+            // uses its own field, so turning gamescope on for one game never
+            // picks up arguments meant for the default.
+            const bool followsDefault = game.gamescopeToggle == ToolToggle::UseDefault;
+            const QString configuredArguments = followsDefault && game.gamescopeArguments.trimmed().isEmpty()
+                ? settings.defaultGamescopeArguments
+                : game.gamescopeArguments;
+            QStringList gamescopeArgs = splitArguments(configuredArguments);
+            // Vanta adds its own separator, so a trailing one here would end up
+            // splitting the command twice.
+            if (!gamescopeArgs.isEmpty() && gamescopeArgs.last() == QStringLiteral("--"))
+                gamescopeArgs.removeLast();
+            toolPrefix << gamescope;
+            toolPrefix << gamescopeArgs;
+            toolPrefix << QStringLiteral("--");
+            gamescopeApplied = true;
+        }
+    }
+    if (game.gameModeEnabled(settings)) {
+        const QString gamemode = QStandardPaths::findExecutable(QStringLiteral("gamemoderun"));
+        if (gamemode.isEmpty()) {
+            plan.diagnostics.append(QStringLiteral(
+                "GameMode was requested for this launch, but gamemoderun was not found on PATH. Launching without it."));
+        } else {
+            toolPrefix << gamemode;
+        }
+    }
+    if (game.mangoHudEnabled(settings)) {
+        const QString mangohud = QStandardPaths::findExecutable(QStringLiteral("mangohud"));
+        if (mangohud.isEmpty()) {
+            plan.diagnostics.append(QStringLiteral(
+                "MangoHud was requested for this launch, but mangohud was not found on PATH. Launching without it."));
+        } else {
+            toolPrefix << mangohud;
+            mangoHudApplied = true;
+        }
+    }
+    if (!toolPrefix.isEmpty()) {
+        QStringList wrapped = toolPrefix;
+        wrapped << plan.program << plan.arguments;
+        plan.program = wrapped.first();
+        wrapped.removeFirst();
+        plan.arguments = wrapped;
+        plan.diagnostics.append(QStringLiteral("Tool wrappers: %1").arg(toolPrefix.join(QLatin1Char(' '))));
+    }
+    if (plan.umuApplied && gamescopeApplied && mangoHudApplied) {
+        plan.diagnostics.append(QStringLiteral(
+            "MangoHud was requested together with gamescope and umu-launcher. umu-launcher clears "
+            "LD_PRELOAD inside a gamescope session, so the overlay may not appear."));
     }
 
     QStringList preArgs = splitArguments(game.preArguments);

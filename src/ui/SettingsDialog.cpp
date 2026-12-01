@@ -8,6 +8,9 @@
 #include "RunnerInstallDialog.h"
 #include "Storage.h"
 #include "ThemeManager.h"
+#include "UmuInstallDialog.h"
+#include "UmuInstaller.h"
+#include "UmuLauncher.h"
 
 #include <QCheckBox>
 #include <QComboBox>
@@ -20,6 +23,7 @@
 #include <QLabel>
 #include <QLineEdit>
 #include <QListWidget>
+#include <QMessageBox>
 #include <QPushButton>
 #include <QScrollArea>
 #include <QSpinBox>
@@ -59,10 +63,27 @@ SettingsDialog::SettingsDialog(const AppSettings &settings, ThemeManager *theme,
     setMinimumSize(760, 620);
     resize(820, 720);
     m_originalTheme = m_theme ? m_theme->choice() : settings.theme;
+    m_umuInstaller = new UmuInstaller(this);
+    connect(m_umuInstaller, &UmuInstaller::finished, this, [this](const QString &message) {
+        refreshToolsUi();
+        m_umuToolsStatus->setProperty("class", QString());
+        m_umuToolsStatus->setText(message);
+        m_umuToolsStatus->style()->unpolish(m_umuToolsStatus);
+        m_umuToolsStatus->style()->polish(m_umuToolsStatus);
+    });
+    connect(m_umuInstaller, &UmuInstaller::failed, this, [this](const QString &message) {
+        refreshToolsUi();
+        m_umuToolsStatus->setText(message);
+        m_umuToolsStatus->setProperty("class", QStringLiteral("warning"));
+        m_umuToolsStatus->style()->unpolish(m_umuToolsStatus);
+        m_umuToolsStatus->style()->polish(m_umuToolsStatus);
+    });
+
     buildUi();
     loadFromSettings();
     refreshIcons();
     refreshRunnerSummary();
+    refreshToolsUi();
     if (m_theme) {
         connect(m_theme, &ThemeManager::themeChanged, this, &SettingsDialog::refreshIcons);
         connect(m_themeCombo, &QComboBox::currentIndexChanged, this, &SettingsDialog::applyThemePreview);
@@ -125,8 +146,12 @@ void SettingsDialog::buildUi()
                   "settings are saved."),
         appearance));
 
-    m_animationsCheck = new QCheckBox(Vanta::tr("Enable subtle hover and selection animations"), appearance);
+    m_animationsCheck = new QCheckBox(Vanta::tr("Enable interface animations"), appearance);
     appearanceForm->addRow(QString(), m_animationsCheck);
+    appearanceForm->addRow(UiHelp::helpLabel(
+        Vanta::tr("Hover, selection, page and dialog transitions. Turning this off makes every change "
+                  "instant, including switching between the grid and the list."),
+        appearance));
 
     m_coverSizeCombo = new QComboBox(appearance);
     m_coverSizeCombo->addItem(coverSizeDisplayName(CoverSize::Small), static_cast<int>(CoverSize::Small));
@@ -279,6 +304,84 @@ void SettingsDialog::buildUi()
         runners));
     tabs->addTab(scrollPage(runners, tabs), Vanta::tr("Runners"));
 
+    auto *tools = new QWidget;
+    auto *toolsForm = formFor(tools);
+    toolsForm->addRow(UiHelp::helpLabel(
+        Vanta::tr("These defaults apply to every game whose Tools tab says “Use the default”. "
+                  "A game can override each one in either direction."),
+        tools));
+
+    m_defaultUmuCheck = new QCheckBox(Vanta::tr("Run Proton games through umu-launcher"), tools);
+    m_defaultUmuCheck->setObjectName(QStringLiteral("settingsUmuDefaultCheck"));
+    toolsForm->addRow(QString(), m_defaultUmuCheck);
+    m_defaultUmuCheck->setToolTip(Vanta::tr(
+        "umu-launcher applies the game's protonfixes without Steam. It only affects games that use the "
+        "Proton runner."));
+
+    m_defaultGameModeCheck = new QCheckBox(Vanta::tr("Wrap launches with GameMode"), tools);
+    m_defaultGameModeCheck->setObjectName(QStringLiteral("settingsGameModeDefaultCheck"));
+    toolsForm->addRow(QString(), m_defaultGameModeCheck);
+
+    m_defaultMangoHudCheck = new QCheckBox(Vanta::tr("Wrap launches with MangoHud"), tools);
+    m_defaultMangoHudCheck->setObjectName(QStringLiteral("settingsMangoHudDefaultCheck"));
+    toolsForm->addRow(QString(), m_defaultMangoHudCheck);
+
+    m_defaultGamescopeCheck = new QCheckBox(Vanta::tr("Wrap launches with gamescope"), tools);
+    m_defaultGamescopeCheck->setObjectName(QStringLiteral("settingsGamescopeDefaultCheck"));
+    toolsForm->addRow(QString(), m_defaultGamescopeCheck);
+
+    m_defaultGamescopeArgsEdit = new QLineEdit(tools);
+    m_defaultGamescopeArgsEdit->setObjectName(QStringLiteral("defaultGamescopeArgumentsEdit"));
+    m_defaultGamescopeArgsEdit->setPlaceholderText(QStringLiteral("-f -W 1920 -H 1080"));
+    toolsForm->addRow(Vanta::tr("gamescope arguments"), m_defaultGamescopeArgsEdit);
+
+    toolsForm->addRow(UiHelp::helpLabel(
+        Vanta::tr("A wrapper that is not installed is reported in the launch log and the game starts "
+                  "without it. Vanta never downloads gamescope, MangoHud or GameMode."),
+        tools));
+
+    m_umuToolsStatus = UiHelp::helpLabel(QString(), tools);
+    m_umuToolsStatus->setObjectName(QStringLiteral("settingsUmuStatus"));
+    m_umuToolsStatus->setTextInteractionFlags(Qt::TextSelectableByMouse);
+    toolsForm->addRow(m_umuToolsStatus);
+
+    m_umuInstallButton = new QPushButton(Vanta::tr("Install umu-launcher"), tools);
+    m_umuInstallButton->setObjectName(QStringLiteral("settingsUmuInstallButton"));
+    m_umuInstallButton->setCursor(Qt::PointingHandCursor);
+    m_umuInstallButton->setAutoDefault(false);
+    connect(m_umuInstallButton, &QPushButton::clicked, this, [this] {
+        UmuInstallDialog::offer(QString(), QString(), m_theme, this);
+        refreshToolsUi();
+    });
+    toolsForm->addRow(QString(), m_umuInstallButton);
+
+    m_umuRemoveButton = new QPushButton(Vanta::tr("Remove the umu-launcher Vanta installed"), tools);
+    m_umuRemoveButton->setObjectName(QStringLiteral("settingsUmuRemoveButton"));
+    m_umuRemoveButton->setCursor(Qt::PointingHandCursor);
+    m_umuRemoveButton->setAutoDefault(false);
+    UiHelp::makeDanger(m_umuRemoveButton);
+    connect(m_umuRemoveButton, &QPushButton::clicked, this, [this] {
+        // Same confirmation as the runner uninstall buttons: removing a copy
+        // cannot be undone from the app.
+        const auto reply = QMessageBox::question(
+            this,
+            Vanta::tr("Remove umu-launcher"),
+            Vanta::tr("Remove the umu-launcher copy Vanta installed?\nThis only deletes the copy in Vanta's "
+                      "own folder and never touches a umu-run from your distribution."),
+            QMessageBox::Yes | QMessageBox::No,
+            QMessageBox::No);
+        if (reply == QMessageBox::Yes)
+            m_umuInstaller->remove();
+    });
+    connect(m_defaultGamescopeCheck, &QCheckBox::toggled, this, [this] { refreshToolsUi(); });
+    toolsForm->addRow(QString(), m_umuRemoveButton);
+
+    toolsForm->addRow(UiHelp::helpLabel(
+        Vanta::tr("A umu-run from your distribution is used first and is never touched by Vanta. "
+                  "Removing only deletes the copy Vanta installed."),
+        tools));
+    tabs->addTab(scrollPage(tools, tabs), Vanta::tr("Tools"));
+
     auto *covers = new QWidget;
     auto *coversForm = formFor(covers);
     m_fetchCoversCheck = new QCheckBox(
@@ -396,6 +499,12 @@ void SettingsDialog::loadFromSettings()
     m_protonList->clear();
     for (const QString &path : m_settings.customProtonPaths)
         m_protonList->addItem(path);
+
+    m_defaultUmuCheck->setChecked(m_settings.defaultUmu);
+    m_defaultGameModeCheck->setChecked(m_settings.defaultGameMode);
+    m_defaultMangoHudCheck->setChecked(m_settings.defaultMangoHud);
+    m_defaultGamescopeCheck->setChecked(m_settings.defaultGamescope);
+    m_defaultGamescopeArgsEdit->setText(m_settings.defaultGamescopeArguments);
 }
 
 void SettingsDialog::saveAndAccept()
@@ -452,6 +561,12 @@ void SettingsDialog::saveAndAccept()
     }
     m_settings.customProtonPaths = protons;
 
+    m_settings.defaultUmu = m_defaultUmuCheck->isChecked();
+    m_settings.defaultGameMode = m_defaultGameModeCheck->isChecked();
+    m_settings.defaultMangoHud = m_defaultMangoHudCheck->isChecked();
+    m_settings.defaultGamescope = m_defaultGamescopeCheck->isChecked();
+    m_settings.defaultGamescopeArguments = m_defaultGamescopeArgsEdit->text().trimmed();
+
     if (m_replayTutorial)
         m_settings.tutorialCompleted = false;
     accept();
@@ -505,6 +620,34 @@ void SettingsDialog::openImportDialog()
         }
     });
     dialog.exec();
+}
+
+void SettingsDialog::refreshToolsUi()
+{
+    const QString umu = UmuLauncher::executable();
+    if (umu.isEmpty()) {
+        m_umuToolsStatus->setText(Vanta::tr("umu-run was not found on PATH."));
+        m_umuToolsStatus->setProperty("class", QStringLiteral("warning"));
+    } else {
+        const QString version = UmuLauncher::versionString(umu);
+        QString text = version.isEmpty()
+            ? Vanta::tr("umu-run: %1").arg(QDir::toNativeSeparators(umu))
+            : Vanta::tr("%1 at %2").arg(version, QDir::toNativeSeparators(umu));
+        if (UmuLauncher::isManaged()) {
+            text += QLatin1Char(' ') + Vanta::tr("(installed by Vanta)");
+        } else if (UmuLauncher::hasManagedCopy()) {
+            text += QLatin1Char(' ')
+                + Vanta::tr("Vanta's own copy is installed, but a system umu-run takes precedence.");
+        }
+        m_umuToolsStatus->setProperty("class", QString());
+        m_umuToolsStatus->setText(text);
+    }
+    m_umuToolsStatus->style()->unpolish(m_umuToolsStatus);
+    m_umuToolsStatus->style()->polish(m_umuToolsStatus);
+
+    m_umuInstallButton->setVisible(umu.isEmpty());
+    m_umuRemoveButton->setVisible(UmuLauncher::hasManagedCopy());
+    m_defaultGamescopeArgsEdit->setEnabled(m_defaultGamescopeCheck->isChecked());
 }
 
 void SettingsDialog::refreshRunnerSummary()

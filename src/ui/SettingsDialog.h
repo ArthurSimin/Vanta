@@ -12,6 +12,7 @@ class QPushButton;
 class QSpinBox;
 class GameLibrary;
 class ThemeManager;
+class UmuInstaller;
 
 class SettingsDialog : public VantaDialog
 {
@@ -41,6 +42,7 @@ private:
     void applyThemePreview();
     void applyThemeChoice(ThemeChoice choice);
     void refreshRunnerSummary();
+    void refreshToolsUi();
 
     AppSettings m_settings;
     ThemeManager *m_theme = nullptr;
@@ -69,6 +71,15 @@ private:
     QLabel *m_runnerSummary = nullptr;
     QComboBox *m_wineLogCombo = nullptr;
     QLabel *m_dataPaths = nullptr;
+    QCheckBox *m_defaultUmuCheck = nullptr;
+    QCheckBox *m_defaultGameModeCheck = nullptr;
+    QCheckBox *m_defaultMangoHudCheck = nullptr;
+    QCheckBox *m_defaultGamescopeCheck = nullptr;
+    QLineEdit *m_defaultGamescopeArgsEdit = nullptr;
+    QLabel *m_umuToolsStatus = nullptr;
+    QPushButton *m_umuInstallButton = nullptr;
+    QPushButton *m_umuRemoveButton = nullptr;
+    UmuInstaller *m_umuInstaller = nullptr;
     QCheckBox *m_fetchCoversCheck = nullptr;
     QLineEdit *m_coverApiKeyEdit = nullptr;
     QPushButton *m_replayButton = nullptr;

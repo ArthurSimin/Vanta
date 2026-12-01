@@ -30,10 +30,12 @@ public:
 private:
     void buildGeneralTab();
     void buildRunnerTab();
+    void buildToolsTab();
     void buildOnlineFixTab();
     void buildEnvironmentTab();
     void loadFromGame();
     void updateRunnerUi();
+    void updateToolsUi();
     void populateBuildCombo(RunnerType runner);
     void onBuildChanged();
     void applyBuildSelectionUi();
@@ -86,6 +88,17 @@ private:
     QLineEdit *m_overridesEdit = nullptr;
     QLineEdit *m_preArgumentsEdit = nullptr;
     QLabel *m_runnerHelp = nullptr;
+
+    QComboBox *m_umuCombo = nullptr;
+    QComboBox *m_gameModeCombo = nullptr;
+    QComboBox *m_mangoHudCombo = nullptr;
+    QComboBox *m_gamescopeCombo = nullptr;
+    QLabel *m_umuStatus = nullptr;
+    QLabel *m_gameModeStatus = nullptr;
+    QLabel *m_mangoHudStatus = nullptr;
+    QLabel *m_gamescopeStatus = nullptr;
+    QLineEdit *m_gamescopeArgsEdit = nullptr;
+    QPushButton *m_umuInstallButton = nullptr;
 
     QComboBox *m_onlineFixModeCombo = nullptr;
     QLabel *m_detectionStatus = nullptr;

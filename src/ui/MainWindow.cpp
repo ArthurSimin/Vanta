@@ -24,6 +24,8 @@
 #include "GameSelectionBar.h"
 #include "LibraryImportDialog.h"
 #include "TutorialOverlay.h"
+#include "UmuInstallDialog.h"
+#include "UmuLauncher.h"
 #include "UpdateBanner.h"
 #include "Version.h"
 
@@ -1660,6 +1662,7 @@ void MainWindow::requestLaunch(const QString &gameId, bool applyOnlineFix)
     m_launchCancelled = false;
     m_pendingInfo = onlineFixInfoFor(game);
     m_pendingApplyFix = false;
+    m_pendingUmuPrompted = false;
     m_pendingSteamSkipped = false;
 
     if (game.runner == RunnerType::Native || game.runner == RunnerType::Flatpak) {
@@ -1706,9 +1709,26 @@ void MainWindow::requestLaunch(const QString &gameId, bool applyOnlineFix)
 
 void MainWindow::continueLaunchWithPolicy(const QString &gameId, const OnlineFixInfo &info, bool applyFix)
 {
-    Q_UNUSED(info);
     m_pendingApplyFix = applyFix;
-    Q_UNUSED(gameId);
+
+    // umu-launcher is the one wrapper Vanta can install itself, so a launch
+    // that needs it asks before falling back to plain Proton. Once per launch
+    // is enough: the answer is either installed or a deliberate skip.
+    if (!m_pendingUmuPrompted) {
+        m_pendingUmuPrompted = true;
+        const Game game = m_library.gameById(gameId);
+        if (game.runner == RunnerType::Proton && game.umuEnabled(m_library.settings())
+            && UmuLauncher::executable().isEmpty()) {
+            // Live detection can know the real app id before the library
+            // stores it, and that is the id the launch will use.
+            QString appId = UmuLauncher::normalizeAppId(info.realAppId);
+            if (appId.isEmpty())
+                appId = UmuLauncher::lookupAppIdFor(game);
+            if (!UmuInstallDialog::offer(game.name, appId, &m_theme, this))
+                setStatusMessage(Vanta::tr("Launching without umu-launcher."), 8000);
+        }
+    }
+
     if (applyFix && m_library.settings().requireSteamForOnlineFix) {
         runSteamPrecondition();
         return;
@@ -1877,6 +1897,7 @@ void MainWindow::performLaunch()
     m_pendingGameId.clear();
     m_pendingInfo = OnlineFixInfo();
     m_pendingApplyFix = false;
+    m_pendingUmuPrompted = false;
     m_pendingDiagnostics.clear();
     updateRunningState();
 }
@@ -1893,6 +1914,7 @@ void MainWindow::abortLaunch(const QString &message, const QString &detail)
 {
     m_pendingGameId.clear();
     m_pendingApplyFix = false;
+    m_pendingUmuPrompted = false;
     m_pendingDiagnostics.clear();
     if (m_launchDialog) {
         m_launchDialog->showFailure(message);

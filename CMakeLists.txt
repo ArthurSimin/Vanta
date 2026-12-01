@@ -2,8 +2,8 @@ cmake_minimum_required(VERSION 3.21)
 
 # The version is the single source of truth for the binary, the packages and the
 # About dialog. Release builds pass -DVANTA_VERSION=<tag without v> so a tagged
-# build reports exactly what was released; otherwise default to 1.6.0.
-set(VANTA_VERSION "1.6.0" CACHE STRING "Version reported by the application")
+# build reports exactly what was released; otherwise default to 1.7.0.
+set(VANTA_VERSION "1.7.0" CACHE STRING "Version reported by the application")
 # This is a cache entry, so a reused build directory keeps the value it was
 # configured with after a bump. Reconfigure with -U VANTA_VERSION (or use a
 # fresh build directory) to pick up the new default; FORCE is not used because
@@ -26,7 +26,7 @@ endif()
 
 string(REGEX MATCH "^[0-9]+(\\.[0-9]+)*" VANTA_NUMERIC_VERSION "${VANTA_VERSION}")
 if(NOT VANTA_NUMERIC_VERSION)
-    set(VANTA_NUMERIC_VERSION "1.6.0")
+    set(VANTA_NUMERIC_VERSION "1.7.0")
 endif()
 
 project(Vanta
@@ -113,6 +113,12 @@ set(VANTA_SOURCES
     src/core/Types.h
     src/core/UpdateChecker.cpp
     src/core/UpdateChecker.h
+    src/core/UmuLauncher.cpp
+    src/core/UmuLauncher.h
+    src/core/UmuFixLookup.cpp
+    src/core/UmuFixLookup.h
+    src/core/UmuInstaller.cpp
+    src/core/UmuInstaller.h
     src/Version.h
 
     src/ui/AboutDialog.cpp
@@ -165,6 +171,8 @@ set(VANTA_SOURCES
     src/ui/TutorialOverlay.h
     src/ui/UpdateBanner.cpp
     src/ui/UpdateBanner.h
+    src/ui/UmuInstallDialog.cpp
+    src/ui/UmuInstallDialog.h
 
     resources.qrc
 )

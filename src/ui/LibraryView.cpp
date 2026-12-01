@@ -109,12 +109,25 @@ LibraryView::LibraryView(ThemeManager *theme, QWidget *parent)
 
 void LibraryView::setGames(const QList<Game> &games)
 {
+    QStringList before;
+    for (const Game &game : m_games)
+        before.append(game.id);
+    QStringList after;
+    for (const Game &game : games)
+        after.append(game.id);
+
+    const int pageBefore = m_stack->currentIndex();
     m_games = games;
     if (!games.isEmpty())
         m_showEmpty = false;
     m_grid->setGames(games);
     m_list->setGames(games);
     updatePage();
+
+    // A refresh that shows the same games must not blink; only a different
+    // selection fades. A page switch already animated through crossFade.
+    if (before != after && m_stack->currentIndex() == pageBefore)
+        UiMotion::fadeIn(m_stack->currentWidget(), m_theme);
 }
 
 void LibraryView::setViewMode(ViewMode mode)
@@ -204,9 +217,10 @@ void LibraryView::updatePage()
             if (m_theme)
                 Icons::setButtonIcon(m_emptyButton, Glyph::Close, m_theme->colors().text, 16);
         }
-        m_stack->setCurrentWidget(m_emptyPage);
+        UiMotion::crossFade(m_stack, m_stack->indexOf(m_emptyPage), m_theme);
         return;
     }
-    m_stack->setCurrentWidget(m_viewMode == ViewMode::List ? static_cast<QWidget *>(m_list)
-                                                           : static_cast<QWidget *>(m_grid));
+    QWidget *page = m_viewMode == ViewMode::List ? static_cast<QWidget *>(m_list)
+                                                 : static_cast<QWidget *>(m_grid);
+    UiMotion::crossFade(m_stack, m_stack->indexOf(page), m_theme);
 }

@@ -113,6 +113,10 @@ set(VANTA_SOURCES
     src/core/Types.h
     src/core/UpdateChecker.cpp
     src/core/UpdateChecker.h
+    src/core/UmuLauncher.cpp
+    src/core/UmuLauncher.h
+    src/core/UmuFixLookup.cpp
+    src/core/UmuFixLookup.h
     src/Version.h
 
     src/ui/AboutDialog.cpp

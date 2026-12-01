@@ -1,0 +1,128 @@
+#include "UmuLauncher.h"
+
+#include "Game.h"
+
+#include <QDir>
+#include <QFileInfo>
+#include <QHash>
+#include <QProcess>
+#include <QStandardPaths>
+
+namespace {
+
+bool hasToolManifest(const QString &directory)
+{
+    if (directory.isEmpty())
+        return false;
+    return QFileInfo(QDir(directory).filePath(QStringLiteral("toolmanifest.vdf"))).isFile();
+}
+
+// umu treats an id that is not a Steam app id as a non-Steam entry, so the
+// slug is only a fallback for games whose app id Vanta does not know.
+QString slugFor(const QString &name)
+{
+    QString slug;
+    bool pendingDash = false;
+    for (const QChar character : name) {
+        if (character.isLetterOrNumber() && character.unicode() < 128) {
+            if (pendingDash && !slug.isEmpty())
+                slug.append(QLatin1Char('-'));
+            pendingDash = false;
+            slug.append(character.toLower());
+        } else {
+            pendingDash = true;
+        }
+    }
+    return slug;
+}
+
+} // namespace
+
+QString UmuLauncher::managedRoot()
+{
+    return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)
+        + QStringLiteral("/vanta/tools/umu");
+}
+
+QString UmuLauncher::managedExecutable()
+{
+    return QDir(managedRoot()).filePath(QStringLiteral("umu-run"));
+}
+
+QString UmuLauncher::systemExecutable()
+{
+    return QStandardPaths::findExecutable(QStringLiteral("umu-run"));
+}
+
+QString UmuLauncher::executable()
+{
+    const QString system = systemExecutable();
+    if (!system.isEmpty())
+        return system;
+    const QString managed = managedExecutable();
+    const QFileInfo info(managed);
+    if (info.isFile() && info.isExecutable())
+        return managed;
+    return {};
+}
+
+bool UmuLauncher::isManaged()
+{
+    const QString resolved = executable();
+    return !resolved.isEmpty() && resolved == managedExecutable();
+}
+
+QString UmuLauncher::gameIdFor(const Game &game)
+{
+    const QString real = game.realAppId.trimmed();
+    if (!real.isEmpty())
+        return real;
+    const QString fake = game.fakeAppId.trimmed();
+    if (!fake.isEmpty())
+        return fake;
+    const QString slug = slugFor(game.name);
+    if (!slug.isEmpty())
+        return QStringLiteral("umu-") + slug;
+    return QStringLiteral("umu-") + game.id;
+}
+
+QString UmuLauncher::protonDirectoryFor(const QString &protonCommand)
+{
+    if (protonCommand.trimmed().isEmpty())
+        return {};
+    const QFileInfo info(protonCommand);
+    if (info.isDir())
+        return hasToolManifest(info.absoluteFilePath()) ? info.absoluteFilePath() : QString();
+
+    const QString directory = info.absolutePath();
+    if (hasToolManifest(directory))
+        return directory;
+    // A build keeps its proton script at the top level, but a few layouts put
+    // it one directory down.
+    const QString parent = QFileInfo(directory).absolutePath();
+    if (hasToolManifest(parent))
+        return parent;
+    return {};
+}
+
+QString UmuLauncher::versionString(const QString &executablePath)
+{
+    if (executablePath.isEmpty())
+        return {};
+    static QHash<QString, QString> cache;
+    const auto cached = cache.constFind(executablePath);
+    if (cached != cache.constEnd())
+        return cached.value();
+
+    QProcess process;
+    process.start(executablePath, {QStringLiteral("--version")});
+    QString version;
+    if (process.waitForStarted(3000) && process.waitForFinished(3000)) {
+        const QString output = QString::fromLocal8Bit(process.readAllStandardOutput()).trimmed();
+        version = output.section(QLatin1Char('\n'), 0, 0).trimmed();
+    }
+    if (version.isEmpty())
+        return {};
+    cache.insert(executablePath, version);
+    return version;
+}

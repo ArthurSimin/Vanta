@@ -633,8 +633,12 @@ void SettingsDialog::refreshToolsUi()
         QString text = version.isEmpty()
             ? Vanta::tr("umu-run: %1").arg(QDir::toNativeSeparators(umu))
             : Vanta::tr("%1 at %2").arg(version, QDir::toNativeSeparators(umu));
-        if (UmuLauncher::isManaged())
+        if (UmuLauncher::isManaged()) {
             text += QLatin1Char(' ') + Vanta::tr("(installed by Vanta)");
+        } else if (UmuLauncher::hasManagedCopy()) {
+            text += QLatin1Char(' ')
+                + Vanta::tr("Vanta's own copy is installed, but a system umu-run takes precedence.");
+        }
         m_umuToolsStatus->setProperty("class", QString());
         m_umuToolsStatus->setText(text);
     }

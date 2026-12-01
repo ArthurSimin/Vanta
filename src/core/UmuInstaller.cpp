@@ -382,24 +382,67 @@ bool UmuInstaller::commit(const QString &stagedExecutable, QString *error)
         return false;
     }
 
-    // Copy beside the target and rename, so a failure cannot leave a
-    // half-written umu-run where the launcher would pick it up.
-    const QString temporary = QDir(root).filePath(QStringLiteral("umu-run.new"));
-    QFile::remove(temporary);
-    if (!QFile::copy(stagedExecutable, temporary)) {
+    // Two Vanta windows share this folder. The lock makes staging and the
+    // replace one step, so one window cannot publish a file the other is
+    // still writing.
+    QLockFile lock(QDir(root).filePath(QStringLiteral("install.lock")));
+    lock.setStaleLockTime(30000);
+    if (!lock.tryLock(10000)) {
         if (error)
-            *error = Vanta::tr("Could not copy umu-run into %1.").arg(QDir::toNativeSeparators(root));
+            *error = Vanta::tr("Another Vanta window is installing umu-launcher. Try again when it finishes.");
         return false;
     }
-    QFile::setPermissions(temporary, QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner
-                                         | QFileDevice::ReadGroup | QFileDevice::ExeGroup
-                                         | QFileDevice::ReadOther | QFileDevice::ExeOther);
-    const QString target = UmuLauncher::managedExecutable();
-    QFile::remove(target);
-    if (!QFile::rename(temporary, target)) {
-        QFile::remove(temporary);
+
+    QFile source(stagedExecutable);
+    if (!source.open(QIODevice::ReadOnly)) {
         if (error)
-            *error = Vanta::tr("Could not move umu-run into place at %1.").arg(QDir::toNativeSeparators(target));
+            *error = Vanta::tr("Could not read the downloaded umu-run: %1").arg(source.errorString());
+        return false;
+    }
+
+    // QSaveFile writes beside the target and renames over it, so an existing
+    // umu-run stays usable until the replacement is complete.
+    const QString targetPath = UmuLauncher::managedExecutable();
+    QSaveFile target(targetPath);
+    if (!target.open(QIODevice::WriteOnly)) {
+        if (error)
+            *error = Vanta::tr("Could not write umu-run into %1: %2")
+                         .arg(QDir::toNativeSeparators(root), target.errorString());
+        return false;
+    }
+    char buffer[64 * 1024];
+    while (true) {
+        const qint64 read = source.read(buffer, sizeof(buffer));
+        if (read < 0) {
+            if (error)
+                *error = Vanta::tr("Could not read the downloaded umu-run: %1").arg(source.errorString());
+            target.cancelWriting();
+            return false;
+        }
+        if (read == 0)
+            break;
+        if (target.write(buffer, read) != read) {
+            if (error)
+                *error = Vanta::tr("Could not write umu-run into %1: %2")
+                             .arg(QDir::toNativeSeparators(root), target.errorString());
+            target.cancelWriting();
+            return false;
+        }
+    }
+    source.close();
+    if (!target.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner
+                               | QFileDevice::ReadGroup | QFileDevice::ExeGroup
+                               | QFileDevice::ReadOther | QFileDevice::ExeOther)) {
+        if (error)
+            *error = Vanta::tr("Could not make umu-run executable in %1: %2")
+                         .arg(QDir::toNativeSeparators(root), target.errorString());
+        target.cancelWriting();
+        return false;
+    }
+    if (!target.commit()) {
+        if (error)
+            *error = Vanta::tr("Could not move umu-run into place at %1: %2")
+                         .arg(QDir::toNativeSeparators(targetPath), target.errorString());
         return false;
     }
     return true;
@@ -411,9 +454,23 @@ void UmuInstaller::remove()
         return;
     const QString root = UmuLauncher::managedRoot();
     const QString target = UmuLauncher::managedExecutable();
-    if (QFileInfo::exists(target) && !QFile::remove(target)) {
-        failOperation(Vanta::tr("Could not remove %1.").arg(QDir::toNativeSeparators(target)));
+    if (!QDir(root).exists()) {
+        completeOperation(Vanta::tr("umu-launcher was removed."));
         return;
+    }
+    {
+        // The lock lives in the folder being removed, so it has to be released
+        // before the folder can go.
+        QLockFile lock(QDir(root).filePath(QStringLiteral("install.lock")));
+        lock.setStaleLockTime(30000);
+        if (!lock.tryLock(5000)) {
+            failOperation(Vanta::tr("Another Vanta window is using umu-launcher. Try again in a moment."));
+            return;
+        }
+        if (QFileInfo::exists(target) && !QFile::remove(target)) {
+            failOperation(Vanta::tr("Could not remove %1.").arg(QDir::toNativeSeparators(target)));
+            return;
+        }
     }
     QDir().rmdir(root);
     completeOperation(Vanta::tr("umu-launcher was removed."));

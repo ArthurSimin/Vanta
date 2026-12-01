@@ -1,7 +1,7 @@
 # umu-launcher and per-game tool wrappers
 
 Date: 2026-12-01
-Status: design agreed, not implemented
+Status: implemented in 1.7.0
 
 ## Problem
 

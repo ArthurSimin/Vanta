@@ -29,6 +29,9 @@ enum class OnlineFixPrompt { Ask, AlwaysApply, NeverApply };
 enum class CompatibilityFilter { All, Detected, NeedsAttention, NotDetected };
 enum class InstallFilter { All, Installed, Missing };
 enum class WineLogLevel { Off, Errors, Warnings, Trace };
+// A per-game tool choice. UseDefault reads the matching Settings flag, so a
+// game follows the global default until the user overrides it for that game.
+enum class ToolToggle { UseDefault, AlwaysOn, AlwaysOff };
 
 QString runnerName(RunnerType type);
 QString platformName(Platform platform);
@@ -44,6 +47,7 @@ QString compatibilityFilterName(CompatibilityFilter filter);
 QString installFilterName(InstallFilter filter);
 QString wineLogLevelName(WineLogLevel level);
 QString wineDebugValue(WineLogLevel level);
+QString toolToggleName(ToolToggle value);
 
 // Translated names for the interface. The *Name functions above stay English on
 // purpose: settings.json, the library file, launch-log file names and sidebar
@@ -73,6 +77,11 @@ ThemeChoice themeChoiceFromName(const QString &name);
 CoverSize coverSizeFromName(const QString &name);
 OnlineFixPrompt onlineFixPromptFromName(const QString &name);
 WineLogLevel wineLogLevelFromName(const QString &name);
+ToolToggle toolToggleFromName(const QString &name);
+
+// A per-game UseDefault resolves to the caller's Settings flag; an explicit
+// value always wins. One function keeps the four tools from drifting apart.
+bool resolveToolToggle(ToolToggle value, bool defaultValue);
 
 bool runnerIsWineLike(RunnerType type);
 // Native games load BepInEx through the doorstop launcher script, Wine and

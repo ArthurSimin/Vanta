@@ -66,7 +66,10 @@ SettingsDialog::SettingsDialog(const AppSettings &settings, ThemeManager *theme,
     m_umuInstaller = new UmuInstaller(this);
     connect(m_umuInstaller, &UmuInstaller::finished, this, [this](const QString &message) {
         refreshToolsUi();
+        m_umuToolsStatus->setProperty("class", QString());
         m_umuToolsStatus->setText(message);
+        m_umuToolsStatus->style()->unpolish(m_umuToolsStatus);
+        m_umuToolsStatus->style()->polish(m_umuToolsStatus);
     });
     connect(m_umuInstaller, &UmuInstaller::failed, this, [this](const QString &message) {
         refreshToolsUi();

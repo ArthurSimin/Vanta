@@ -20,7 +20,7 @@ Windows builds through Wine or Proton, discovers the runners other launchers
 have already installed, and reports what it finds inside a game folder — without
 ever downloading a game or claiming that a detected fix works.
 
-![Vanta’s cover grid with library filters, search and Add game](website/assets/screenshot.png)
+![Vanta’s cover grid with library filters, search and Add game](website/assets/screenshot.svg)
 
 The preview shows a sample library. A fresh installation starts empty.
 

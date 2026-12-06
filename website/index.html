@@ -24,19 +24,10 @@
 </head>
 <body>
 
-<!-- Directional blur used while the page eases to a section. The vertical
-     deviation is what makes it read as motion rather than focus. -->
-<svg class="nav-blur-defs" width="0" height="0" aria-hidden="true" focusable="false">
-  <filter id="nav-motion-blur" x="-5%" y="-5%" width="110%" height="110%">
-    <feGaussianBlur in="SourceGraphic" stdDeviation="0 7"/>
-  </filter>
-</svg>
-
 <header class="nav">
   <div class="nav-inner">
     <a class="brand" href="#top">
-      <img src="assets/logo.svg" alt="" width="30" height="30">
-      <span>Vanta</span>
+      <img src="assets/vanta-banner.svg" alt="Vanta" width="132" height="48">
     </a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#features">Features</a>
@@ -62,8 +53,8 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <span class="pill">v1.8.0 · released 1 December 2026</span>
-        <h1>Your games. Your runners.<br>One <em>honest</em> launcher.</h1>
+        <a class="release-link" href="https://github.com/ArthurSimin/Vanta/releases/latest">Latest release</a>
+        <h1>Your game library for Linux</h1>
         <p class="lede">
           Vanta keeps a local library of the games you already own, launches native
           Linux builds and Windows builds through Wine or Proton, discovers the runners
@@ -76,16 +67,10 @@
           <a class="btn primary lg" href="https://github.com/ArthurSimin/Vanta/releases/latest" rel="noopener">Download for Linux</a>
           <a class="btn lg" href="https://github.com/ArthurSimin/Vanta" rel="noopener">View source</a>
         </div>
-        <ul class="hero-badges">
-          <li>C++17 · Qt 6</li>
-          <li>AGPL-3.0-only</li>
-          <li>~2.6 MB installed</li>
-          <li>No account, no store</li>
-        </ul>
       </div>
       <figure class="shot">
-        <img src="assets/screenshot.png" alt="Vanta's empty library showing the No games yet state and an Add game button">
-        <figcaption>Vanta ships with an empty library and never adds entries on its own.</figcaption>
+        <img src="assets/screenshot.png" width="1240" height="800" alt="Vanta’s cover grid, with library filters on the left and search and Add game above the covers">
+        <figcaption>Vanta’s grid view with a sample library.</figcaption>
       </figure>
     </div>
   </section>
@@ -99,14 +84,14 @@
 
       <div class="cards">
         <article class="card">
-          <h3><span class="glyph">▶</span> A library that stays yours</h3>
+          <h3>A library that stays yours</h3>
           <p>Add a game by pointing Vanta at its executable. Native, Wine, Proton,
           Flatpak and custom wrappers all launch from the same window. A Windows
           binary is recognised by its PE header, not just its extension.</p>
         </article>
 
         <article class="card">
-          <h3><span class="glyph">⚙</span> Runners it finds for you</h3>
+          <h3>Runners it finds for you</h3>
           <p>Vanta detects Wine and Proton builds from Steam (including extra Steam
           libraries), Lutris, Heroic and Bottles — including their Flatpak variants —
           plus anything you installed from Vanta or configured by hand. Pick the
@@ -114,7 +99,7 @@
         </article>
 
         <article class="card" id="mods">
-          <h3><span class="glyph">✚</span> Mods without the ritual</h3>
+          <h3>Mods without the ritual</h3>
           <p>BepInEx is detected next to the executable. Enable or disable a plugin by
           toggling it — Vanta renames <code>.dll</code> ↔ <code>.dll.disabled</code>
           and never edits the file. Add mods from a local <code>.dll</code> or
@@ -123,7 +108,7 @@
         </article>
 
         <article class="card">
-          <h3><span class="glyph">◇</span> OnlineFix — configured, not claimed</h3>
+          <h3>OnlineFix — configured, not claimed</h3>
           <p>Vanta reproduces the launcher-side setup: signature detection, INI edits
           with backups, the FreeTP app-id swap, the Photon Newtonsoft link and
           launch-only Wine DLL overrides. Every file it touches is backed up first,
@@ -131,7 +116,7 @@
         </article>
 
         <article class="card">
-          <h3><span class="glyph">⚡</span> Proton fixes without Steam</h3>
+          <h3>Proton fixes without Steam</h3>
           <p>Proton games can run through umu-launcher, so the protonfixes Steam
           would apply still apply outside Steam. gamescope, MangoHud and GameMode
           are a per-game toggle each, with Settings defaults for the games that
@@ -140,21 +125,21 @@
         </article>
 
         <article class="card">
-          <h3><span class="glyph">⇄</span> Port from Lutris &amp; Heroic</h3>
+          <h3>Port from Lutris &amp; Heroic</h3>
           <p>Vanta reads another launcher's library — read-only — and brings the games
           over with the real runner and prefix. It never writes to, moves or deletes
           anything owned by Lutris or Heroic.</p>
         </article>
 
         <article class="card">
-          <h3><span class="glyph">◑</span> Themes that match the desktop</h3>
+          <h3>Themes that match the desktop</h3>
           <p>System, Light, Dark, and Follow system colors, which derives the whole
           palette from the active desktop theme — a Breeze Dark session looks like
           Breeze Dark. The accent is always Vanta purple, <code>#7c3aed</code>.</p>
         </article>
 
         <article class="card">
-          <h3><span class="glyph">文</span> Speaks your language</h3>
+          <h3>Speaks your language</h3>
           <p>The whole interface — menus, dialogs, the tutorial, scan reports and
           status messages — is translated. Russian, Brazilian Portuguese, Portuguese
           and Spanish catalogs ship inside the binary, the language follows your
@@ -163,14 +148,14 @@
         </article>
 
         <article class="card">
-          <h3><span class="glyph">⌘</span> Honest diagnostics</h3>
+          <h3>Honest diagnostics</h3>
           <p>Every launch stores its runner output in a terminal-styled log, written
           while the game is still running, so a game that closed on its own can be
           diagnosed after the process is gone.</p>
         </article>
 
         <article class="card">
-          <h3><span class="glyph">✓</span> No store, ever</h3>
+          <h3>No store, ever</h3>
           <p>Vanta has no store integration and no acquisition path. It launches the
           games you already have and reports what it finds — nothing more.</p>
         </article>
@@ -242,7 +227,7 @@
             </tr>
             <tr>
               <th scope="row">Release cadence</th>
-              <td class="vanta"><span class="yes"><a href="https://github.com/ArthurSimin/Vanta/releases" rel="noopener">13 releases, 7 Nov–1 Dec 2026</a></span><br><small>v1.0.0 → v1.8.0</small></td>
+              <td class="vanta"><span class="yes"><a href="https://github.com/ArthurSimin/Vanta/releases" rel="noopener">Release history</a></span></td>
               <td>Last stable v0.5.22, Feb 2026</td>
               <td>Roughly monthly<br><small>latest v2.22.4, Oct 2026</small></td>
               <td>Latest v2.7.1, Jul 2026</td>
@@ -292,7 +277,7 @@
 
   <section id="download" class="section">
     <div class="wrap download">
-      <h2>Get Vanta 1.8.0</h2>
+      <h2>Get Vanta</h2>
       <p>Games without a banner now get a stable colour of their own, derived
       from the game name and kept across restarts. Proton games can run through
       umu-launcher so their fixes apply without Steam, and gamescope, MangoHud
@@ -300,7 +285,7 @@
       grid, the list and a changed filter, and Settings → Appearance turns that
       motion off in one place.</p>
       <div class="cta center">
-        <a class="btn primary lg" href="https://github.com/ArthurSimin/Vanta/releases/latest" rel="noopener">Download v1.8.0</a>
+        <a class="btn primary lg" href="https://github.com/ArthurSimin/Vanta/releases/latest" rel="noopener">Download latest release</a>
         <a class="btn lg" href="https://github.com/ArthurSimin/Vanta#readme" rel="noopener">Build from source</a>
       </div>
       <ul class="packages">
@@ -352,107 +337,5 @@
   })();
 </script>
 
-<script>
-  (function () {
-    var root = document.documentElement;
-    var nav = document.querySelector('.nav');
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-    function currentY() {
-      return window.pageYOffset || root.scrollTop || 0;
-    }
-
-    function easeInOutCubic(t) {
-      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    }
-
-    // --- In-page navigation -------------------------------------------------
-    // Links ease to their section instead of jumping, and the page takes a
-    // little directional blur while it travels, dropped again as it settles.
-    var frame = 0;
-    var run = 0;
-
-    function animateTo(target) {
-      var navHeight = nav ? nav.offsetHeight : 0;
-      var maxY = Math.max(0, (root.scrollHeight || 0) - window.innerHeight);
-      var destination = Math.min(maxY,
-        Math.max(0, target.getBoundingClientRect().top + currentY() - navHeight - 12));
-      var start = currentY();
-      var distance = destination - start;
-
-      run += 1;
-      var mine = run;
-      if (frame) window.cancelAnimationFrame(frame);
-
-      if (reduceMotion.matches || Math.abs(distance) < 4) {
-        root.classList.remove('nav-animating');
-        window.scrollTo(0, destination);
-        return;
-      }
-
-      // Per-frame jumps must not be re-smoothed by the stylesheet.
-      var previousBehavior = root.style.scrollBehavior;
-      root.style.scrollBehavior = 'auto';
-      root.classList.add('nav-animating');
-
-      var duration = Math.min(950, Math.max(450, Math.abs(distance) * 0.55));
-      var startedAt = null;
-
-      function settle() {
-        if (mine !== run) return;
-        root.classList.remove('nav-animating');
-        root.style.scrollBehavior = previousBehavior;
-      }
-
-      function step(now) {
-        if (mine !== run) return;
-        if (startedAt === null) startedAt = now;
-        var t = Math.min(1, (now - startedAt) / duration);
-        window.scrollTo(0, start + distance * easeInOutCubic(t));
-        if (t < 1) frame = window.requestAnimationFrame(step);
-        else settle();
-      }
-
-      frame = window.requestAnimationFrame(step);
-    }
-
-    Array.prototype.forEach.call(
-      document.querySelectorAll('a[href^="#"]'),
-      function (link) {
-        var id = link.getAttribute('href');
-        if (!id || id === '#') return;
-        var target = document.getElementById(id.slice(1));
-        if (!target) return;
-        link.addEventListener('click', function (event) {
-          event.preventDefault();
-          animateTo(target);
-          if (window.history && history.replaceState) history.replaceState(null, '', id);
-        });
-      });
-
-    // --- Reveal on scroll ---------------------------------------------------
-    // The hidden state is only applied when motion is allowed, so the content
-    // stays visible without JavaScript and under reduced motion.
-    var revealables = document.querySelectorAll(
-      '.section-head, .card, .table-wrap, .callout, .download > *');
-    if (reduceMotion.matches || !('IntersectionObserver' in window))
-      return;
-
-    root.classList.add('motion-ready');
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('revealed');
-        observer.unobserve(entry.target);
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-
-    Array.prototype.forEach.call(revealables, function (element, index) {
-      element.classList.add('reveal');
-      element.style.setProperty('--reveal-delay', (index % 6) * 55 + 'ms');
-      observer.observe(element);
-    });
-  })();
-</script>
 </body>
 </html>

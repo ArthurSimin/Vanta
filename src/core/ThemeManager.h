@@ -18,6 +18,7 @@ struct ThemeColors
     QColor text;
     QColor muted;
     QColor accent;
+    QColor accentText;
     QColor accentHover;
     QColor accentPressed;
     QColor accentSoft;

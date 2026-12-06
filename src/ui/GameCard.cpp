@@ -189,13 +189,14 @@ QPixmap GameCard::artwork(const QSize &size)
     // decode artwork for every pixel of movement.
     const int width = kArtworkSizeStep * qCeil(size.width() * dpr / kArtworkSizeStep);
     const QSize pixels(width, artworkHeight(width));
-    QPixmap pixmap;
-    if (QPixmapCache::find(m_artworkKey, &pixmap)
-        && pixmap.size() == pixels && pixmap.devicePixelRatio() == dpr) {
-        return pixmap;
+    QPixmap cached;
+    if (QPixmapCache::find(m_artworkKey, &cached)
+        && cached.size() == pixels && cached.devicePixelRatio() == dpr) {
+        return cached;
     }
 
     QPixmapCache::remove(m_artworkKey);
+    QPixmap pixmap;
     if (!m_game.coverPath.isEmpty())
         pixmap = Icons::coverPixmap(m_game.coverPath, pixels);
     if (pixmap.isNull()) {

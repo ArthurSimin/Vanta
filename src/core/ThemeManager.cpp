@@ -113,6 +113,7 @@ void ThemeManager::resolveColors()
         m_colors.text = QColor(QStringLiteral("#f5f0fb"));
         m_colors.muted = QColor(QStringLiteral("#b5a5c6"));
         m_colors.accent = QColor(QStringLiteral("#7c3aed"));
+        m_colors.accentText = QColor(QStringLiteral("#ffffff"));
         m_colors.accentHover = QColor(QStringLiteral("#8246ef"));
         m_colors.accentPressed = QColor(QStringLiteral("#6d28d9"));
         m_colors.accentSoft = QColor(QStringLiteral("#2a1b43"));
@@ -136,6 +137,7 @@ void ThemeManager::resolveColors()
         m_colors.text = QColor(QStringLiteral("#21172f"));
         m_colors.muted = QColor(QStringLiteral("#756686"));
         m_colors.accent = QColor(QStringLiteral("#7c3aed"));
+        m_colors.accentText = QColor(QStringLiteral("#ffffff"));
         m_colors.accentHover = QColor(QStringLiteral("#6d28d9"));
         m_colors.accentPressed = QColor(QStringLiteral("#5b21b6"));
         m_colors.accentSoft = QColor(QStringLiteral("#ede4ff"));
@@ -181,6 +183,7 @@ void ThemeManager::resolveSystemColors()
 
     const QColor accent = highlight.isValid() ? highlight : QColor(QStringLiteral("#7c3aed"));
     m_colors.accent = accent;
+    m_colors.accentText = palette.color(QPalette::Active, QPalette::HighlightedText);
     m_colors.accentHover = m_dark ? mix(accent, QColor(255, 255, 255), 0.16)
                                   : mix(accent, QColor(0, 0, 0), 0.12);
     m_colors.accentPressed = mix(accent, QColor(0, 0, 0), m_dark ? 0.18 : 0.24);
@@ -367,7 +370,7 @@ QToolButton#viewMenuButton:hover, QToolButton#mainMenuButton:hover {
     background: %HOVER%;
 }
 QToolButton#addGameButton:focus {
-    border-color: #ffffff;
+    border-color: %ACCENTTEXT%;
 }
 QToolButton#filterButton:focus, QToolButton#viewOptionsButton:focus, QToolButton#viewMenuButton:focus,
 QToolButton#mainMenuButton:focus, QToolButton#sidebarGroupHeader:focus,
@@ -377,7 +380,7 @@ QPushButton#libraryEmptyAction:focus {
     border: 1px solid %ACCENT%;
 }
 QPushButton#libraryEmptyAction[primary="true"]:focus, QPushButton#selectionBarLaunch[primary="true"]:focus {
-    border-color: #ffffff;
+    border-color: %ACCENTTEXT%;
 }
 QPushButton {
     background: %RAISED%;
@@ -927,6 +930,7 @@ QPushButton#tutorialSkip:hover {
         .replace(QStringLiteral("%ACCENTHOVER%"), accentHover)
         .replace(QStringLiteral("%ACCENTPRESSED%"), accentPressed)
         .replace(QStringLiteral("%ACCENTSOFT%"), accentSoft)
+        .replace(QStringLiteral("%ACCENTTEXT%"), color(m_colors.accentText))
         .replace(QStringLiteral("%ACCENT%"), accent)
         .replace(QStringLiteral("%SELECTION%"), selection)
         .replace(QStringLiteral("%HOVER%"), hover)

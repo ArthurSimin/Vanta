@@ -38,8 +38,8 @@ protected:
     void resizeEvent(QResizeEvent *event) override;
 
 private:
-    void relayout();
-    void clearCards();
+    void relayout(bool force = false);
+    GameCard *createCard();
     void moveFocus(const QString &gameId, int key);
 
     ThemeManager *m_theme = nullptr;
@@ -61,4 +61,5 @@ private:
     bool m_showBadges = true;
     bool m_animations = true;
     int m_columns = 0;
+    int m_cardWidth = 0;
 };

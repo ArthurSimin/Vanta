@@ -47,7 +47,6 @@ protected:
 private:
     void buildUi();
     void buildHeader();
-    void buildSidebar();
     void buildContent();
     void buildMenus();
     void buildFilterMenu();

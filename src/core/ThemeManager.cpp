@@ -104,16 +104,17 @@ void ThemeManager::resolveColors()
 
     if (m_dark) {
         m_colors.dark = true;
-        m_colors.window = QColor(QStringLiteral("#0d0a14"));
-        m_colors.surface = QColor(QStringLiteral("#171120"));
-        m_colors.surfaceRaised = QColor(QStringLiteral("#20172d"));
-        m_colors.sidebar = QColor(QStringLiteral("#110d1a"));
+        m_colors.window = QColor(QStringLiteral("#120d1b"));
+        m_colors.surface = QColor(QStringLiteral("#1b1426"));
+        m_colors.surfaceRaised = QColor(QStringLiteral("#271b36"));
+        m_colors.sidebar = QColor(QStringLiteral("#171020"));
         m_colors.border = QColor(QStringLiteral("#2c223b"));
         m_colors.borderStrong = QColor(QStringLiteral("#46345e"));
         m_colors.text = QColor(QStringLiteral("#f5f0fb"));
-        m_colors.muted = QColor(QStringLiteral("#a99ab9"));
+        m_colors.muted = QColor(QStringLiteral("#b5a5c6"));
         m_colors.accent = QColor(QStringLiteral("#7c3aed"));
-        m_colors.accentHover = QColor(QStringLiteral("#8b5cf6"));
+        m_colors.accentText = QColor(QStringLiteral("#ffffff"));
+        m_colors.accentHover = QColor(QStringLiteral("#8246ef"));
         m_colors.accentPressed = QColor(QStringLiteral("#6d28d9"));
         m_colors.accentSoft = QColor(QStringLiteral("#2a1b43"));
         m_colors.selection = QColor(QStringLiteral("#3a2560"));
@@ -127,15 +128,16 @@ void ThemeManager::resolveColors()
         m_colors.terminalText = QColor(QStringLiteral("#d8f5e0"));
     } else {
         m_colors.dark = false;
-        m_colors.window = QColor(QStringLiteral("#f7f4fc"));
+        m_colors.window = QColor(QStringLiteral("#faf7ff"));
         m_colors.surface = QColor(QStringLiteral("#ffffff"));
         m_colors.surfaceRaised = QColor(QStringLiteral("#fbf8ff"));
-        m_colors.sidebar = QColor(QStringLiteral("#f0eafb"));
+        m_colors.sidebar = QColor(QStringLiteral("#eee5fa"));
         m_colors.border = QColor(QStringLiteral("#e1d8ee"));
         m_colors.borderStrong = QColor(QStringLiteral("#c8b7e2"));
         m_colors.text = QColor(QStringLiteral("#21172f"));
         m_colors.muted = QColor(QStringLiteral("#756686"));
         m_colors.accent = QColor(QStringLiteral("#7c3aed"));
+        m_colors.accentText = QColor(QStringLiteral("#ffffff"));
         m_colors.accentHover = QColor(QStringLiteral("#6d28d9"));
         m_colors.accentPressed = QColor(QStringLiteral("#5b21b6"));
         m_colors.accentSoft = QColor(QStringLiteral("#ede4ff"));
@@ -181,6 +183,7 @@ void ThemeManager::resolveSystemColors()
 
     const QColor accent = highlight.isValid() ? highlight : QColor(QStringLiteral("#7c3aed"));
     m_colors.accent = accent;
+    m_colors.accentText = palette.color(QPalette::Active, QPalette::HighlightedText);
     m_colors.accentHover = m_dark ? mix(accent, QColor(255, 255, 255), 0.16)
                                   : mix(accent, QColor(0, 0, 0), 0.12);
     m_colors.accentPressed = mix(accent, QColor(0, 0, 0), m_dark ? 0.18 : 0.24);
@@ -289,7 +292,7 @@ QLabel[class="sectionTitle"] {
     font-size: 14px;
 }
 QLabel[class="pageTitle"] {
-    font-weight: 800;
+    font-weight: 600;
     font-size: 24px;
 }
 QLabel[class="muted"] {
@@ -310,62 +313,27 @@ QFrame#headerBar {
 QFrame#searchContainer {
     background: %SURFACE%;
     border: 1px solid %BORDER%;
-    border-radius: 19px;
+    border-radius: 8px;
 }
-QFrame#searchContainer:focus-within {
-    border: 1px solid %ACCENT%;
+QFrame#searchContainer[searchFocused="true"] {
+    border-color: %ACCENT%;
 }
 QLineEdit#searchField {
     background: transparent;
     border: none;
-    border-radius: 0;
-    padding: 5px 2px;
-    min-height: 26px;
-}
-QLineEdit#searchField QToolButton {
-    background: transparent;
-    border: none;
-    padding: 0px;
-    margin: 0px;
-}
-QLineEdit#searchField QToolButton:hover {
-    background: transparent;
+    padding: 0;
+    min-height: 28px;
 }
 QToolButton#searchClearButton {
-    background: transparent;
-    border: none;
-    padding: 3px;
-    margin-right: 2px;
-}
-QToolButton#searchClearButton:hover {
-    background: %HOVER%;
-    border-radius: 8px;
-}
-QToolButton#filterButton {
-    background: transparent;
-    border: none;
-    border-top-right-radius: 19px;
-    border-bottom-right-radius: 19px;
-    padding: 7px;
-    margin-right: 2px;
-}
-QToolButton#filterButton:hover {
-    background: %HOVER%;
-}
-QToolButton#filterButton:checked {
-    background: %ACCENTSOFT%;
+    padding: 0;
 }
 QToolButton#addGameButton {
     background: %ACCENT%;
     color: #ffffff;
-    border: none;
-    border-radius: 14px;
-    min-width: 38px;
-    max-width: 38px;
-    min-height: 38px;
-    max-height: 38px;
-    font-size: 22px;
-    font-weight: 500;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 0 12px;
+    font-weight: 600;
 }
 QToolButton#addGameButton:hover {
     background: %ACCENTHOVER%;
@@ -373,13 +341,12 @@ QToolButton#addGameButton:hover {
 QToolButton#addGameButton:pressed {
     background: %ACCENTPRESSED%;
 }
-QToolButton#viewOptionsButton, QToolButton#viewMenuButton, QToolButton#mainMenuButton {
+QToolButton#filterButton, QToolButton#viewOptionsButton, QToolButton#viewMenuButton,
+QToolButton#mainMenuButton {
     background: %SURFACE%;
     border: 1px solid %BORDER%;
-    border-radius: 13px;
-    min-width: 36px;
-    min-height: 36px;
-    padding: 2px;
+    border-radius: 8px;
+    padding: 0;
 }
 QToolButton#viewOptionsButton {
     border-top-right-radius: 0;
@@ -389,22 +356,38 @@ QToolButton#viewOptionsButton {
 QToolButton#viewMenuButton {
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
-    min-width: 22px;
-    max-width: 22px;
 }
-QToolButton#viewOptionsButton:hover, QToolButton#viewMenuButton:hover, QToolButton#mainMenuButton:hover {
+QToolButton#filterButton[active="true"] {
+    background: %ACCENTSOFT%;
+    border-color: %ACCENT%;
+}
+QToolButton#filterButton::menu-indicator, QToolButton#mainMenuButton::menu-indicator,
+QToolButton#viewMenuButton::menu-indicator {
+    image: none;
+}
+QToolButton#filterButton:hover, QToolButton#viewOptionsButton:hover,
+QToolButton#viewMenuButton:hover, QToolButton#mainMenuButton:hover {
     background: %HOVER%;
-    border-color: %BORDERSTRONG%;
 }
-QToolButton#viewOptionsButton:pressed, QToolButton#viewMenuButton:pressed, QToolButton#mainMenuButton:pressed {
-    background: %SELECTION%;
+QToolButton#addGameButton:focus {
+    border-color: %ACCENTTEXT%;
+}
+QToolButton#filterButton:focus, QToolButton#viewOptionsButton:focus, QToolButton#viewMenuButton:focus,
+QToolButton#mainMenuButton:focus, QToolButton#sidebarGroupHeader:focus,
+QToolButton#searchClearButton:focus, QPushButton#selectionBarLaunch:focus,
+QToolButton#selectionBarMenu:focus, QPushButton[sidebarFooter="true"]:focus,
+QPushButton#libraryEmptyAction:focus {
+    border: 1px solid %ACCENT%;
+}
+QPushButton#libraryEmptyAction[primary="true"]:focus, QPushButton#selectionBarLaunch[primary="true"]:focus {
+    border-color: %ACCENTTEXT%;
 }
 QPushButton {
     background: %RAISED%;
     color: %TEXT%;
     border: 1px solid %BORDER%;
-    border-radius: 17px;
-    padding: 7px 17px;
+    border-radius: 8px;
+    padding: 7px 14px;
     min-height: 20px;
     font-weight: 600;
 }
@@ -595,35 +578,37 @@ QScrollArea, QAbstractScrollArea {
 }
 QScrollBar:vertical {
     background: transparent;
-    width: 9px;
-    margin: 3px 1px;
+    width: 12px;
+    margin: 4px 0;
 }
 QScrollBar::handle:vertical {
     background: %BORDERSTRONG%;
     min-height: 30px;
-    border-radius: 4px;
+    border: 2px solid transparent;
+    border-radius: 6px;
 }
-QScrollBar::handle:vertical:hover {
+QScrollBar:horizontal {
+    background: transparent;
+    height: 12px;
+    margin: 0 4px;
+}
+QScrollBar::handle:horizontal {
+    background: %BORDERSTRONG%;
+    min-width: 30px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+}
+QScrollBar::handle:hover {
     background: %ACCENT%;
 }
 QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
     height: 0px;
 }
-QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {
-    background: transparent;
-}
-QScrollBar:horizontal {
-    background: transparent;
-    height: 9px;
-    margin: 1px 3px;
-}
-QScrollBar::handle:horizontal {
-    background: %BORDERSTRONG%;
-    min-width: 30px;
-    border-radius: 4px;
-}
 QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
     width: 0px;
+}
+QScrollBar::add-page, QScrollBar::sub-page {
+    background: transparent;
 }
 QTabWidget::pane {
     border: 1px solid %BORDER%;
@@ -741,7 +726,7 @@ QLabel#updateBannerHeadline {
 QToolButton#updateBannerDismiss:hover {
     background: %HOVER%;
 }
-QFrame#emptyState, QFrame#filterPopup {
+QFrame#filterPopup {
     background: %SURFACE%;
     border: 1px solid %BORDER%;
     border-radius: 16px;
@@ -819,17 +804,37 @@ QSpinBox::up-button, QSpinBox::down-button {
     background: transparent;
     border: none;
 }
-QSplitter::handle {
-    background: transparent;
-}
 QWidget#sidebarSurface {
     background: %SIDEBAR%;
+    border-right: 1px solid %BORDER%;
 }
-QWidget#sidebarLogoArea {
-    background: transparent;
+QLabel#sidebarWordmark, QFrame#contentHeader {
+    background: %WINDOW%;
 }
-QWidget#contentHeader {
+QScrollArea#sidebarScroll, QWidget#sidebarContent, QWidget#sidebarFooter {
+    background: %SIDEBAR%;
+}
+QToolButton#sidebarGroupHeader, QPushButton[sidebarFooter="true"] {
+    border: 1px solid transparent;
+    border-radius: 8px;
     background: transparent;
+    color: %MUTED%;
+    text-align: left;
+    padding: 0 8px;
+    font-weight: 500;
+}
+QToolButton#sidebarGroupHeader:hover, QPushButton[sidebarFooter="true"]:hover {
+    background: %HOVER%;
+    color: %TEXT%;
+}
+QWidget#statusBarArea {
+    background: %WINDOW%;
+    border-top: 1px solid %BORDER%;
+}
+QLabel#libraryEmptyIcon {
+    background: %ACCENTSOFT%;
+    border: 1px solid %BORDER%;
+    border-radius: 10px;
 }
 QWidget#gridContent {
     background: transparent;
@@ -838,13 +843,13 @@ QWidget#selectionBarBody {
     background: %SURFACE%;
 }
 QPushButton#selectionBarLaunch {
-    border-radius: 15px;
-    padding: 6px 18px;
+    border-radius: 8px;
+    padding: 6px 16px;
 }
 QToolButton#selectionBarMenu {
     background: %RAISED%;
     border: 1px solid %BORDER%;
-    border-radius: 15px;
+    border-radius: 8px;
     padding: 0;
 }
 QToolButton#selectionBarMenu:hover {
@@ -892,7 +897,7 @@ QWidget#vantaDialogHeader, QWidget#vantaDialogBody {
 }
 QLabel#dialogTitle {
     color: %TEXT%;
-    font-weight: 800;
+    font-weight: 600;
 }
 QToolButton#dialogCloseButton {
     background: transparent;
@@ -925,6 +930,7 @@ QPushButton#tutorialSkip:hover {
         .replace(QStringLiteral("%ACCENTHOVER%"), accentHover)
         .replace(QStringLiteral("%ACCENTPRESSED%"), accentPressed)
         .replace(QStringLiteral("%ACCENTSOFT%"), accentSoft)
+        .replace(QStringLiteral("%ACCENTTEXT%"), color(m_colors.accentText))
         .replace(QStringLiteral("%ACCENT%"), accent)
         .replace(QStringLiteral("%SELECTION%"), selection)
         .replace(QStringLiteral("%HOVER%"), hover)

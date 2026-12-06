@@ -28,7 +28,6 @@ public:
     void setSelectedGame(const QString &gameId);
     void setRunningGames(const QStringList &gameIds);
     void showEmptyState(const QString &title, const QString &message, bool offerAdd);
-    void showResults();
     void refreshTheme();
     // Re-applies translated text owned by the view itself. The empty-state text
     // comes from the caller, which is expected to refresh it too.
@@ -42,23 +41,27 @@ signals:
     void gameActivated(const QString &gameId);
     void contextMenuRequested(const QString &gameId, const QPoint &globalPosition);
     void addRequested();
+    void importRequested();
     void clearFiltersRequested();
 
 private:
     void updatePage();
+    void refreshEmptyIcons();
 
     ThemeManager *m_theme = nullptr;
     QStackedWidget *m_stack = nullptr;
     GameGridView *m_grid = nullptr;
     GameListView *m_list = nullptr;
     QWidget *m_emptyPage = nullptr;
-    QLabel *m_emptyLogo = nullptr;
+    QLabel *m_emptyIcon = nullptr;
     QLabel *m_emptyTitle = nullptr;
     QLabel *m_emptyMessage = nullptr;
     QPushButton *m_emptyButton = nullptr;
+    QPushButton *m_importButton = nullptr;
     QList<Game> m_games;
+    bool m_gridDirty = true;
+    bool m_listDirty = true;
     QString m_selectedId;
     ViewMode m_viewMode = ViewMode::Grid;
-    bool m_showEmpty = false;
     bool m_emptyOffersAdd = true;
 };

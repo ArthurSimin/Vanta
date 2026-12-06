@@ -2,15 +2,13 @@
 #include "I18n.h"
 #include "IconFactory.h"
 #include "ThemeManager.h"
-#include "Version.h"
 
 #include <QAbstractButton>
 #include <QDateTime>
 #include <QEnterEvent>
 #include <QFontMetrics>
 #include <QFrame>
-#include <QHBoxLayout>
-#include <QLabel>
+#include <QKeyEvent>
 #include <QMap>
 #include <QPainter>
 #include <QPair>
@@ -20,6 +18,10 @@
 #include <QToolButton>
 #include <QVariantAnimation>
 #include <QVBoxLayout>
+
+namespace {
+constexpr int kRowHeight = 32;
+}
 
 class SidebarItem : public QAbstractButton
 {
@@ -35,10 +37,11 @@ public:
         , m_theme(theme)
     {
         setCursor(Qt::PointingHandCursor);
-        setFocusPolicy(Qt::NoFocus);
+        setFocusPolicy(Qt::StrongFocus);
         setCheckable(false);
         setToolTip(label);
-        setFixedHeight(36);
+        setAccessibleName(label);
+        setFixedHeight(kRowHeight);
         setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
     }
 
@@ -57,7 +60,17 @@ public:
         m_selected = selected;
         update();
     }
-    QSize sizeHint() const override { return QSize(210, 36); }
+    void keyPressEvent(QKeyEvent *event) override
+    {
+        if (event->key() == Qt::Key_Return || event->key() == Qt::Key_Enter) {
+            click();
+            event->accept();
+            return;
+        }
+        QAbstractButton::keyPressEvent(event);
+    }
+
+    QSize sizeHint() const override { return QSize(210, kRowHeight); }
 
 protected:
     void enterEvent(QEnterEvent *event) override
@@ -81,10 +94,8 @@ protected:
         QRectF background = QRectF(rect()).adjusted(2.0, 1.0, -2.0, -1.0);
 
         if (m_selected) {
-            QColor fill = colors.accentSoft;
-            fill.setAlphaF(0.9);
-            painter.setPen(QPen(colors.accent, 1.0));
-            painter.setBrush(fill);
+            painter.setPen(Qt::NoPen);
+            painter.setBrush(colors.accentSoft);
         } else if (m_hoverProgress > 0.001) {
             QColor fill = colors.hover;
             fill.setAlphaF(fill.alphaF() * m_hoverProgress);
@@ -94,7 +105,11 @@ protected:
             painter.setPen(Qt::NoPen);
             painter.setBrush(Qt::NoBrush);
         }
-        painter.drawRoundedRect(background, 10, 10);
+        if (isDown())
+            painter.setBrush(colors.selection);
+        if (hasFocus())
+            painter.setPen(QPen(colors.accent, 1));
+        painter.drawRoundedRect(background, 8, 8);
 
         if (m_selected) {
             painter.setPen(Qt::NoPen);
@@ -113,34 +128,17 @@ protected:
         painter.setPen(colors.text);
 
         const QFontMetrics metrics(labelFont);
-        int chipWidth = 0;
-        QString countText;
-        if (m_count >= 0) {
-            countText = QString::number(m_count);
-            QFont countFont = font();
-            countFont.setPixelSize(10);
-            countFont.setBold(true);
-            const QFontMetrics countMetrics(countFont);
-            chipWidth = qMax(21, countMetrics.horizontalAdvance(countText) + 10);
-        }
-        const int textLeft = 43;
-        const int textRight = width() - 12 - (chipWidth > 0 ? chipWidth + 7 : 0);
-        const QRect textRect(textLeft, 0, qMax(10, textRight - textLeft), height());
+        QFont countFont = font();
+        countFont.setPixelSize(12);
+        const QString count = m_count >= 0 ? QString::number(m_count) : QString();
+        const int countWidth = count.isEmpty() ? 0 : QFontMetrics(countFont).horizontalAdvance(count) + 12;
+        const QRect textRect(40, 0, qMax(0, width() - 52 - countWidth), height());
         painter.drawText(textRect, Qt::AlignVCenter | Qt::AlignLeft,
                          metrics.elidedText(m_label, Qt::ElideRight, textRect.width()));
 
-        if (chipWidth > 0) {
-            const QRectF chip(width() - 12 - chipWidth, (height() - 20.0) / 2.0, chipWidth, 20.0);
-            painter.setPen(Qt::NoPen);
-            painter.setBrush(m_selected ? colors.accent : colors.hover);
-            painter.drawRoundedRect(chip, 10, 10);
-            QFont countFont = font();
-            countFont.setPixelSize(10);
-            countFont.setBold(true);
-            painter.setFont(countFont);
-            painter.setPen(m_selected ? QColor(Qt::white) : colors.muted);
-            painter.drawText(chip, Qt::AlignCenter, countText);
-        }
+        painter.setFont(countFont);
+        painter.setPen(colors.muted);
+        painter.drawText(rect().adjusted(0, 0, -12, 0), Qt::AlignVCenter | Qt::AlignRight, count);
     }
 
 private:
@@ -190,39 +188,10 @@ Sidebar::Sidebar(ThemeManager *theme, QWidget *parent)
     , m_theme(theme)
 {
     setObjectName(QStringLiteral("sidebarSurface"));
-    setFixedWidth(252);
 
     auto *root = new QVBoxLayout(this);
     root->setContentsMargins(0, 0, 0, 0);
     root->setSpacing(0);
-
-    auto *logoArea = new QWidget(this);
-    logoArea->setObjectName(QStringLiteral("sidebarLogoArea"));
-    auto *logoLayout = new QHBoxLayout(logoArea);
-    logoLayout->setContentsMargins(20, 18, 16, 12);
-    logoLayout->setSpacing(11);
-    auto *logo = new QLabel(logoArea);
-    logo->setPixmap(Icons::logoPixmap(36));
-    logo->setFixedSize(36, 36);
-    logoLayout->addWidget(logo, 0, Qt::AlignVCenter);
-    auto *titles = new QVBoxLayout;
-    titles->setContentsMargins(0, 0, 0, 0);
-    titles->setSpacing(0);
-    auto *name = new QLabel(QStringLiteral("Vanta"), logoArea);
-    QFont nameFont = name->font();
-    nameFont.setPixelSize(20);
-    nameFont.setWeight(QFont::Black);
-    name->setFont(nameFont);
-    titles->addWidget(name);
-    m_taglineLabel = new QLabel(Vanta::tr("GAME LIBRARY"), logoArea);
-    m_taglineLabel->setProperty("class", QStringLiteral("sidebarTagline"));
-    QFont taglineFont = m_taglineLabel->font();
-    taglineFont.setPixelSize(9);
-    taglineFont.setBold(true);
-    m_taglineLabel->setFont(taglineFont);
-    titles->addWidget(m_taglineLabel);
-    logoLayout->addLayout(titles, 1);
-    root->addWidget(logoArea);
 
     m_scroll = new QScrollArea(this);
     m_scroll->setObjectName(QStringLiteral("sidebarScroll"));
@@ -233,7 +202,7 @@ Sidebar::Sidebar(ThemeManager *theme, QWidget *parent)
     m_content = new QWidget(m_scroll);
     m_content->setObjectName(QStringLiteral("sidebarContent"));
     m_groupsLayout = new QVBoxLayout(m_content);
-    m_groupsLayout->setContentsMargins(10, 4, 10, 12);
+    m_groupsLayout->setContentsMargins(10, 4, 10, 4);
     m_groupsLayout->setSpacing(1);
     m_scroll->setWidget(m_content);
     root->addWidget(m_scroll, 1);
@@ -269,14 +238,6 @@ Sidebar::Sidebar(ThemeManager *theme, QWidget *parent)
     m_labels.insert(QStringLiteral("footer.tutorial"), Vanta::tr("Tutorial"));
     m_labels.insert(QStringLiteral("footer.about"), Vanta::tr("About"));
 
-    m_versionLabel = new QLabel(Vanta::tr("Version %1").arg(QStringLiteral(VANTA_VERSION)), footer);
-    m_versionLabel->setProperty("class", QStringLiteral("muted"));
-    m_versionLabel->setAlignment(Qt::AlignCenter);
-    QFont versionFont = m_versionLabel->font();
-    versionFont.setPixelSize(10);
-    m_versionLabel->setFont(versionFont);
-    footerLayout->addSpacing(5);
-    footerLayout->addWidget(m_versionLabel);
     root->addWidget(footer);
 
     connect(m_settingsButton, &QPushButton::clicked, this, &Sidebar::settingsRequested);
@@ -331,16 +292,12 @@ void Sidebar::refreshTheme()
 
 void Sidebar::retranslate()
 {
-    // The footer and the tagline are built once in the constructor, so they are
-    // not covered by rebuild(); the item rows and group titles are.
-    m_taglineLabel->setText(Vanta::tr("GAME LIBRARY"));
     m_settingsButton->setText(Vanta::tr("Settings"));
     m_tutorialButton->setText(Vanta::tr("Tutorial"));
     m_aboutButton->setText(Vanta::tr("About"));
     m_labels.insert(QStringLiteral("footer.settings"), Vanta::tr("Settings"));
     m_labels.insert(QStringLiteral("footer.tutorial"), Vanta::tr("Tutorial"));
     m_labels.insert(QStringLiteral("footer.about"), Vanta::tr("About"));
-    m_versionLabel->setText(Vanta::tr("Version %1").arg(QStringLiteral(VANTA_VERSION)));
     rebuild();
 }
 
@@ -393,7 +350,7 @@ void Sidebar::addGroup(const QString &id, const QString &title)
     header->setIconSize(QSize(14, 14));
     header->setCursor(Qt::PointingHandCursor);
     header->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
-    header->setFixedHeight(34);
+    header->setFixedHeight(28);
     m_groupsLayout->addWidget(header);
     m_groupHeaders.insert(id, header);
     m_groupOrder.append(id);
@@ -446,9 +403,9 @@ void Sidebar::rebuild()
 
     const ThemeColors &colors = m_theme ? m_theme->colors() : ThemeColors();
     const QColor muted = colors.muted;
-    const QColor accent = colors.accent;
+    const QColor selected = colors.dark ? colors.accentHover : colors.accent;
     auto glyphIcons = [&](Glyph glyph) {
-        return qMakePair(Icons::icon(glyph, muted, 18), Icons::icon(glyph, accent, 18));
+        return qMakePair(Icons::icon(glyph, muted, 18), Icons::icon(glyph, selected, 18));
     };
     const int recentlyThreshold = 30;
 
@@ -464,8 +421,8 @@ void Sidebar::rebuild()
     RowSpec allGames;
     allGames.id = QStringLiteral("library.games");
     allGames.label = Vanta::tr("All games");
-    allGames.icon = glyphIcons(Glyph::Gamepad).first;
-    allGames.selectedIcon = glyphIcons(Glyph::Gamepad).second;
+    allGames.icon = glyphIcons(Glyph::Grid).first;
+    allGames.selectedIcon = glyphIcons(Glyph::Grid).second;
     allGames.count = m_games.size();
     sections[QStringLiteral("library")].append(allGames);
 
@@ -520,7 +477,7 @@ void Sidebar::rebuild()
         row.id = QStringLiteral("source.") + source;
         row.label = sourceDisplayName(source);
         row.icon = Icons::sourceIcon(source, muted, 18);
-        row.selectedIcon = Icons::sourceIcon(source, accent, 18);
+        row.selectedIcon = Icons::sourceIcon(source, selected, 18);
         row.count = it.value();
         sections[QStringLiteral("sources")].append(row);
     }
@@ -548,7 +505,7 @@ void Sidebar::rebuild()
             // Proton has an official mark, so the runner row uses it rather
             // than the generic rounded-box glyph.
             row.icon = Icons::sourceIcon(QStringLiteral("Proton"), muted, 18);
-            row.selectedIcon = Icons::sourceIcon(QStringLiteral("Proton"), accent, 18);
+            row.selectedIcon = Icons::sourceIcon(QStringLiteral("Proton"), selected, 18);
         } else {
             row.icon = glyphIcons(glyph).first;
             row.selectedIcon = glyphIcons(glyph).second;

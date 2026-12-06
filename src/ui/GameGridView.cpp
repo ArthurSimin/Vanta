@@ -4,10 +4,26 @@
 
 #include <QGridLayout>
 #include <QKeyEvent>
-#include <QLayoutItem>
 #include <QResizeEvent>
 #include <QScrollBar>
 #include <QTimer>
+
+#include <utility>
+
+namespace {
+constexpr int kGutter = 24;
+constexpr int kCardGap = 16;
+
+int preferredCardWidth(CoverSize size)
+{
+    switch (size) {
+    case CoverSize::Small: return 170;
+    case CoverSize::Large: return 240;
+    case CoverSize::Medium: return 200;
+    }
+    return 200;
+}
+}
 
 GameGridView::GameGridView(ThemeManager *theme, QWidget *parent)
     : QScrollArea(parent)
@@ -23,24 +39,12 @@ GameGridView::GameGridView(ThemeManager *theme, QWidget *parent)
     m_content = new QWidget(this);
     m_content->setObjectName(QStringLiteral("gridContent"));
     m_grid = new QGridLayout(m_content);
-    m_grid->setContentsMargins(14, 14, 14, 18);
-    m_grid->setHorizontalSpacing(14);
-    m_grid->setVerticalSpacing(16);
+    m_grid->setContentsMargins(kGutter, kGutter, kGutter, kGutter);
+    m_grid->setHorizontalSpacing(kCardGap);
+    m_grid->setVerticalSpacing(kCardGap);
     m_grid->setAlignment(Qt::AlignTop | Qt::AlignLeft);
     setWidget(m_content);
     viewport()->setAutoFillBackground(false);
-}
-
-void GameGridView::clearCards()
-{
-    for (GameCard *card : m_cards) {
-        m_grid->removeWidget(card);
-        card->deleteLater();
-    }
-    m_cards.clear();
-    m_orderedCards.clear();
-    while (QLayoutItem *item = m_grid->takeAt(0))
-        delete item;
 }
 
 void GameGridView::setGames(const QList<Game> &games)
@@ -61,31 +65,34 @@ void GameGridView::setGames(const QList<Game> &games)
     const int baseline = m_pendingScroll >= 0 ? m_pendingScroll : verticalScrollBar()->value();
     m_order = order;
 
-    clearCards();
+    if (sameOrder) {
+        for (qsizetype i = 0; i < games.size(); ++i)
+            m_orderedCards.at(i)->setGame(games.at(i));
+        return;
+    }
+
+    auto previousCards = std::move(m_cards);
+    m_cards.clear();
+    m_orderedCards.clear();
+    m_orderedCards.reserve(games.size());
     for (const Game &game : games) {
-        auto *card = new GameCard(m_theme, m_content);
+        GameCard *card = previousCards.take(game.id);
+        if (!card)
+            card = createCard();
         card->setGame(game);
-        card->setCoverSize(m_coverSize);
-        card->setShowBadges(m_showBadges);
-        card->setAnimationsEnabled(m_animations);
         card->setSelectedState(game.id == m_selectedId);
         card->setRunning(m_runningIds.contains(game.id));
-        connect(card, &GameCard::clicked, this, [this, card] {
-            // Going through setSelectedGame is what clears the border on the
-            // previously selected card. Assigning m_selectedId directly made the
-            // later round-trip early-return, leaving two cards looking selected.
-            setSelectedGame(card->game().id);
-            emit gameSelected(card->game().id);
-        });
-        connect(card, &GameCard::activated, this, &GameGridView::gameActivated);
-        connect(card, &GameCard::keyboardActivated, this, &GameGridView::gameActivated);
-        connect(card, &GameCard::focusMoveRequested, this, &GameGridView::moveFocus);
-        connect(card, &GameCard::contextMenuRequested, this, &GameGridView::contextMenuRequested);
         m_cards.insert(game.id, card);
+        if (!m_orderedCards.isEmpty())
+            QWidget::setTabOrder(m_orderedCards.last(), card);
         m_orderedCards.append(card);
     }
-    m_columns = 0;
-    relayout();
+    for (GameCard *card : previousCards) {
+        m_grid->removeWidget(card);
+        card->hide();
+        card->deleteLater();
+    }
+    relayout(true);
     // relayout() posts a layout request, so the scroll range is only final on
     // the next turn of the event loop; restoring the offset immediately could
     // clamp against a stale maximum. At most one restore is queued, and it
@@ -104,13 +111,31 @@ void GameGridView::setGames(const QList<Game> &games)
     }
 }
 
+GameCard *GameGridView::createCard()
+{
+    auto *card = new GameCard(m_theme, m_content);
+    card->setShowBadges(m_showBadges);
+    card->setAnimationsEnabled(m_animations);
+    connect(card, &GameCard::clicked, this, [this, card] {
+        setSelectedGame(card->game().id);
+        emit gameSelected(card->game().id);
+    });
+    connect(card, &GameCard::activated, this, &GameGridView::gameActivated);
+    connect(card, &GameCard::keyboardActivated, this, &GameGridView::gameActivated);
+    connect(card, &GameCard::focusMoveRequested, this, &GameGridView::moveFocus);
+    connect(card, &GameCard::contextMenuRequested, this, &GameGridView::contextMenuRequested);
+    return card;
+}
+
 void GameGridView::setSelectedGame(const QString &gameId)
 {
     if (m_selectedId == gameId)
         return;
+    if (auto *previous = m_cards.value(m_selectedId))
+        previous->setSelectedState(false);
     m_selectedId = gameId;
-    for (auto it = m_cards.begin(); it != m_cards.end(); ++it)
-        it.value()->setSelectedState(it.key() == gameId);
+    if (auto *current = m_cards.value(gameId))
+        current->setSelectedState(true);
 }
 
 // Moves keyboard focus between cards and keeps the selection in step, so the
@@ -157,9 +182,7 @@ void GameGridView::moveFocus(const QString &gameId, int key)
     GameCard *card = m_orderedCards.at(target);
     if (!card)
         return;
-    m_selectedId = card->game().id;
-    for (GameCard *other : m_orderedCards)
-        other->setSelectedState(other == card);
+    setSelectedGame(card->game().id);
     ensureWidgetVisible(card, 20, 20);
     card->setFocus(Qt::ShortcutFocusReason);
     emit gameSelected(m_selectedId);
@@ -177,9 +200,6 @@ void GameGridView::setCoverSize(CoverSize size)
     if (m_coverSize == size)
         return;
     m_coverSize = size;
-    for (GameCard *card : m_cards)
-        card->setCoverSize(size);
-    m_columns = 0;
     relayout();
 }
 
@@ -203,35 +223,34 @@ void GameGridView::refreshTheme()
         card->refreshTheme();
 }
 
-void GameGridView::relayout()
+void GameGridView::relayout(bool force)
 {
     if (!m_grid || m_cards.isEmpty()) {
         if (m_grid)
             m_content->setMinimumHeight(0);
         return;
     }
-    const QSize cardSize = GameCard::sizeForCover(m_coverSize);
-    const int margin = 28;
-    const int spacing = 14;
-    const int available = qMax(cardSize.width(), viewport()->width() - margin);
-    const int columns = qMax(1, (available + spacing) / (cardSize.width() + spacing));
+    // Budget for the scrollbar even when hidden so its appearance cannot
+    // change the cover size and force it to hide again.
+    const int usableWidth = maximumViewportSize().width() - verticalScrollBar()->sizeHint().width();
+    const int available = qMax(8, usableWidth - 2 * kGutter);
+    const int columns = qMax(1, (available + kCardGap) / (preferredCardWidth(m_coverSize) + kCardGap));
+    const int cardWidth = (available + kCardGap) / columns - kCardGap;
+    const bool placeCards = force || m_columns != columns;
+    if (!placeCards && m_cardWidth == cardWidth)
+        return;
+
     m_columns = columns;
-
-    for (int column = 0; column < 24; ++column)
-        m_grid->setColumnStretch(column, 0);
-    int index = 0;
-    for (GameCard *card : m_orderedCards) {
-        if (!card)
-            continue;
-
-        const int row = index / columns;
-        const int column = index % columns;
-        m_grid->addWidget(card, row, column, Qt::AlignLeft | Qt::AlignTop);
-        ++index;
+    m_cardWidth = cardWidth;
+    const QSize cardSize = GameCard::sizeForWidth(cardWidth);
+    for (qsizetype index = 0; index < m_orderedCards.size(); ++index) {
+        GameCard *card = m_orderedCards.at(index);
+        card->setFixedSize(cardSize);
+        if (placeCards)
+            m_grid->addWidget(card, index / columns, index % columns);
     }
-    m_grid->setColumnStretch(columns, 1);
     const int rows = (m_orderedCards.size() + columns - 1) / columns;
-    const int height = 14 + 18 + rows * cardSize.height() + qMax(0, rows - 1) * 16;
+    const int height = 2 * kGutter + rows * cardSize.height() + qMax(0, rows - 1) * kCardGap;
     m_content->setMinimumHeight(height);
     m_content->updateGeometry();
 }

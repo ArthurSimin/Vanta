@@ -3,16 +3,16 @@
 
 :root,
 :root[data-theme="dark"] {
-  --window: #0d0a14;
-  --surface: #171120;
-  --raised: #20172d;
-  --sidebar: #110d1a;
+  --window: #120d1b;
+  --surface: #1b1426;
+  --raised: #271b36;
+  --sidebar: #171020;
   --border: #2c223b;
   --border-strong: #46345e;
   --text: #f5f0fb;
-  --muted: #a99ab9;
+  --muted: #b5a5c6;
   --accent: #7c3aed;
-  --accent-hover: #8b5cf6;
+  --accent-hover: #8246ef;
   --accent-pressed: #6d28d9;
   --accent-soft: #2a1b43;
   --selection: #3a2560;
@@ -25,10 +25,10 @@
 }
 
 :root[data-theme="light"] {
-  --window: #f7f4fc;
+  --window: #faf7ff;
   --surface: #ffffff;
   --raised: #fbf8ff;
-  --sidebar: #f0eafb;
+  --sidebar: #eee5fa;
   --border: #e1d8ee;
   --border-strong: #c8b7e2;
   --text: #21172f;
@@ -64,6 +64,8 @@ body {
 
 a { color: var(--accent-hover); text-decoration: none; }
 a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+section[id], main[id], [id="mods"] { scroll-margin-top: 80px; }
 
 code {
   font-family: "DejaVu Sans Mono", "Liberation Mono", ui-monospace, monospace;
@@ -82,8 +84,7 @@ code {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: color-mix(in srgb, var(--window) 82%, transparent);
-  backdrop-filter: blur(12px);
+  background: var(--window);
   border-bottom: 1px solid var(--border);
 }
 .nav-inner {
@@ -94,17 +95,8 @@ code {
   gap: 1.25rem;
   min-height: 62px;
 }
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-weight: 800;
-  font-size: 1.15rem;
-  letter-spacing: -0.01em;
-  color: var(--text);
-}
+.brand { display: inline-flex; align-items: center; flex: none; }
 .brand:hover { text-decoration: none; }
-.brand img { border-radius: 9px; }
 
 .nav-links { display: flex; gap: 1.35rem; margin-left: 0.75rem; }
 .nav-links a {
@@ -137,7 +129,7 @@ code {
   align-items: center;
   gap: 0.5rem;
   padding: 0.55rem 1.05rem;
-  border-radius: 999px;
+  border-radius: 8px;
   border: 1px solid var(--border);
   background: var(--raised);
   color: var(--text);
@@ -157,7 +149,6 @@ code {
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
-  box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 38%, transparent);
 }
 .btn.primary:hover { background: var(--accent-pressed); border-color: var(--accent-pressed); }
 .btn.lg { padding: 0.72rem 1.4rem; font-size: 1rem; }
@@ -177,45 +168,19 @@ code {
   overflow: hidden;
   padding: 4.5rem 0 4rem;
 }
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: -30% 30% 40% -10%;
-  background: radial-gradient(closest-side,
-      color-mix(in srgb, var(--accent) 34%, transparent), transparent 78%);
-  filter: blur(18px);
-  pointer-events: none;
-}
 .hero-grid {
   position: relative;
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   gap: 3rem;
   align-items: center;
 }
-.pill {
-  display: inline-block;
-  padding: 0.32rem 0.8rem;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent-hover);
-  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-}
+.release-link { color: var(--muted); font-size: 0.875rem; text-decoration: underline; text-underline-offset: 0.28em; }
 .hero h1 {
   font-size: clamp(2.2rem, 4.4vw, 3.5rem);
   line-height: 1.06;
   letter-spacing: -0.025em;
   margin: 1.1rem 0 0;
-}
-.hero h1 em {
-  font-style: normal;
-  background: linear-gradient(100deg, var(--accent-hover), #c084fc);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 .lede {
   font-size: 1.1rem;
@@ -224,32 +189,13 @@ code {
   margin: 1.1rem 0 0.6rem;
 }
 .promise {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text);
   margin: 0.4rem 0 0;
 }
 .cta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.6rem; }
 .cta.center { justify-content: center; }
 
-.hero-badges {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.1rem;
-  margin: 1.6rem 0 0;
-  padding: 0;
-  color: var(--muted);
-  font-size: 0.88rem;
-}
-.hero-badges li { position: relative; padding-left: 1rem; }
-.hero-badges li::before {
-  content: "";
-  position: absolute;
-  left: 0; top: 0.52em;
-  width: 6px; height: 6px;
-  border-radius: 2px;
-  background: var(--accent);
-}
 
 .shot { margin: 0; }
 .shot img {
@@ -257,7 +203,7 @@ code {
   display: block;
   border-radius: 14px;
   border: 1px solid var(--border-strong);
-  box-shadow: var(--shadow);
+  height: auto;
 }
 .shot figcaption {
   margin-top: 0.7rem;
@@ -294,12 +240,6 @@ code {
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 1.4rem 1.45rem;
-  transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
-}
-.card:hover {
-  border-color: var(--border-strong);
-  background: var(--raised);
-  transform: translateY(-2px);
 }
 .card h3 {
   display: flex;
@@ -309,16 +249,6 @@ code {
   font-size: 1.06rem;
 }
 .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
-.glyph {
-  display: inline-grid;
-  place-items: center;
-  width: 30px; height: 30px;
-  flex: 0 0 30px;
-  border-radius: 9px;
-  background: var(--accent-soft);
-  color: var(--accent-hover);
-  font-size: 0.85rem;
-}
 
 /* ---------- comparison table ---------- */
 
@@ -348,8 +278,6 @@ table.compare thead th {
   top: 0;
   background: var(--raised);
   font-size: 0.82rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--muted);
   border-bottom: 1px solid var(--border-strong);
 }
@@ -394,7 +322,7 @@ table.compare thead th.vanta {
   gap: 2rem;
   flex-wrap: wrap;
   justify-content: space-between;
-  background: linear-gradient(120deg, var(--accent-soft), var(--surface));
+  background: var(--accent-soft);
   border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
   border-radius: 14px;
   padding: 1.8rem 2rem;
@@ -463,33 +391,6 @@ table.compare thead th.vanta {
   font-size: 0.82rem;
 }
 
-/* ---------- motion ---------- */
-
-/* The page blurs a little while it eases to a section, so the jump reads as
-   movement instead of a teleport. The first declaration is the fallback; the
-   second, the directional SVG filter, wins only where url() filters work. */
-main { transition: filter 0.28s ease; }
-.nav-animating main { filter: blur(2px); }
-.nav-animating main { filter: url(#nav-motion-blur); }
-/* A filter makes main a containing block, which would unsettle the table's
-   sticky header mid-scroll. Pin it back to normal for the moment it lasts. */
-.nav-animating table.compare thead th { position: static; }
-
-/* Reveal on scroll. The hidden state is gated on a class the script adds, so
-   the content is never hidden without JavaScript or under reduced motion. */
-.motion-ready .reveal {
-  opacity: 0;
-  transform: translateY(14px);
-}
-.motion-ready .reveal.revealed {
-  opacity: 1;
-  transform: none;
-  transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 0.72, 0.2, 1);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-.card:hover .glyph { background: color-mix(in srgb, var(--accent) 26%, var(--accent-soft)); }
-
 /* ---------- responsive ---------- */
 
 @media (max-width: 900px) {
@@ -497,6 +398,8 @@ main { transition: filter 0.28s ease; }
   .nav-links { display: none; }
 }
 @media (max-width: 560px) {
+  .nav-inner { gap: 0.5rem; }
+  .brand img { width: 105px; height: auto; }
   .hero { padding: 3rem 0 2.5rem; }
   .section { padding: 3rem 0; }
   .callout { padding: 1.4rem; }
@@ -505,7 +408,4 @@ main { transition: filter 0.28s ease; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
-  /* The script already skips both, but keep the stylesheet honest on its own. */
-  .motion-ready .reveal { opacity: 1; transform: none; }
-  .nav-animating main { filter: none; }
 }

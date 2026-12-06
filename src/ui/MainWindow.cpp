@@ -36,6 +36,7 @@
 #include <QDir>
 #include <QFileInfo>
 #include <QFrame>
+#include <QGridLayout>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QLineEdit>
@@ -43,13 +44,15 @@
 #include <QMessageBox>
 #include <QPushButton>
 #include <QScrollBar>
-#include <QSplitter>
+#include <QShortcut>
 #include <QStyle>
 #include <QStyleOption>
 #include <QTimer>
 #include <QToolButton>
 #include <QUrl>
 #include <QVBoxLayout>
+
+#include <algorithm>
 
 namespace {
 constexpr int kSidebarWidth = 232;
@@ -169,27 +172,34 @@ void MainWindow::buildUi()
 {
     auto *central = new QWidget(this);
     central->setObjectName(QStringLiteral("centralWidget"));
-    auto *root = new QHBoxLayout(central);
+    auto *root = new QGridLayout(central);
     root->setContentsMargins(0, 0, 0, 0);
     root->setSpacing(0);
 
-    auto *splitter = new QSplitter(Qt::Horizontal, central);
-    splitter->setObjectName(QStringLiteral("mainSplitter"));
-    splitter->setChildrenCollapsible(false);
-    splitter->setHandleWidth(0);
+    auto *wordmark = new QLabel(central);
+    wordmark->setObjectName(QStringLiteral("sidebarWordmark"));
+    wordmark->setAccessibleName(QStringLiteral("Vanta"));
+    wordmark->setContentsMargins(16, 0, 16, 0);
+    wordmark->setAlignment(Qt::AlignVCenter | Qt::AlignLeft);
+    wordmark->setPixmap(Icons::bannerPixmap(48, devicePixelRatioF()));
+    root->addWidget(wordmark, 0, 0);
 
-    buildSidebar();
-    m_sidebar->setParent(splitter);
-    splitter->addWidget(m_sidebar);
-    splitter->setStretchFactor(0, 0);
+    buildHeader();
+    root->addWidget(m_header, 0, 1);
+    auto *headerDivider = new QFrame(central);
+    headerDivider->setObjectName(QStringLiteral("separator"));
+    headerDivider->setFixedHeight(1);
+    root->addWidget(headerDivider, 1, 0, 1, 2);
 
-    auto *contentArea = new QWidget(splitter);
+    m_sidebar = new Sidebar(&m_theme, central);
+    m_sidebar->setFixedWidth(kSidebarWidth);
+    root->addWidget(m_sidebar, 2, 0);
+
+    auto *contentArea = new QWidget(central);
     contentArea->setObjectName(QStringLiteral("contentArea"));
     auto *contentLayout = new QVBoxLayout(contentArea);
     contentLayout->setContentsMargins(0, 0, 0, 0);
     contentLayout->setSpacing(0);
-    buildHeader();
-    contentLayout->addWidget(m_header);
 
     m_updateBanner = new UpdateBanner(&m_theme, contentArea);
     m_updateBanner->setVisible(false);
@@ -210,33 +220,24 @@ void MainWindow::buildUi()
     auto *statusBarArea = new QWidget(contentArea);
     statusBarArea->setObjectName(QStringLiteral("statusBarArea"));
     auto *statusLayout = new QHBoxLayout(statusBarArea);
-    statusLayout->setContentsMargins(22, 6, 22, 10);
+    statusLayout->setContentsMargins(24, 6, 24, 6);
     statusLayout->setSpacing(10);
     m_statusLabel = new QLabel(statusBarArea);
     m_statusLabel->setProperty("class", QStringLiteral("muted"));
-    m_statusLabel->setText(Vanta::tr("Ready."));
     statusLayout->addWidget(m_statusLabel, 1);
     m_runningLabel = new QLabel(statusBarArea);
     m_runningLabel->setProperty("class", QStringLiteral("muted"));
     statusLayout->addWidget(m_runningLabel, 0, Qt::AlignRight);
     contentLayout->addWidget(statusBarArea);
+    statusBarArea->hide();
 
-    splitter->addWidget(contentArea);
-    splitter->setStretchFactor(1, 1);
-    splitter->setSizes({kSidebarWidth, 1000});
-    root->addWidget(splitter, 1);
+    root->addWidget(contentArea, 2, 1);
+    root->setColumnStretch(1, 1);
+    root->setRowStretch(2, 1);
     setCentralWidget(central);
 
     m_tutorial = new TutorialOverlay(&m_theme, central);
     m_tutorial->setGeometry(central->rect());
-}
-
-void MainWindow::buildSidebar()
-{
-    m_sidebar = new Sidebar(&m_theme);
-    m_sidebar->setObjectName(QStringLiteral("sidebarSurface"));
-    m_sidebar->setMinimumWidth(206);
-    m_sidebar->setMaximumWidth(300);
 }
 
 void MainWindow::buildHeader()
@@ -244,18 +245,18 @@ void MainWindow::buildHeader()
     m_header = new QFrame;
     m_header->setObjectName(QStringLiteral("contentHeader"));
     auto *layout = new QVBoxLayout(m_header);
-    layout->setContentsMargins(22, 18, 22, 12);
+    layout->setContentsMargins(24, 16, 24, 16);
     layout->setSpacing(12);
 
     auto *topRow = new QHBoxLayout;
-    topRow->setSpacing(12);
+    topRow->setSpacing(8);
 
     auto *titles = new QVBoxLayout;
-    titles->setSpacing(1);
+    titles->setSpacing(2);
     m_titleLabel = new QLabel(Vanta::tr("All games"), m_header);
     QFont titleFont = m_titleLabel->font();
-    titleFont.setPixelSize(22);
-    titleFont.setWeight(QFont::Black);
+    titleFont.setPixelSize(23);
+    titleFont.setWeight(QFont::DemiBold);
     m_titleLabel->setFont(titleFont);
     titles->addWidget(m_titleLabel);
     m_subtitleLabel = new QLabel(m_header);
@@ -265,50 +266,63 @@ void MainWindow::buildHeader()
 
     m_searchContainer = new QFrame(m_header);
     m_searchContainer->setObjectName(QStringLiteral("searchContainer"));
-    m_searchContainer->setFixedHeight(38);
-    m_searchContainer->setMinimumWidth(250);
-    m_searchContainer->setMaximumWidth(360);
+    m_searchContainer->setFixedHeight(36);
+    m_searchContainer->setMinimumWidth(176);
+    m_searchContainer->setMaximumWidth(300);
     auto *searchLayout = new QHBoxLayout(m_searchContainer);
-    searchLayout->setContentsMargins(12, 0, 3, 0);
+    searchLayout->setContentsMargins(10, 0, 4, 0);
     searchLayout->setSpacing(6);
 
     auto *searchIcon = new QLabel(m_searchContainer);
     searchIcon->setObjectName(QStringLiteral("searchIcon"));
     searchIcon->setFixedSize(16, 16);
     searchLayout->addWidget(searchIcon);
+    searchIcon->setAttribute(Qt::WA_TransparentForMouseEvents);
 
     m_searchField = new QLineEdit(m_searchContainer);
     m_searchField->setObjectName(QStringLiteral("searchField"));
     m_searchField->setPlaceholderText(Vanta::tr("Search your library…"));
+    m_searchField->setAccessibleName(m_searchField->placeholderText());
     searchLayout->addWidget(m_searchField, 1);
+    connect(qApp, &QApplication::focusChanged, m_searchContainer, [this](QWidget *, QWidget *current) {
+        const bool focused = current == m_searchField || current == m_searchClearButton;
+        if (m_searchContainer->property("searchFocused").toBool() == focused)
+            return;
+        m_searchContainer->setProperty("searchFocused", focused);
+        m_searchContainer->style()->unpolish(m_searchContainer);
+        m_searchContainer->style()->polish(m_searchContainer);
+    });
 
     m_searchClearButton = new QToolButton(m_searchContainer);
     m_searchClearButton->setObjectName(QStringLiteral("searchClearButton"));
     m_searchClearButton->setCursor(Qt::PointingHandCursor);
     m_searchClearButton->setToolTip(Vanta::tr("Clear the search"));
     m_searchClearButton->setIconSize(QSize(13, 13));
-    m_searchClearButton->setAutoRaise(true);
+    m_searchClearButton->setFixedSize(24, 24);
     m_searchClearButton->setVisible(false);
     connect(m_searchClearButton, &QToolButton::clicked, this, [this] {
         m_searchField->clear();
         m_searchField->setFocus(Qt::OtherFocusReason);
     });
     searchLayout->addWidget(m_searchClearButton);
+    topRow->addWidget(m_searchContainer, 1, Qt::AlignVCenter);
 
-    m_filterButton = new QToolButton(m_searchContainer);
+    m_filterButton = new QToolButton(m_header);
     m_filterButton->setObjectName(QStringLiteral("filterButton"));
     m_filterButton->setPopupMode(QToolButton::InstantPopup);
     m_filterButton->setCursor(Qt::PointingHandCursor);
     m_filterButton->setToolTip(Vanta::tr("Filters"));
     m_filterButton->setIconSize(QSize(17, 17));
-    searchLayout->addWidget(m_filterButton);
-    topRow->addWidget(m_searchContainer, 0, Qt::AlignVCenter);
+    m_filterButton->setFixedSize(36, 36);
+    topRow->addWidget(m_filterButton, 0, Qt::AlignVCenter);
 
     m_addButton = new QToolButton(m_header);
     m_addButton->setObjectName(QStringLiteral("addGameButton"));
     m_addButton->setCursor(Qt::PointingHandCursor);
     m_addButton->setToolTip(Vanta::tr("Add game (Ctrl+N)"));
-    topRow->addWidget(m_addButton, 0, Qt::AlignVCenter);
+    m_addButton->setText(Vanta::tr("Add game"));
+    m_addButton->setFixedHeight(36);
+    m_addButton->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
 
     auto *viewGroup = new QWidget(m_header);
     auto *viewLayout = new QHBoxLayout(viewGroup);
@@ -319,12 +333,15 @@ void MainWindow::buildHeader()
     m_viewOptionsButton->setCursor(Qt::PointingHandCursor);
     m_viewOptionsButton->setToolTip(Vanta::tr("Change view"));
     m_viewOptionsButton->setIconSize(QSize(17, 17));
+    m_viewOptionsButton->setFixedSize(36, 36);
     viewLayout->addWidget(m_viewOptionsButton);
     m_viewMenuButton = new QToolButton(viewGroup);
     m_viewMenuButton->setObjectName(QStringLiteral("viewMenuButton"));
     m_viewMenuButton->setCursor(Qt::PointingHandCursor);
     m_viewMenuButton->setPopupMode(QToolButton::InstantPopup);
     m_viewMenuButton->setIconSize(QSize(13, 13));
+    m_viewMenuButton->setToolTip(Vanta::tr("View options"));
+    m_viewMenuButton->setFixedSize(24, 36);
     viewLayout->addWidget(m_viewMenuButton);
     topRow->addWidget(viewGroup, 0, Qt::AlignVCenter);
 
@@ -334,7 +351,9 @@ void MainWindow::buildHeader()
     m_mainMenuButton->setPopupMode(QToolButton::InstantPopup);
     m_mainMenuButton->setIconSize(QSize(17, 17));
     m_mainMenuButton->setToolTip(Vanta::tr("More actions"));
+    m_mainMenuButton->setFixedSize(36, 36);
     topRow->addWidget(m_mainMenuButton, 0, Qt::AlignVCenter);
+    topRow->addWidget(m_addButton, 0, Qt::AlignVCenter);
 
     layout->addLayout(topRow);
 }
@@ -382,6 +401,7 @@ void MainWindow::connectSignals()
     });
     connect(m_libraryView, &LibraryView::contextMenuRequested, this, &MainWindow::showContextMenu);
     connect(m_libraryView, &LibraryView::addRequested, this, &MainWindow::openAddDialog);
+    connect(m_libraryView, &LibraryView::importRequested, this, &MainWindow::openLibraryImportDialog);
     connect(m_libraryView, &LibraryView::clearFiltersRequested, this, [this] {
         m_searchField->clear();
         m_compatibilityFilter = CompatibilityFilter::All;
@@ -395,6 +415,16 @@ void MainWindow::connectSignals()
     });
 
     connect(m_addButton, &QToolButton::clicked, this, &MainWindow::openAddDialog);
+    auto *find = new QShortcut(QKeySequence::Find, this);
+    connect(find, &QShortcut::activated, this, [this] {
+        m_searchField->setFocus(Qt::ShortcutFocusReason);
+        m_searchField->selectAll();
+    });
+    auto *clearSearch = new QShortcut(QKeySequence(Qt::Key_Escape), m_searchField);
+    clearSearch->setContext(Qt::WidgetShortcut);
+    connect(clearSearch, &QShortcut::activated, m_searchField, &QLineEdit::clear);
+    auto *add = new QShortcut(QKeySequence::New, this);
+    connect(add, &QShortcut::activated, this, &MainWindow::openAddDialog);
     connect(m_searchField, &QLineEdit::textChanged, this, [this](const QString &text) {
         m_searchText = text;
         if (m_searchClearButton)
@@ -416,7 +446,6 @@ void MainWindow::connectSignals()
         m_libraryView->setCoverSize(m_library.settings().coverSize);
         m_libraryView->setShowBadges(m_library.settings().showBadges);
         m_libraryView->setAnimationsEnabled(m_library.settings().animations);
-        refreshSidebar();
         applyFilter();
     });
     connect(&m_library, &GameLibrary::saveError, this, [this](const QString &message) {
@@ -436,8 +465,6 @@ void MainWindow::connectSignals()
             m_library.updateGame(game);
         }
         refreshStatus();
-        if (m_libraryView->selectedGameId() == gameId)
-            applyFilter();
     });
     connect(&m_scanner, &ScanController::warning, this, [this](const QString &message) {
         setStatusMessage(message, 12000);
@@ -615,13 +642,14 @@ void MainWindow::refreshStatus()
     } else if (!m_statusMessage.isEmpty()) {
         m_statusLabel->setText(m_statusMessage);
     } else {
-        m_statusLabel->setText(Vanta::tr("Ready."));
+        m_statusLabel->clear();
     }
     if (!m_runningLabel)
         return;
     const int running = m_running.size();
     m_runningLabel->setText(running == 0 ? QString()
                                          : Vanta::tr("%1 running").arg(running));
+    m_statusLabel->parentWidget()->setVisible(scanning > 0 || !m_statusMessage.isEmpty() || running > 0);
 }
 
 void MainWindow::setStatusMessage(const QString &message, int timeoutMs)
@@ -652,7 +680,7 @@ void MainWindow::warn(const QString &message)
 void MainWindow::refreshIcons()
 {
     const ThemeColors &colors = m_theme.colors();
-    Icons::setButtonIcon(m_addButton, Glyph::Plus, QColor(Qt::white), 20);
+    Icons::setButtonIcon(m_addButton, Glyph::Plus, QColor(Qt::white), 16);
     Icons::setButtonIcon(m_filterButton, Glyph::Filter, colors.muted, 17);
     Icons::setButtonIcon(m_mainMenuButton, Glyph::More, colors.text, 17);
     Icons::setButtonIcon(m_viewMenuButton, Glyph::ChevronDown, colors.muted, 13);
@@ -721,7 +749,6 @@ void MainWindow::refreshIcons()
 
     m_mainMenu->clear();
     auto *addAction = m_mainMenu->addAction(Vanta::tr("Add game…"));
-    addAction->setShortcut(QKeySequence::New);
     connect(addAction, &QAction::triggered, this, &MainWindow::openAddDialog);
     auto *scanAction = m_mainMenu->addAction(Vanta::tr("Scan library"));
     connect(scanAction, &QAction::triggered, this, [this] { scanLibrary(false); });
@@ -852,9 +879,13 @@ void MainWindow::buildFilterMenu()
         persistFilterList();
         applyFilter();
     });
-    m_filterButton->setProperty("active", m_compatibilityFilter != CompatibilityFilter::All
+    const bool active = m_compatibilityFilter != CompatibilityFilter::All
         || m_installFilter != InstallFilter::All || m_favoritesOnly
-        || m_hideNeedsAttention || !m_hiddenRunners.isEmpty());
+        || m_hideNeedsAttention || !m_hiddenRunners.isEmpty();
+    m_filterButton->setProperty("active", active);
+    const QString filterLabel = active ? Vanta::tr("Filters are active") : Vanta::tr("Filters");
+    m_filterButton->setToolTip(filterLabel);
+    m_filterButton->setAccessibleName(filterLabel);
     m_filterButton->style()->unpolish(m_filterButton);
     m_filterButton->style()->polish(m_filterButton);
 }
@@ -1013,34 +1044,39 @@ QList<Game> MainWindow::filteredGames() const
 void MainWindow::applyFilter()
 {
     const QList<Game> games = filteredGames();
-    m_libraryView->setGames(games);
+    if (!m_selectedGameId.isEmpty() &&
+        std::none_of(games.cbegin(), games.cend(), [this](const Game &game) {
+            return game.id == m_selectedGameId;
+        })) {
+        m_selectedGameId.clear();
+    }
     m_libraryView->setSelectedGame(m_selectedGameId);
+    m_libraryView->setGames(games);
     updateFilterLabel();
 
     const int total = m_library.games().size();
     if (total == 0) {
         m_libraryView->showEmptyState(
             Vanta::tr("No games yet"),
-            Vanta::tr("Add a game folder or executable to start building your Vanta library. "
-                           "Vanta never downloads games."),
+            Vanta::tr("Add a game from a folder or executable on this computer."),
             true);
     } else if (games.isEmpty()) {
         m_libraryView->showEmptyState(
             Vanta::tr("No games match your filters"),
-            Vanta::tr("Try a different search term, choose another sidebar filter, or clear the active filters."),
+            Vanta::tr("Try another search or clear the filters."),
             false);
-    } else {
-        m_libraryView->showResults();
     }
 
-    if (m_subtitleLabel)
-        m_subtitleLabel->setText(Vanta::tr("%n game(s)", nullptr, static_cast<int>(games.size())));
+    m_subtitleLabel->setVisible(total > 0);
+    m_subtitleLabel->setText(games.size() == total
+        ? Vanta::tr("%L1 total").arg(total)
+        : Vanta::tr("Showing %L1 of %L2").arg(games.size()).arg(total));
     refreshSelectionBar();
 }
 
 void MainWindow::scheduleAutoScan()
 {
-    if (!m_library.settings().automaticScanning || m_scannedOnce)
+    if (!m_library.settings().automaticScanning || m_scannedOnce || m_library.games().isEmpty())
         return;
     m_scannedOnce = true;
     QTimer::singleShot(150, this, [this] { scanLibrary(false); });
@@ -1341,14 +1377,18 @@ void MainWindow::openSettingsDialog()
 void MainWindow::retranslateUi()
 {
     // Header widgets whose text is written once at construction.
-    if (m_searchField)
+    if (m_searchField) {
         m_searchField->setPlaceholderText(Vanta::tr("Search your library…"));
+        m_searchField->setAccessibleName(m_searchField->placeholderText());
+    }
     if (m_searchClearButton)
         m_searchClearButton->setToolTip(Vanta::tr("Clear the search"));
-    if (m_filterButton)
-        m_filterButton->setToolTip(Vanta::tr("Filters"));
-    if (m_addButton)
+    if (m_addButton) {
+        m_addButton->setText(Vanta::tr("Add game"));
         m_addButton->setToolTip(Vanta::tr("Add game (Ctrl+N)"));
+    }
+    if (m_viewMenuButton)
+        m_viewMenuButton->setToolTip(Vanta::tr("View options"));
     if (m_viewOptionsButton)
         m_viewOptionsButton->setToolTip(Vanta::tr("Change view"));
     if (m_mainMenuButton)

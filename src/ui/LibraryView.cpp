@@ -6,7 +6,7 @@
 #include "IconFactory.h"
 #include "ThemeManager.h"
 
-#include <QFrame>
+#include <QHBoxLayout>
 #include <QLabel>
 #include <QPushButton>
 #include <QStackedWidget>
@@ -34,49 +34,43 @@ LibraryView::LibraryView(ThemeManager *theme, QWidget *parent)
     m_emptyPage = new QWidget(m_stack);
     m_emptyPage->setObjectName(QStringLiteral("libraryEmptyPage"));
     auto *emptyLayout = new QVBoxLayout(m_emptyPage);
-    emptyLayout->setContentsMargins(32, 32, 32, 32);
-    emptyLayout->addStretch(1);
+    emptyLayout->setContentsMargins(24, 48, 24, 24);
+    emptyLayout->setSpacing(12);
 
-    auto *card = new QFrame(m_emptyPage);
-    card->setObjectName(QStringLiteral("emptyState"));
-    card->setMaximumWidth(540);
-    auto *cardLayout = new QVBoxLayout(card);
-    cardLayout->setContentsMargins(38, 36, 38, 36);
-    cardLayout->setSpacing(11);
-    cardLayout->setAlignment(Qt::AlignCenter);
+    m_emptyIcon = new QLabel(m_emptyPage);
+    m_emptyIcon->setObjectName(QStringLiteral("libraryEmptyIcon"));
+    m_emptyIcon->setAlignment(Qt::AlignCenter);
+    m_emptyIcon->setFixedSize(44, 44);
+    emptyLayout->addWidget(m_emptyIcon, 0, Qt::AlignLeft);
 
-    m_emptyLogo = new QLabel(card);
-    m_emptyLogo->setPixmap(Icons::logoPixmap(82));
-    m_emptyLogo->setAlignment(Qt::AlignCenter);
-    m_emptyLogo->setFixedHeight(82);
-    cardLayout->addWidget(m_emptyLogo, 0, Qt::AlignHCenter);
-
-    m_emptyTitle = new QLabel(card);
+    m_emptyTitle = new QLabel(m_emptyPage);
     QFont titleFont = m_emptyTitle->font();
-    titleFont.setPixelSize(23);
-    titleFont.setWeight(QFont::Black);
+    titleFont.setPixelSize(21);
+    titleFont.setWeight(QFont::DemiBold);
     m_emptyTitle->setFont(titleFont);
-    m_emptyTitle->setAlignment(Qt::AlignCenter);
-    cardLayout->addWidget(m_emptyTitle);
+    m_emptyTitle->setWordWrap(true);
+    emptyLayout->addWidget(m_emptyTitle);
 
-    m_emptyMessage = new QLabel(card);
+    m_emptyMessage = new QLabel(m_emptyPage);
     m_emptyMessage->setProperty("class", QStringLiteral("muted"));
     m_emptyMessage->setWordWrap(true);
-    m_emptyMessage->setAlignment(Qt::AlignCenter);
-    m_emptyMessage->setFixedWidth(420);
-    QSizePolicy messagePolicy(QSizePolicy::Fixed, QSizePolicy::Minimum);
-    messagePolicy.setHeightForWidth(true);
-    m_emptyMessage->setSizePolicy(messagePolicy);
-    cardLayout->addWidget(m_emptyMessage, 0, Qt::AlignHCenter);
+    m_emptyMessage->setMaximumWidth(420);
+    emptyLayout->addWidget(m_emptyMessage);
 
-    m_emptyButton = new QPushButton(Vanta::tr("Add game"), card);
+    auto *actions = new QHBoxLayout;
+    actions->setSpacing(8);
+    m_emptyButton = new QPushButton(m_emptyPage);
+    m_emptyButton->setObjectName(QStringLiteral("libraryEmptyAction"));
     m_emptyButton->setCursor(Qt::PointingHandCursor);
-    m_emptyButton->setMinimumWidth(150);
-    UiHelp::makePrimary(m_emptyButton);
-    cardLayout->addSpacing(7);
-    cardLayout->addWidget(m_emptyButton, 0, Qt::AlignHCenter);
-
-    emptyLayout->addWidget(card, 0, Qt::AlignHCenter);
+    actions->addWidget(m_emptyButton);
+    m_importButton = new QPushButton(m_emptyPage);
+    m_importButton->setObjectName(QStringLiteral("libraryEmptyAction"));
+    m_importButton->setProperty("flat", true);
+    m_importButton->setCursor(Qt::PointingHandCursor);
+    actions->addWidget(m_importButton);
+    actions->addStretch(1);
+    emptyLayout->addSpacing(4);
+    emptyLayout->addLayout(actions);
     emptyLayout->addStretch(1);
     m_stack->addWidget(m_emptyPage);
 
@@ -101,33 +95,18 @@ LibraryView::LibraryView(ThemeManager *theme, QWidget *parent)
             emit clearFiltersRequested();
     });
 
+    connect(m_importButton, &QPushButton::clicked, this, &LibraryView::importRequested);
     showEmptyState(Vanta::tr("No games yet"),
-                   Vanta::tr("Add a game folder or executable to start building your Vanta library."),
-                   true);
+                   Vanta::tr("Add a game from a folder or executable on this computer."), true);
     refreshTheme();
 }
 
 void LibraryView::setGames(const QList<Game> &games)
 {
-    QStringList before;
-    for (const Game &game : m_games)
-        before.append(game.id);
-    QStringList after;
-    for (const Game &game : games)
-        after.append(game.id);
-
-    const int pageBefore = m_stack->currentIndex();
     m_games = games;
-    if (!games.isEmpty())
-        m_showEmpty = false;
-    m_grid->setGames(games);
-    m_list->setGames(games);
+    m_gridDirty = true;
+    m_listDirty = true;
     updatePage();
-
-    // A refresh that shows the same games must not blink; only a different
-    // selection fades. A page switch already animated through crossFade.
-    if (before != after && m_stack->currentIndex() == pageBefore)
-        UiMotion::fadeIn(m_stack->currentWidget(), m_theme);
 }
 
 void LibraryView::setViewMode(ViewMode mode)
@@ -169,33 +148,35 @@ void LibraryView::showEmptyState(const QString &title, const QString &message, b
     m_emptyTitle->setText(title);
     m_emptyMessage->setText(message);
     m_emptyOffersAdd = offerAdd;
+    m_importButton->setVisible(offerAdd);
+    m_importButton->setText(Vanta::tr("Import library"));
     m_emptyButton->setText(offerAdd ? Vanta::tr("Add game") : Vanta::tr("Clear filters"));
     m_emptyButton->setProperty("primary", offerAdd);
     m_emptyButton->style()->unpolish(m_emptyButton);
     m_emptyButton->style()->polish(m_emptyButton);
-    if (m_theme) {
-        Icons::setButtonIcon(m_emptyButton, offerAdd ? Glyph::Plus : Glyph::Close,
-                             offerAdd ? QColor(Qt::white) : m_theme->colors().text, 16);
-    }
-    m_showEmpty = true;
-    updatePage();
-}
-
-void LibraryView::showResults()
-{
-    m_showEmpty = false;
+    refreshEmptyIcons();
     updatePage();
 }
 
 void LibraryView::refreshTheme()
 {
     m_grid->refreshTheme();
-    m_list->refreshTheme();
+    if (!m_listDirty)
+        m_list->refreshTheme();
+    refreshEmptyIcons();
+}
+
+void LibraryView::refreshEmptyIcons()
+{
     if (!m_theme)
         return;
-    m_emptyLogo->setPixmap(Icons::logoPixmap(82));
+    const ThemeColors &colors = m_theme->colors();
+    const Glyph glyph = m_emptyOffersAdd ? Glyph::Grid : Glyph::Search;
+    const QColor iconColor = m_emptyOffersAdd
+        ? (colors.dark ? colors.accentHover : colors.accent) : colors.muted;
+    m_emptyIcon->setPixmap(Icons::icon(glyph, iconColor, 24).pixmap(QSize(24, 24), devicePixelRatioF()));
     Icons::setButtonIcon(m_emptyButton, m_emptyOffersAdd ? Glyph::Plus : Glyph::Close,
-                         m_emptyOffersAdd ? QColor(Qt::white) : m_theme->colors().text, 16);
+                         m_emptyOffersAdd ? QColor(Qt::white) : colors.text, 16);
 }
 
 void LibraryView::retranslate()
@@ -205,22 +186,23 @@ void LibraryView::retranslate()
 
 void LibraryView::updatePage()
 {
-    if (m_games.isEmpty() || m_showEmpty) {
-        if (m_games.isEmpty() && !m_showEmpty) {
-            m_emptyTitle->setText(Vanta::tr("No games match your filters"));
-            m_emptyMessage->setText(Vanta::tr("Try a different search, or clear the active filters to see your whole library."));
-            m_emptyOffersAdd = false;
-            m_emptyButton->setText(Vanta::tr("Clear filters"));
-            m_emptyButton->setProperty("primary", false);
-            m_emptyButton->style()->unpolish(m_emptyButton);
-            m_emptyButton->style()->polish(m_emptyButton);
-            if (m_theme)
-                Icons::setButtonIcon(m_emptyButton, Glyph::Close, m_theme->colors().text, 16);
-        }
+    if (m_games.isEmpty()) {
         UiMotion::crossFade(m_stack, m_stack->indexOf(m_emptyPage), m_theme);
         return;
     }
-    QWidget *page = m_viewMode == ViewMode::List ? static_cast<QWidget *>(m_list)
-                                                 : static_cast<QWidget *>(m_grid);
-    UiMotion::crossFade(m_stack, m_stack->indexOf(page), m_theme);
+    if (m_viewMode == ViewMode::List) {
+        if (m_listDirty) {
+            m_list->setGames(m_games);
+            m_list->setSelectedGame(m_selectedId);
+            m_listDirty = false;
+        }
+        UiMotion::crossFade(m_stack, m_stack->indexOf(m_list), m_theme);
+    } else {
+        if (m_gridDirty) {
+            m_grid->setGames(m_games);
+            m_grid->setSelectedGame(m_selectedId);
+            m_gridDirty = false;
+        }
+        UiMotion::crossFade(m_stack, m_stack->indexOf(m_grid), m_theme);
+    }
 }

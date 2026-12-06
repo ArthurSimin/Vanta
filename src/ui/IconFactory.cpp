@@ -89,19 +89,32 @@ void drawGlyph(QPainter &painter, Glyph glyph, const QRectF &rect, const QColor 
             painter.drawEllipse(QPointF(x + w * (0.25 + 0.25 * index), y + h * 0.5), w * 0.065, w * 0.065);
         break;
     case Glyph::Gamepad: {
-        QPainterPath path;
-        path.moveTo(x + w * 0.28, y + h * 0.36);
-        path.cubicTo(x + w * 0.08, y + h * 0.36, x + w * 0.02, y + h * 0.7, x + w * 0.16, y + h * 0.78);
-        path.cubicTo(x + w * 0.28, y + h * 0.86, x + w * 0.34, y + h * 0.64, x + w * 0.5, y + h * 0.64);
-        path.cubicTo(x + w * 0.66, y + h * 0.64, x + w * 0.72, y + h * 0.86, x + w * 0.84, y + h * 0.78);
-        path.cubicTo(x + w * 0.98, y + h * 0.7, x + w * 0.92, y + h * 0.36, x + w * 0.72, y + h * 0.36);
-        path.closeSubpath();
-        painter.drawPath(path);
-        painter.drawLine(QPointF(x + w * 0.3, y + h * 0.5), QPointF(x + w * 0.3, y + h * 0.64));
-        painter.drawLine(QPointF(x + w * 0.23, y + h * 0.57), QPointF(x + w * 0.37, y + h * 0.57));
+        painter.save();
+        painter.translate(x, y);
+        painter.scale(w / 24, h / 24);
+        QPen outline(color, 1.65, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin);
+        painter.setPen(outline);
+        QPainterPath body;
+        body.moveTo(8, 6);
+        body.lineTo(16, 6);
+        body.cubicTo(18.4, 6, 20, 7.5, 20.7, 9.9);
+        body.lineTo(21.8, 14.5);
+        body.cubicTo(22.5, 17.6, 19.9, 19.6, 17.9, 17.6);
+        body.lineTo(15.4, 15);
+        body.lineTo(8.6, 15);
+        body.lineTo(6.1, 17.6);
+        body.cubicTo(4.1, 19.6, 1.5, 17.6, 2.2, 14.5);
+        body.lineTo(3.3, 9.9);
+        body.cubicTo(4, 7.5, 5.6, 6, 8, 6);
+        body.closeSubpath();
+        painter.drawPath(body);
+        painter.drawLine(QPointF(6.1, 10.9), QPointF(10, 10.9));
+        painter.drawLine(QPointF(8.05, 9), QPointF(8.05, 12.8));
+        painter.setPen(Qt::NoPen);
         painter.setBrush(color);
-        painter.drawEllipse(QPointF(x + w * 0.68, y + h * 0.53), w * 0.025, w * 0.025);
-        painter.drawEllipse(QPointF(x + w * 0.75, y + h * 0.61), w * 0.025, w * 0.025);
+        painter.drawEllipse(QPointF(15.4, 10), 1, 1);
+        painter.drawEllipse(QPointF(17.8, 12.15), 1, 1);
+        painter.restore();
         break;
     }
     case Glyph::Clock:
@@ -385,30 +398,21 @@ Glyph glyphForSource(const QString &source)
 void drawCoverPlaceholder(QPainter &painter, const QRectF &rect, const QString &initials,
                           const QColor &baseColor)
 {
-    QLinearGradient gradient(rect.topLeft(), rect.bottomRight());
-    gradient.setColorAt(0.0, baseColor.darker(115));
-    gradient.setColorAt(0.58, baseColor);
-    gradient.setColorAt(1.0, baseColor.darker(140));
-    painter.fillRect(rect, gradient);
-
+    painter.fillRect(rect, baseColor.darker(155));
     painter.save();
-    painter.setPen(Qt::NoPen);
-    QColor glow = baseColor.lighter(150);
-    glow.setAlpha(48);
-    painter.setBrush(glow);
-    painter.drawEllipse(QPointF(rect.left() + rect.width() * 0.78, rect.top() + rect.height() * 0.2),
-                        rect.width() * 0.55, rect.width() * 0.55);
-    painter.setBrush(QColor(255, 255, 255, 18));
-    painter.drawEllipse(QPointF(rect.left() + rect.width() * 0.18, rect.top() + rect.height() * 0.82),
-                        rect.width() * 0.65, rect.width() * 0.65);
 
     QFont font = painter.font();
-    font.setBold(true);
-    font.setPixelSize(qMax(18, qRound(rect.width() * 0.27)));
+    font.setWeight(QFont::DemiBold);
+    font.setPixelSize(qMax(12, qRound(rect.width() * 0.26)));
     painter.setFont(font);
-    QColor textColor = QColor(255, 255, 255, 220);
-    painter.setPen(textColor);
+    painter.setPen(QColor(255, 255, 255, 235));
     painter.drawText(rect, Qt::AlignCenter, initials);
+
+    painter.setPen(Qt::NoPen);
+    painter.setBrush(baseColor.lighter(130));
+    const qreal unit = qMax(1.0, rect.width() / 48);
+    painter.drawRoundedRect(QRectF(rect.center().x() - 3 * unit, rect.bottom() - 5 * unit,
+                                   6 * unit, unit), unit / 2, unit / 2);
     painter.restore();
 }
 
@@ -478,18 +482,15 @@ void Icons::setButtonIcon(QAbstractButton *button, Glyph glyph, const QColor &co
     button->setIconSize(QSize(size, size));
 }
 
-QPixmap Icons::logoPixmap(int height, qreal devicePixelRatio)
+namespace {
+QPixmap brandPixmap(const QString &resource, int height, qreal devicePixelRatio)
 {
-    qreal dpr = devicePixelRatio;
-    if (dpr <= 0.0) {
-        dpr = qApp ? qApp->devicePixelRatio() : 1.0;
-        if (dpr <= 0.0)
-            dpr = 1.0;
-    }
-    QSvgRenderer renderer(QStringLiteral(":/icons/vanta-logo.svg"));
-    if (!renderer.isValid())
+    const qreal dpr = effectiveDpr(devicePixelRatio);
+    QSvgRenderer renderer(resource);
+    const QSizeF viewBox = renderer.viewBoxF().size();
+    if (!renderer.isValid() || viewBox.isEmpty())
         return {};
-    const QSize logical(height, height);
+    const QSize logical(qRound(height * viewBox.width() / viewBox.height()), height);
     const QSize pixels(qRound(logical.width() * dpr), qRound(logical.height() * dpr));
     QPixmap pixmap(pixels);
     pixmap.fill(Qt::transparent);
@@ -498,6 +499,17 @@ QPixmap Icons::logoPixmap(int height, qreal devicePixelRatio)
     renderer.render(&painter, QRectF(QPointF(0, 0), QSizeF(logical)));
     painter.end();
     return pixmap;
+}
+}
+
+QPixmap Icons::logoPixmap(int height, qreal devicePixelRatio)
+{
+    return brandPixmap(QStringLiteral(":/icons/vanta-logo.svg"), height, devicePixelRatio);
+}
+
+QPixmap Icons::bannerPixmap(int height, qreal devicePixelRatio)
+{
+    return brandPixmap(QStringLiteral(":/icons/vanta-banner.svg"), height, devicePixelRatio);
 }
 
 QPixmap Icons::onlineFixGearPixmap(int size, const QColor &color, qreal devicePixelRatio)

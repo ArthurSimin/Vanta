@@ -5669,5 +5669,42 @@ Continúa solo si quieres cambiar la versión del cargador.</translation>
         <source>Try again</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../src/ui/LibraryView.cpp" line="100"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1062"/>
+        <source>Add a game from a folder or executable on this computer.</source>
+        <translation>Añade un juego desde una carpeta o un ejecutable de este equipo.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindow.cpp" line="1067"/>
+        <source>Try another search or clear the filters.</source>
+        <translation>Prueba otra búsqueda o borra los filtros.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/LibraryView.cpp" line="152"/>
+        <source>Import library</source>
+        <translation>Importar biblioteca</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindow.cpp" line="887"/>
+        <source>Filters are active</source>
+        <translation>Filtros activos</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindow.cpp" line="344"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1392"/>
+        <source>View options</source>
+        <translation>Opciones de vista</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindow.cpp" line="1073"/>
+        <source>%L1 total</source>
+        <translation>%L1 en total</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindow.cpp" line="1074"/>
+        <source>Showing %L1 of %L2</source>
+        <translation>Mostrando %L1 de %L2</translation>
+    </message>
 </context>
 </TS>

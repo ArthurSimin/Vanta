@@ -3,6 +3,7 @@
   <qresource prefix="/icons">
     <file alias="vanta.svg">resources/icons/vanta.svg</file>
     <file alias="vanta-logo.svg">resources/icons/vanta-logo.svg</file>
+    <file alias="vanta-banner.svg">assets/vanta-banner.svg</file>
     <file alias="check.svg">resources/icons/check.svg</file>
     <file alias="radio-dot.svg">resources/icons/radio-dot.svg</file>
     <file alias="settings.svg">resources/icons/settings.svg</file>

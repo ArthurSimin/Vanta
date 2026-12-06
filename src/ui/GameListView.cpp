@@ -118,9 +118,8 @@ void GameListView::setGames(const QList<Game> &games)
     const ThemeColors &colors = m_theme ? m_theme->colors() : ThemeColors();
     for (int row = 0; row < games.size(); ++row) {
         const Game &game = games.at(row);
-        // The grid card shows a pulsing Running chip, so the same game must not
-        // look idle here. A dot keeps the sort order and the column widths as
-        // they were; the tooltip spells the state out.
+        // A dot marks the running game without widening the column; the
+        // tooltip spells the state out.
         const bool running = m_runningIds.contains(game.id);
         auto *nameItem = new QTableWidgetItem(displayName(game, running));
         nameItem->setData(Qt::UserRole, game.id);
@@ -216,7 +215,7 @@ void GameListView::setRunningGames(const QStringList &gameIds)
 
 void GameListView::setSelectedGame(const QString &gameId)
 {
-    if (m_populating)
+    if (m_populating || selectedGameId() == gameId)
         return;
     m_populating = true;
     clearSelection();

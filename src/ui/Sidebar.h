@@ -10,7 +10,6 @@
 #include <QStringList>
 #include <QWidget>
 
-class QLabel;
 class QPushButton;
 class QScrollArea;
 class QToolButton;
@@ -55,8 +54,6 @@ private:
     QScrollArea *m_scroll = nullptr;
     QWidget *m_content = nullptr;
     QVBoxLayout *m_groupsLayout = nullptr;
-    QLabel *m_taglineLabel = nullptr;
-    QLabel *m_versionLabel = nullptr;
     QPushButton *m_settingsButton = nullptr;
     QPushButton *m_tutorialButton = nullptr;
     QPushButton *m_aboutButton = nullptr;

@@ -41,7 +41,7 @@ Vanta never downloads games or claims that a detected fix actually works.
   - [Environment rules](#environment-rules)
   - [Runner management](#runner-management)
   - [Tool wrappers](#tool-wrappers)
-  - [Mods and BepInEx](#mods-and-bepinex)
+  - [Mods and BepInEx](#mods-and-bepinex-1)
   - [Launch logs](#launch-logs)
   - [Update notifications](#update-notifications)
 - [Data locations](#data-locations)
@@ -85,7 +85,7 @@ Vanta never downloads games or claims that a detected fix actually works.
 - **Release-aware matching.** Steam artwork matching checks the release to avoid using another game's sequel, prequel or spin-off artwork.
 - **Real source icons.** Steam, GOG, Epic, EA and Ubisoft entries use bundled brand marks, recoloured to match the active theme.
 - **Themes.** Choose System, Light, Dark or Follow system colors.
-- **Desktop integration.** The System theme follows `QStyleHints::colorScheme()` and switches live when the desktop changes.
+- **Desktop integration.** On Qt 6.5 and newer, the System theme follows `QStyleHints::colorScheme()` and switches live when the desktop changes. On Qt 6.2–6.4 it follows the palette's lightness instead.
 
 ### Diagnostics and transparency
 
@@ -120,9 +120,9 @@ See [ONLINEFIX.md](ONLINEFIX.md).
 - zlib development files
 - Ninja (recommended) or Make
 
-Qt 6.2 is the minimum supported version. Vanta avoids newer APIs where possible so a single build can run on distributions starting with Ubuntu 22.04.
+Qt 6.2 is the minimum supported version. Vanta avoids newer APIs where possible, but a portable binary must also be built against the Qt 6.2 baseline: linking against a newer Qt can require newer Qt symbols even when the source avoids them, and that binary will not start on Ubuntu 22.04.
 
-On Qt 6.2 and 6.3, the Follow system colors theme falls back to the palette's lightness because `QStyleHints::colorScheme()` was introduced in Qt 6.5.
+On Qt 6.2 through 6.4, the System theme falls back to the palette's lightness because `QStyleHints::colorScheme()` arrived in Qt 6.5. Follow system colors uses the palette on every Qt version.
 
 ### Runtime requirements
 
@@ -171,7 +171,7 @@ Force a reinstall, even when the installed version is already current or newer:
 curl -fsSL https://raw.githubusercontent.com/ArthurSimin/Vanta/main/scripts/install.sh | sh -s -- --force
 ```
 
-Preview the installation plan without downloading or installing anything:
+Preview the installation plan. This still fetches the latest release metadata, but skips the package download and installation:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/ArthurSimin/Vanta/main/scripts/install.sh | sh -s -- --dry-run
@@ -220,10 +220,16 @@ Debian and Ubuntu:
 sudo apt install ./vanta_<version>_amd64.deb
 ```
 
-Fedora and openSUSE:
+Fedora:
 
 ```bash
 sudo dnf install ./vanta-<version>-1.x86_64.rpm
+```
+
+openSUSE:
+
+```bash
+sudo zypper install ./vanta-<version>-1.x86_64.rpm
 ```
 
 Arch Linux and derivatives:
@@ -584,7 +590,7 @@ It can:
 
 Additional behavior:
 
-- `BepInExPack` is skipped when BepInEx is already installed.
+- When `BepInExPack` appears as a dependency and BepInEx is already installed, it is skipped.
 - `r2modman` is refused because it is a mod manager, not a BepInEx plugin.
 - Installing `BepInExPack` is the supported way to bootstrap a game without a loader.
 - If BepInEx is already present, Vanta asks before replacing installed core DLLs and backs them up.
@@ -600,7 +606,7 @@ BepInEx/.vanta-backups/<timestamp>/
 
 The dialog reports the backup folder.
 
-All downloads are parsed before anything is written, so a failed installation leaves the game folder untouched.
+Every package is parsed and validated before the first write. Files are then written one at a time, so a failure partway through can leave new files and completed replacements in place; replaced originals are in the backup folder and can be restored from there.
 
 Enabling BepInEx compatibility (`winhttp=n,b`) remains a per-game setting in the Runner tab.
 
@@ -608,7 +614,7 @@ Vanta turns it on the first time it finds BepInEx for a game you launch, and the
 
 ### Launch logs
 
-Every launch keeps its output.
+Every launch keeps its output, trimmed to the final 60,000 characters so a verbose session cannot grow a log without bound. Earlier output of such a launch is not kept after the game exits.
 
 Open logs through:
 
@@ -725,7 +731,7 @@ Vanta makes network requests in exactly five situations.
 
 2. **Runner downloads.** Downloading a runner requires GitHub release metadata and the release asset.
 
-3. **Cover art.** Searching Steam and SteamGridDB sends only the game name you asked Vanta to look up. Disable automatic cover fetching in Settings → Covers to keep lookups manual.
+3. **Cover art.** Searching Steam sends the game name to the Steam store. Searching SteamGridDB sends the game name and an API key in the `Authorization` header: Vanta's built-in key, or the one you enter in Settings → Covers. After a match, Vanta requests artwork using the matched Steam app ID or SteamGridDB game ID. Disable automatic cover fetching in Settings → Covers to keep lookups manual.
 
 4. **Thunderstore.** Browsing and installing packages sends the community slug, package or search text you entered, and the package downloads themselves. Opening the mod manager alone makes no request.
 
@@ -735,7 +741,7 @@ These requests only happen when their corresponding features are used or their r
 
 **Vanta has no telemetry, analytics or user accounts.**
 
-Everything else is local. The scanner only reads file names, sizes, timestamps and, for Windows executables, PE header architecture.
+Everything else is local. The scanner reads file names, sizes, timestamps and, for Windows executables, PE header architecture. Where it finds a matching OnlineFix file, it also reads that INI and `winmm.txt` or `dlllist.txt` to extract app IDs and module names.
 
 ---
 

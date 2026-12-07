@@ -117,6 +117,11 @@ bool readZip(const QByteArray &archive, QList<ZipEntry> *entries, QString *error
         offset = nameStart + nameLength + extraLength + commentLength;
 
         name.replace(QLatin1Char('\\'), QLatin1Char('/'));
+        // Splitting with SkipEmptyParts below would turn an absolute name such
+        // as "/plugin.dll" into the relative "plugin.dll". Reject it here so the
+        // reader only accepts archive entries that are explicitly relative.
+        if (name.startsWith(QLatin1Char('/')))
+            return fail(Vanta::tr("The archive contains an absolute path: %1").arg(name));
         if (name.endsWith(QLatin1Char('/')))
             continue;
 

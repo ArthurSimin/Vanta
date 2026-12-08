@@ -34,14 +34,15 @@ LibraryView::LibraryView(ThemeManager *theme, QWidget *parent)
     m_emptyPage = new QWidget(m_stack);
     m_emptyPage->setObjectName(QStringLiteral("libraryEmptyPage"));
     auto *emptyLayout = new QVBoxLayout(m_emptyPage);
-    emptyLayout->setContentsMargins(24, 48, 24, 24);
+    emptyLayout->setContentsMargins(24, 24, 24, 24);
     emptyLayout->setSpacing(12);
+    emptyLayout->addStretch(1);
 
     m_emptyIcon = new QLabel(m_emptyPage);
     m_emptyIcon->setObjectName(QStringLiteral("libraryEmptyIcon"));
     m_emptyIcon->setAlignment(Qt::AlignCenter);
     m_emptyIcon->setFixedSize(44, 44);
-    emptyLayout->addWidget(m_emptyIcon, 0, Qt::AlignLeft);
+    emptyLayout->addWidget(m_emptyIcon, 0, Qt::AlignHCenter);
 
     m_emptyTitle = new QLabel(m_emptyPage);
     QFont titleFont = m_emptyTitle->font();
@@ -49,16 +50,19 @@ LibraryView::LibraryView(ThemeManager *theme, QWidget *parent)
     titleFont.setWeight(QFont::DemiBold);
     m_emptyTitle->setFont(titleFont);
     m_emptyTitle->setWordWrap(true);
+    m_emptyTitle->setAlignment(Qt::AlignCenter);
     emptyLayout->addWidget(m_emptyTitle);
 
     m_emptyMessage = new QLabel(m_emptyPage);
     m_emptyMessage->setProperty("class", QStringLiteral("muted"));
     m_emptyMessage->setWordWrap(true);
+    m_emptyMessage->setAlignment(Qt::AlignCenter);
     m_emptyMessage->setMaximumWidth(420);
-    emptyLayout->addWidget(m_emptyMessage);
+    emptyLayout->addWidget(m_emptyMessage, 0, Qt::AlignHCenter);
 
     auto *actions = new QHBoxLayout;
     actions->setSpacing(8);
+    actions->addStretch(1);
     m_emptyButton = new QPushButton(m_emptyPage);
     m_emptyButton->setObjectName(QStringLiteral("libraryEmptyAction"));
     m_emptyButton->setCursor(Qt::PointingHandCursor);

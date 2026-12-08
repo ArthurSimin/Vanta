@@ -8,6 +8,7 @@ class QFrame;
 class QLabel;
 class QPushButton;
 class ThemeManager;
+class QVariantAnimation;
 
 class TutorialOverlay : public QWidget
 {
@@ -43,8 +44,9 @@ protected:
 
 private:
     void buildUi();
-    void showStep(int index);
+    void showStep(int index, bool animate = true);
     void positionBubble();
+    QRect bubbleGeometry(const QRect &target) const;
     QRect targetRect() const;
     void refreshIcons();
 
@@ -52,6 +54,13 @@ private:
     QList<Step> m_steps;
     int m_index = 0;
     bool m_active = false;
+
+    QVariantAnimation *m_morph = nullptr;
+    QRect m_bubbleFrom;
+    QRect m_bubbleTo;
+    QRectF m_spotlightFrom;
+    QRectF m_spotlightTo;
+    QRectF m_spotlight;
 
     QFrame *m_bubble = nullptr;
     QLabel *m_logo = nullptr;

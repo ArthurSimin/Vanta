@@ -3,7 +3,6 @@
 #include "I18n.h"
 #include "IconFactory.h"
 #include "ThemeManager.h"
-#include "Version.h"
 
 #include <QFrame>
 #include <QHBoxLayout>
@@ -14,11 +13,24 @@
 #include <QPushButton>
 #include <QResizeEvent>
 #include <QVBoxLayout>
+#include <QVariantAnimation>
 
 namespace {
 constexpr int kSpotlightRadius = 14;
 constexpr int kSpotlightPadding = 6;
 constexpr int kBubbleWidth = 400;
+constexpr int kMorphDuration = 320;
+
+QRectF interpolate(const QRectF &from, const QRectF &to, qreal progress)
+{
+    return QRectF(from.topLeft() + (to.topLeft() - from.topLeft()) * progress,
+                  from.size() + (to.size() - from.size()) * progress);
+}
+
+QRectF spotlightRect(const QRect &target, const QRect &bubble)
+{
+    return target.isEmpty() ? QRectF(QRect(bubble.center(), QSize(0, 0))) : QRectF(target);
+}
 }
 
 TutorialOverlay::TutorialOverlay(ThemeManager *theme, QWidget *parent)
@@ -30,12 +42,29 @@ TutorialOverlay::TutorialOverlay(ThemeManager *theme, QWidget *parent)
     setAttribute(Qt::WA_NoSystemBackground, true);
     setFocusPolicy(Qt::StrongFocus);
     buildUi();
+    m_morph = new QVariantAnimation(this);
+    m_morph->setDuration(kMorphDuration);
+    m_morph->setStartValue(0.0);
+    m_morph->setEndValue(1.0);
+    m_morph->setEasingCurve(QEasingCurve::InOutCubic);
+    connect(m_morph, &QVariantAnimation::valueChanged, this, [this](const QVariant &value) {
+        const qreal progress = value.toReal();
+        m_bubble->setGeometry(interpolate(m_bubbleFrom, m_bubbleTo, progress).toRect());
+        m_spotlight = interpolate(m_spotlightFrom, m_spotlightTo, progress);
+        update();
+    });
+    connect(m_morph, &QVariantAnimation::finished, this, &TutorialOverlay::positionBubble);
     refreshIcons();
     hide();
     if (QWidget *host = parentWidget())
         host->installEventFilter(this);
-    if (m_theme)
+    if (m_theme) {
         connect(m_theme, &ThemeManager::themeChanged, this, &TutorialOverlay::refreshIcons);
+        connect(m_theme, &ThemeManager::animationsChanged, this, [this](bool enabled) {
+            if (!enabled && m_active)
+                positionBubble();
+        });
+    }
 }
 
 void TutorialOverlay::buildUi()
@@ -44,6 +73,7 @@ void TutorialOverlay::buildUi()
     m_bubble->setObjectName(QStringLiteral("tutorialBubble"));
     m_bubble->setFixedWidth(kBubbleWidth);
     auto *layout = new QVBoxLayout(m_bubble);
+    layout->setSizeConstraint(QLayout::SetNoConstraint);
     layout->setContentsMargins(24, 22, 24, 20);
     layout->setSpacing(10);
 
@@ -87,6 +117,7 @@ void TutorialOverlay::buildUi()
     m_skipButton->setCursor(Qt::PointingHandCursor);
     connect(m_skipButton, &QPushButton::clicked, this, [this] {
         m_active = false;
+        m_morph->stop();
         hide();
         emit skipped();
         emit finished();
@@ -131,7 +162,7 @@ void TutorialOverlay::start(int index)
     show();
     raise();
     setFocus(Qt::OtherFocusReason);
-    showStep(qBound(0, index, m_steps.size() - 1));
+    showStep(qBound(0, index, m_steps.size() - 1), false);
 }
 
 void TutorialOverlay::finish()
@@ -139,6 +170,7 @@ void TutorialOverlay::finish()
     if (!m_active)
         return;
     m_active = false;
+    m_morph->stop();
     hide();
     emit finished();
 }
@@ -150,13 +182,18 @@ void TutorialOverlay::retranslate()
     m_skipButton->setText(Vanta::tr("Skip tutorial"));
     m_backButton->setText(Vanta::tr("Back"));
     if (!m_steps.isEmpty())
-        showStep(m_index);
+        showStep(m_index, false);
 }
 
-void TutorialOverlay::showStep(int index)
+void TutorialOverlay::showStep(int index, bool animate)
 {
     if (m_steps.isEmpty())
         return;
+    const bool morph = animate && m_active && index != m_index && m_theme && m_theme->animationsEnabled();
+    const QRect previousBubble = m_bubble->geometry();
+    const QRectF previousSpotlight = m_morph->state() == QAbstractAnimation::Running
+        ? m_spotlight : spotlightRect(targetRect(), previousBubble);
+    m_morph->stop();
     m_index = qBound(0, index, m_steps.size() - 1);
     const Step &step = m_steps.at(m_index);
 
@@ -175,7 +212,18 @@ void TutorialOverlay::showStep(int index)
         Icons::setButtonIcon(m_nextButton, m_index + 1 == m_steps.size() ? Glyph::Check : Glyph::ChevronRight,
                              QColor(Qt::white), 16);
 
-    positionBubble();
+    if (!morph) {
+        positionBubble();
+        return;
+    }
+
+    const QRect target = targetRect();
+    m_bubbleFrom = previousBubble;
+    m_bubbleTo = bubbleGeometry(target);
+    m_spotlightFrom = previousSpotlight;
+    m_spotlightTo = spotlightRect(target, m_bubbleTo);
+    m_spotlight = m_spotlightFrom;
+    m_morph->start();
     update();
 }
 
@@ -187,7 +235,7 @@ QRect TutorialOverlay::targetRect() const
     QWidget *target = step.target.data();
     if (!target || !target->isVisible())
         return {};
-    const QPoint topLeft = target->mapTo(this, QPoint(0, 0));
+    const QPoint topLeft = mapFromGlobal(target->mapToGlobal(QPoint(0, 0)));
     QRect rect(topLeft, target->size());
     rect = rect.adjusted(-kSpotlightPadding, -kSpotlightPadding,
                          kSpotlightPadding, kSpotlightPadding);
@@ -196,13 +244,18 @@ QRect TutorialOverlay::targetRect() const
 
 void TutorialOverlay::positionBubble()
 {
-    if (!m_bubble)
+    if (!m_bubble || !m_morph)
         return;
+    m_morph->stop();
+    m_bubble->setGeometry(bubbleGeometry(targetRect()));
+    update();
+}
+
+QRect TutorialOverlay::bubbleGeometry(const QRect &target) const
+{
     const int margin = 20;
     const QRect bounds = rect().adjusted(margin, margin, -margin, -margin);
-    const QRect target = targetRect();
     const QSize bubbleSize(m_bubble->width(), m_bubble->sizeHint().height());
-    m_bubble->resize(bubbleSize);
 
     QPoint position;
     if (target.isNull()) {
@@ -226,7 +279,7 @@ void TutorialOverlay::positionBubble()
 
     position.setX(qBound(bounds.left(), position.x(), qMax(bounds.left(), bounds.right() - bubbleSize.width())));
     position.setY(qBound(bounds.top(), position.y(), qMax(bounds.top(), bounds.bottom() - bubbleSize.height())));
-    m_bubble->move(position);
+    return QRect(position, bubbleSize);
 }
 
 void TutorialOverlay::resizeEvent(QResizeEvent *event)
@@ -239,6 +292,7 @@ void TutorialOverlay::keyPressEvent(QKeyEvent *event)
 {
     if (event->key() == Qt::Key_Escape) {
         m_active = false;
+        m_morph->stop();
         hide();
         emit skipped();
         emit finished();
@@ -265,6 +319,7 @@ bool TutorialOverlay::eventFilter(QObject *watched, QEvent *event)
             setGeometry(parentWidget()->rect());
         else if (event->type() == QEvent::Hide && m_active) {
             m_active = false;
+            m_morph->stop();
             hide();
         }
     }
@@ -278,24 +333,26 @@ void TutorialOverlay::paintEvent(QPaintEvent *event)
     painter.setRenderHint(QPainter::Antialiasing, true);
 
     const ThemeColors colors = m_theme ? m_theme->colors() : ThemeColors();
-    const QRect target = targetRect();
+    const QRectF target = m_morph->state() == QAbstractAnimation::Running
+        ? m_spotlight : QRectF(targetRect());
+    const qreal radius = qMin(qreal(kSpotlightRadius), qMin(target.width(), target.height()) / 2.0);
 
     QPainterPath overlayPath;
     overlayPath.addRect(QRectF(rect()));
-    if (!target.isNull()) {
+    if (!target.isEmpty()) {
         QPainterPath hole;
-        hole.addRoundedRect(QRectF(target), kSpotlightRadius, kSpotlightRadius);
+        hole.addRoundedRect(target, radius, radius);
         overlayPath = overlayPath.subtracted(hole);
     }
 
     QColor shade(0, 0, 0, colors.dark ? 178 : 132);
     painter.fillPath(overlayPath, shade);
 
-    if (!target.isNull()) {
+    if (!target.isEmpty()) {
         QPen pen(colors.accent, 2.0);
         painter.setPen(pen);
         painter.setBrush(Qt::NoBrush);
-        painter.drawRoundedRect(QRectF(target), kSpotlightRadius, kSpotlightRadius);
+        painter.drawRoundedRect(target, radius, radius);
     }
 }
 

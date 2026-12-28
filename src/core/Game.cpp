@@ -269,6 +269,13 @@ QJsonObject AppSettings::toJson() const
     object.insert(QStringLiteral("defaultMangoHud"), defaultMangoHud);
     object.insert(QStringLiteral("defaultGamescope"), defaultGamescope);
     object.insert(QStringLiteral("defaultGamescopeArguments"), defaultGamescopeArguments);
+    object.insert(QStringLiteral("defaultWindowsRunner"), runnerName(defaultWindowsRunner));
+    object.insert(QStringLiteral("defaultProtonPath"), defaultProtonPath);
+    object.insert(QStringLiteral("defaultWinePath"), defaultWinePath);
+    object.insert(QStringLiteral("defaultWineD3D"), defaultWineD3D);
+    object.insert(QStringLiteral("defaultNativeWayland"), defaultNativeWayland);
+    object.insert(QStringLiteral("defaultSteamOverlay"), defaultSteamOverlay);
+    object.insert(QStringLiteral("defaultSteamRuntime"), defaultSteamRuntime);
     QJsonArray hiddenRunnersArray;
     for (const QString &runner : hiddenRunners)
         hiddenRunnersArray.append(runner);
@@ -328,6 +335,17 @@ AppSettings AppSettings::fromJson(const QJsonObject &object)
     settings.defaultMangoHud = object.value(QStringLiteral("defaultMangoHud")).toBool(false);
     settings.defaultGamescope = object.value(QStringLiteral("defaultGamescope")).toBool(false);
     settings.defaultGamescopeArguments = object.value(QStringLiteral("defaultGamescopeArguments")).toString();
+    // Only Wine and Proton can start a Windows game, so anything else in the
+    // file falls back to Proton.
+    settings.defaultWindowsRunner =
+        runnerFromName(object.value(QStringLiteral("defaultWindowsRunner")).toString()) == RunnerType::Wine
+        ? RunnerType::Wine : RunnerType::Proton;
+    settings.defaultProtonPath = object.value(QStringLiteral("defaultProtonPath")).toString();
+    settings.defaultWinePath = object.value(QStringLiteral("defaultWinePath")).toString();
+    settings.defaultWineD3D = object.value(QStringLiteral("defaultWineD3D")).toBool(false);
+    settings.defaultNativeWayland = object.value(QStringLiteral("defaultNativeWayland")).toBool(false);
+    settings.defaultSteamOverlay = object.value(QStringLiteral("defaultSteamOverlay")).toBool(true);
+    settings.defaultSteamRuntime = object.value(QStringLiteral("defaultSteamRuntime")).toBool(false);
     settings.hideNeedsAttention = object.value(QStringLiteral("hideNeedsAttention")).toBool(false);
     const QJsonArray hiddenRunnersArray = object.value(QStringLiteral("hiddenRunners")).toArray();
     for (const QJsonValue &value : hiddenRunnersArray) {

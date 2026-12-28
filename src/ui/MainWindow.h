@@ -40,6 +40,12 @@ public:
     explicit MainWindow(const QStringList &startupWarnings = QStringList(), QWidget *parent = nullptr);
     ~MainWindow() override;
 
+    // Adds each file with the defaults from Settings, without opening the
+    // editor. Files already in the library are pointed out, not duplicated.
+    void quickAddFiles(const QStringList &files);
+    // Handles a second start that was redirected to this window.
+    void openFromAnotherStart(const QStringList &files, const QString &activationToken);
+
 protected:
     void closeEvent(QCloseEvent *event) override;
     void changeEvent(QEvent *event) override;
@@ -74,6 +80,9 @@ private:
 
     void selectFilter(const QString &id);
     void openAddDialog();
+    void openQuickAdd();
+    // Scan and cover lookup for entries that just joined the library.
+    void prepareAddedGames(const QList<Game> &games);
     void fetchCoverForGame(const QString &gameId, const QString &gameName);
     void chooseCoverArt(const QString &gameId);
     void openEditDialog(const QString &gameId);
@@ -148,6 +157,7 @@ private:
     QToolButton *m_viewOptionsButton = nullptr;
     QToolButton *m_viewMenuButton = nullptr;
     QToolButton *m_addButton = nullptr;
+    QToolButton *m_addMenuButton = nullptr;
     QToolButton *m_mainMenuButton = nullptr;
     QLabel *m_titleLabel = nullptr;
     QLabel *m_subtitleLabel = nullptr;
@@ -162,6 +172,7 @@ private:
     bool m_updateCheckManual = false;
 
     QMenu *m_filterMenu = nullptr;
+    QMenu *m_addMenu = nullptr;
     QMenu *m_viewMenu = nullptr;
     QMenu *m_mainMenu = nullptr;
 
@@ -202,6 +213,9 @@ private:
     // library entry the chosen image belongs to.
     QString m_pendingPickGameId;
     QString m_pendingPickName;
+    // Where the last Quick Add picker was, so adding several games from one
+    // folder does not start at the home folder every time.
+    QString m_quickAddDirectory;
     OnlineFixInfo m_pendingInfo;
     bool m_pendingApplyFix = false;
     bool m_pendingUmuPrompted = false;

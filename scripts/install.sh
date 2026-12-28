@@ -887,6 +887,9 @@ case "$FORMAT" in
                 /usr/local/bin /usr/local/bin/vanta \
                 /usr/local/share/applications \
                 /usr/local/share/applications/vanta.desktop \
+                /usr/local/share/kio \
+                /usr/local/share/kio/servicemenus \
+                /usr/local/share/kio/servicemenus/vanta.desktop \
                 /usr/local/share/icons \
                 /usr/local/share/icons/hicolor \
                 /usr/local/share/icons/hicolor/scalable \

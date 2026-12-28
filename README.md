@@ -58,7 +58,8 @@ Vanta never downloads games or claims that a detected fix actually works.
 ### Game library
 
 - **One library for everything.** Add a game by pointing Vanta at its executable. The game folder is taken from the executable's parent directory. Native, Wine, Proton, Flatpak and custom-wrapper launches are supported from the same window.
-- **Automatic platform detection.** Windows binaries are detected through their PE headers, not just their file extensions. Proton is selected automatically for detected Windows executables.
+- **Quick add.** Pick one or more executables and Vanta creates the entries at once, using the default runner and options from Settings. Every entry stays editable.
+- **Automatic platform detection.** Windows binaries are detected through their PE headers, not just their file extensions. Windows executables start with your default runner, which is Proton unless you change it.
 - **Background scanning.** Every game is inspected on a worker thread through `QtConcurrent`. Results are cached in `scan-cache.json`, keyed by game ID and validated against the game path, folder modification time and selected executable.
 - **Runner discovery.** Vanta finds Wine and Proton builds installed by Steam, including extra Steam libraries, Lutris, Heroic and Bottles, including their Flatpak variants.
 - **Runner installation.** Install system Wine through your distribution's package manager or download portable Wine and GE-Proton releases.
@@ -330,6 +331,7 @@ This installs:
 | `vanta` | `<prefix>/bin/vanta` |
 | `vanta.svg` | `<prefix>/share/icons/hicolor/scalable/apps/vanta.svg` |
 | `vanta.desktop` | `<prefix>/share/applications/vanta.desktop` |
+| `vanta-servicemenu.desktop` | `<prefix>/share/kio/servicemenus/vanta.desktop` |
 | `README.md` | `<prefix>/share/doc/vanta/` |
 | `ONLINEFIX.md` | `<prefix>/share/doc/vanta/` |
 | `AGENTS.md` | `<prefix>/share/doc/vanta/` |
@@ -363,9 +365,30 @@ The editor contains five tabs:
 - **OnlineFix** — per-game mode (Auto, Force, Disabled), detection, app IDs, fix folder and Photon folder.
 - **Environment** — one `KEY=VALUE` pair per line. Blank lines and lines starting with `#` are ignored.
 
-Point the executable row at a `.exe` and Vanta selects Proton plus the Windows platform automatically. A native Linux binary selects Native instead.
+Point the executable row at a `.exe` and Vanta selects your default runner plus the Windows platform automatically. A native Linux binary selects Native instead.
 
 These are defaults and can be changed in the Runner tab.
+
+#### Quick add
+
+Quick add skips the editor. Open it from the arrow beside **Add game**, from the main menu, or with `Ctrl+Shift+N`, then choose one or more executables.
+
+- Windows executables use the runner, build and Proton options from **Settings → Adding games**. Without a chosen build, Vanta uses the newest GE-Proton it finds, or the newest other Proton build.
+- Native Linux executables run directly and must be marked as executable.
+- The name comes from the file, or from the game folder when the file name says little, as with `Game.exe`.
+- A file that is already in the library is selected instead of being added twice.
+
+Changing the defaults never changes games you already added.
+
+#### File manager and command line
+
+In KDE's Dolphin, right-click an executable and choose **Add to Vanta**. In other file managers, use **Open with** and choose Vanta. Both use Quick add, and so does the command line:
+
+```bash
+vanta "/path/to/Game.exe"
+```
+
+Only one Vanta window runs at a time. Starting it again brings the open window forward and hands it the files.
 
 #### Cover art
 

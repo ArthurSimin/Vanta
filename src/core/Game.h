@@ -128,6 +128,17 @@ struct AppSettings
     bool defaultGamescope = false;
     QString defaultGamescopeArguments;
 
+    // What a newly added Windows game starts with. An empty Proton path lets
+    // Vanta pick the newest build, and an empty Wine path means the custom or
+    // system Wine. Existing games are never touched by a change here.
+    RunnerType defaultWindowsRunner = RunnerType::Proton;
+    QString defaultProtonPath;
+    QString defaultWinePath;
+    bool defaultWineD3D = false;
+    bool defaultNativeWayland = false;
+    bool defaultSteamOverlay = true;
+    bool defaultSteamRuntime = false;
+
     // Persisted filter list. `hideNeedsAttention` removes the games the scan
     // flagged from every view, and `hiddenRunners` holds the display name of
     // each runner to hide (for example "Native" for a Windows-only library).

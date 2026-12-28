@@ -43,6 +43,10 @@ private:
     void applyThemeChoice(ThemeChoice choice);
     void refreshRunnerSummary();
     void refreshToolsUi();
+    void refreshDefaultBuilds();
+    // The settings with the runner paths as they are typed right now, so the
+    // build lists follow edits that were not saved yet.
+    AppSettings runnerProbe() const;
 
     AppSettings m_settings;
     ThemeManager *m_theme = nullptr;
@@ -70,6 +74,16 @@ private:
     QListWidget *m_protonList = nullptr;
     QLabel *m_runnerSummary = nullptr;
     QComboBox *m_wineLogCombo = nullptr;
+    QComboBox *m_defaultRunnerCombo = nullptr;
+    QComboBox *m_defaultBuildCombo = nullptr;
+    // Remembered per runner, so switching the runner back and forth in the
+    // dialog does not lose the other runner's choice.
+    QString m_defaultProtonChoice;
+    QString m_defaultWineChoice;
+    QCheckBox *m_defaultWineD3DCheck = nullptr;
+    QCheckBox *m_defaultWaylandCheck = nullptr;
+    QCheckBox *m_defaultOverlayCheck = nullptr;
+    QCheckBox *m_defaultSteamRuntimeCheck = nullptr;
     QLabel *m_dataPaths = nullptr;
     QCheckBox *m_defaultUmuCheck = nullptr;
     QCheckBox *m_defaultGameModeCheck = nullptr;

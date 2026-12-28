@@ -95,6 +95,8 @@ set(VANTA_SOURCES
     src/core/OnlineFix.h
     src/core/Prerequisites.cpp
     src/core/Prerequisites.h
+    src/core/QuickAdd.cpp
+    src/core/QuickAdd.h
     src/core/RunnerDetector.cpp
     src/core/RunnerDetector.h
     src/core/RunnerInstaller.cpp
@@ -103,6 +105,8 @@ set(VANTA_SOURCES
     src/core/ScanController.h
     src/core/Scanner.cpp
     src/core/Scanner.h
+    src/core/SingleInstance.cpp
+    src/core/SingleInstance.h
     src/core/SteamPrecondition.cpp
     src/core/SteamPrecondition.h
     src/core/Storage.cpp
@@ -222,6 +226,14 @@ install(FILES resources/icons/vanta.svg
 
 install(FILES packaging/vanta.desktop
     DESTINATION ${CMAKE_INSTALL_DATADIR}/applications
+)
+
+# The "Add to Vanta" entry in Dolphin's context menu. KDE only trusts a service
+# menu outside the system folders when it is executable, which matters for an
+# install into the home directory.
+install(PROGRAMS packaging/vanta-servicemenu.desktop
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/kio/servicemenus
+    RENAME vanta.desktop
 )
 
 install(FILES README.md ONLINEFIX.md AGENTS.md LICENSE

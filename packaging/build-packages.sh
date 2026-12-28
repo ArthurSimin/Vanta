@@ -150,6 +150,7 @@ cp -a $ROOT/usr %{buildroot}/
 %files
 %{_bindir}/vanta
 %{_datadir}/applications/vanta.desktop
+%{_datadir}/kio/servicemenus/vanta.desktop
 %{_datadir}/icons/hicolor/scalable/apps/vanta.svg
 %doc %{_datadir}/doc/vanta/README.md
 %doc %{_datadir}/doc/vanta/ONLINEFIX.md

@@ -4,6 +4,7 @@
 #include "I18n.h"
 #include "IconFactory.h"
 #include "LaunchPlan.h"
+#include "QuickAdd.h"
 #include "RunnerDetector.h"
 #include "Scanner.h"
 #include "OnlineFix.h"
@@ -835,13 +836,13 @@ void AddEditDialog::browseExecutable()
         ? QDir::homePath() : QFileInfo(m_executableEdit->text()).absolutePath();
     const QString file = QFileDialog::getOpenFileName(
         this, Vanta::tr("Choose game executable"), start,
-        QStringLiteral("Windows executables (*.exe);;All files (*)"));
+        Vanta::tr("Windows executables (*.exe);;All files (*)"));
     if (file.isEmpty())
         return;
     m_executableEdit->setText(file);
     const QFileInfo info(file);
     if (m_nameEdit->text().trimmed().isEmpty())
-        m_nameEdit->setText(info.completeBaseName());
+        m_nameEdit->setText(QuickAdd::suggestedName(info.absoluteFilePath()));
     applyDetectedRunner(file);
     refreshDetection(false);
 }
@@ -876,17 +877,31 @@ void AddEditDialog::applyDetectedRunner(const QString &executable)
         const auto current = static_cast<RunnerType>(m_runnerCombo->currentData().toInt());
         if (current != RunnerType::Wine && current != RunnerType::Proton
             && current != RunnerType::Flatpak && current != RunnerType::Custom) {
-            selectRunner(RunnerType::Proton);
+            // Start from the same defaults as Quick add. A runner without a
+            // usable build still gets selected: this form lets the user fix it.
+            Game defaults;
+            QuickAdd::applyWindowsDefaults(defaults, m_settings);
+            if (m_adding) {
+                m_wineD3DCheck->setChecked(defaults.wineD3D);
+                m_nativeWaylandCheck->setChecked(defaults.nativeWayland);
+                m_steamOverlayCheck->setChecked(defaults.steamOverlay);
+                m_steamRuntimeCheck->setChecked(defaults.useSteamRuntime);
+            }
+            // The build list picks its entry from the path, so that comes first.
+            m_runnerPathEdit->setText(defaults.runnerPath);
+            selectRunner(defaults.runner);
         }
         selectPlatform(Platform::Windows);
         if (m_detectedRunner) {
+            const auto selected = static_cast<RunnerType>(m_runnerCombo->currentData().toInt());
             m_detectedRunner->setText(
-                Vanta::tr("Windows executable detected — Proton selected. Change the runner in the Runner tab if needed."));
+                Vanta::tr("Windows executable detected — runner: %1. Change it in the Runner tab if needed.")
+                    .arg(runnerDisplayName(selected)));
             m_detectedRunner->setVisible(true);
         }
     } else {
         const auto current = static_cast<RunnerType>(m_runnerCombo->currentData().toInt());
-        if (current == RunnerType::Proton)
+        if (current == RunnerType::Proton || current == RunnerType::Wine)
             selectRunner(RunnerType::Native);
         selectPlatform(Platform::Linux);
         if (m_detectedRunner) {

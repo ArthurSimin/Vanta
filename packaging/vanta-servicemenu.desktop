@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Service
+MimeType=application/vnd.microsoft.portable-executable;application/x-ms-dos-executable;application/x-msdownload;application/x-executable;application/x-pie-executable;application/x-shellscript;text/x-shellscript;application/vnd.appimage;application/x-iso9660-appimage;
+Actions=addToVanta;
+X-KDE-Priority=TopLevel
+
+[Desktop Action addToVanta]
+Name=Add to Vanta
+Name[es]=Añadir a Vanta
+Name[pt]=Adicionar ao Vanta
+Name[pt_BR]=Adicionar ao Vanta
+Name[ru]=Добавить в Vanta
+Icon=vanta
+Exec=vanta %F

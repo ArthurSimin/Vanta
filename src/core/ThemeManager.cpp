@@ -335,6 +335,30 @@ QToolButton#addGameButton {
     padding: 0 12px;
     font-weight: 600;
 }
+QToolButton#addGameButton {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+QToolButton#addMenuButton {
+    background: %ACCENT%;
+    border: 1px solid transparent;
+    border-left: 1px solid %ACCENTPRESSED%;
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+    padding: 0;
+}
+QToolButton#addMenuButton::menu-indicator {
+    image: none;
+}
+QToolButton#addMenuButton:hover {
+    background: %ACCENTHOVER%;
+}
+QToolButton#addMenuButton:pressed {
+    background: %ACCENTPRESSED%;
+}
+QToolButton#addMenuButton:focus {
+    border-color: %ACCENTTEXT%;
+}
 QToolButton#addGameButton:hover {
     background: %ACCENTHOVER%;
 }

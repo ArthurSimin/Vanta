@@ -114,6 +114,7 @@ src/
     Launcher.*          Process launch, playtime accounting, signals
     LaunchPlan.*        Builds the argv/env for a launch
     RunnerDetector.*    Finds Wine/Proton installs across launchers
+    QuickAdd.*          Library entry from an executable and the user's defaults
     RunnerInstaller.*   Installs and uninstalls Wine/GE-Proton
     UmuLauncher.*       Finds umu-run, the game id and the Proton build it needs
     UmuFixLookup.*      Reads the umu fix index for a Steam app id
@@ -121,6 +122,7 @@ src/
     LibraryImporter.*   Read-only Lutris/Heroic discovery and porting
     OnlineFix.*         Signature detection and confirmed INI writes
     Prerequisites.*     Missing Windows runtimes and the installers a game ships
+    SingleInstance.*    One process per config directory, forwards files to it
     SteamPrecondition.* Steam-closed prompts before an OnlineFix launch
     BepInEx.*           Installation detection, plugin listing, safe toggle
     ModInstaller.*      ZIP reading, install planning, backups, atomic writes
@@ -337,7 +339,7 @@ DESTDIR="$PWD/stage" cmake --install build --prefix /usr
 Notes that are easy to get wrong:
 
 - **Qt resources are compiled in** via `resources.qrc`, so packages carry only
-  the binary, the desktop entry, the icon and the docs. Never add a separate
+  the binary, the desktop entry, the KDE service menu, the icon and the docs. Never add a separate
   data-file install for icons used by the binary.
 - The `.deb` depends on `libqt6*6 | libqt6*6t64` because Ubuntu 24.04 and
   Debian 13 renamed Qt 6 to the t64 ABI. Dropping either alternative breaks one

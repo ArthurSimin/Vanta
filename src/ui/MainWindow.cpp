@@ -14,6 +14,8 @@
 #include "ModManagerDialog.h"
 #include "OnlineFixDialog.h"
 #include "Prerequisites.h"
+#include "QuickAdd.h"
+#include "RunnerDetector.h"
 #include "RunnerInstallDialog.h"
 #include "SettingsDialog.h"
 #include "Sidebar.h"
@@ -34,6 +36,7 @@
 #include <QCloseEvent>
 #include <QDesktopServices>
 #include <QDir>
+#include <QFileDialog>
 #include <QFileInfo>
 #include <QFrame>
 #include <QGridLayout>
@@ -318,13 +321,27 @@ void MainWindow::buildHeader()
     m_filterButton->setFixedSize(36, 36);
     topRow->addWidget(m_filterButton, 0, Qt::AlignVCenter);
 
-    m_addButton = new QToolButton(m_header);
+    auto *addGroup = new QWidget(m_header);
+    auto *addLayout = new QHBoxLayout(addGroup);
+    addLayout->setContentsMargins(0, 0, 0, 0);
+    addLayout->setSpacing(0);
+    m_addButton = new QToolButton(addGroup);
     m_addButton->setObjectName(QStringLiteral("addGameButton"));
     m_addButton->setCursor(Qt::PointingHandCursor);
     m_addButton->setToolTip(Vanta::tr("Add game (Ctrl+N)"));
     m_addButton->setText(Vanta::tr("Add game"));
     m_addButton->setFixedHeight(36);
     m_addButton->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+    addLayout->addWidget(m_addButton);
+    m_addMenuButton = new QToolButton(addGroup);
+    m_addMenuButton->setObjectName(QStringLiteral("addMenuButton"));
+    m_addMenuButton->setCursor(Qt::PointingHandCursor);
+    m_addMenuButton->setPopupMode(QToolButton::InstantPopup);
+    m_addMenuButton->setIconSize(QSize(13, 13));
+    m_addMenuButton->setToolTip(Vanta::tr("Quick add and other ways to add games"));
+    m_addMenuButton->setAccessibleName(m_addMenuButton->toolTip());
+    m_addMenuButton->setFixedSize(24, 36);
+    addLayout->addWidget(m_addMenuButton);
 
     auto *viewGroup = new QWidget(m_header);
     auto *viewLayout = new QHBoxLayout(viewGroup);
@@ -355,7 +372,7 @@ void MainWindow::buildHeader()
     m_mainMenuButton->setToolTip(Vanta::tr("More actions"));
     m_mainMenuButton->setFixedSize(36, 36);
     topRow->addWidget(m_mainMenuButton, 0, Qt::AlignVCenter);
-    topRow->addWidget(m_addButton, 0, Qt::AlignVCenter);
+    topRow->addWidget(addGroup, 0, Qt::AlignVCenter);
 
     layout->addLayout(topRow);
 }
@@ -370,6 +387,10 @@ void MainWindow::buildMenus()
     m_filterMenu = new QMenu(this);
     m_filterMenu->setObjectName(QStringLiteral("filterPopup"));
     m_filterButton->setMenu(m_filterMenu);
+
+    m_addMenu = new QMenu(this);
+    m_addMenu->setObjectName(QStringLiteral("addMenu"));
+    m_addMenuButton->setMenu(m_addMenu);
 
     m_viewMenu = new QMenu(this);
     m_viewMenu->setObjectName(QStringLiteral("viewMenu"));
@@ -427,6 +448,8 @@ void MainWindow::connectSignals()
     connect(clearSearch, &QShortcut::activated, m_searchField, &QLineEdit::clear);
     auto *add = new QShortcut(QKeySequence::New, this);
     connect(add, &QShortcut::activated, this, &MainWindow::openAddDialog);
+    auto *quickAdd = new QShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_N), this);
+    connect(quickAdd, &QShortcut::activated, this, &MainWindow::openQuickAdd);
     connect(m_searchField, &QLineEdit::textChanged, this, [this](const QString &text) {
         m_searchText = text;
         if (m_searchClearButton)
@@ -693,6 +716,7 @@ void MainWindow::refreshIcons()
 {
     const ThemeColors &colors = m_theme.colors();
     Icons::setButtonIcon(m_addButton, Glyph::Plus, QColor(Qt::white), 16);
+    Icons::setButtonIcon(m_addMenuButton, Glyph::ChevronDown, QColor(Qt::white), 13);
     Icons::setButtonIcon(m_filterButton, Glyph::Filter, colors.muted, 17);
     Icons::setButtonIcon(m_mainMenuButton, Glyph::More, colors.text, 17);
     Icons::setButtonIcon(m_viewMenuButton, Glyph::ChevronDown, colors.muted, 13);
@@ -705,6 +729,15 @@ void MainWindow::refreshIcons()
     m_searchClearButton->setVisible(!m_searchText.isEmpty());
     if (m_selectionBar)
         m_selectionBar->refreshTheme();
+
+    m_addMenu->clear();
+    auto *quickAddItem = m_addMenu->addAction(Vanta::tr("Quick add…") + QStringLiteral("\tCtrl+Shift+N"));
+    connect(quickAddItem, &QAction::triggered, this, &MainWindow::openQuickAdd);
+    auto *addItem = m_addMenu->addAction(Vanta::tr("Add game…") + QStringLiteral("\tCtrl+N"));
+    connect(addItem, &QAction::triggered, this, &MainWindow::openAddDialog);
+    m_addMenu->addSeparator();
+    auto *importItem = m_addMenu->addAction(Vanta::tr("Port external libraries…"));
+    connect(importItem, &QAction::triggered, this, &MainWindow::openLibraryImportDialog);
 
     m_viewMenu->clear();
     auto *gridAction = m_viewMenu->addAction(Vanta::tr("Grid view"));
@@ -762,6 +795,8 @@ void MainWindow::refreshIcons()
     m_mainMenu->clear();
     auto *addAction = m_mainMenu->addAction(Vanta::tr("Add game…"));
     connect(addAction, &QAction::triggered, this, &MainWindow::openAddDialog);
+    auto *quickAddAction = m_mainMenu->addAction(Vanta::tr("Quick add…"));
+    connect(quickAddAction, &QAction::triggered, this, &MainWindow::openQuickAdd);
     auto *scanAction = m_mainMenu->addAction(Vanta::tr("Scan library"));
     connect(scanAction, &QAction::triggered, this, [this] { scanLibrary(false); });
     auto *rescanAction = m_mainMenu->addAction(Vanta::tr("Rescan all games"));
@@ -1129,10 +1164,108 @@ void MainWindow::openAddDialog()
     m_selectedGameId = game.id;
     m_libraryView->setSelectedGame(game.id);
     setStatusMessage(Vanta::tr("Added %1.").arg(game.name));
-    if (m_library.settings().automaticScanning)
-        scanGame(game.id, false);
-    if (m_library.settings().fetchCoversAutomatically && game.coverPath.trimmed().isEmpty())
-        fetchCoverForGame(game.id, game.name);
+    prepareAddedGames({game});
+}
+
+void MainWindow::prepareAddedGames(const QList<Game> &games)
+{
+    for (const Game &game : games) {
+        if (m_library.settings().automaticScanning)
+            scanGame(game.id, false);
+        if (m_library.settings().fetchCoversAutomatically && game.coverPath.trimmed().isEmpty())
+            fetchCoverForGame(game.id, game.name);
+    }
+}
+
+void MainWindow::openQuickAdd()
+{
+    const QString start = m_quickAddDirectory.isEmpty() ? QDir::homePath() : m_quickAddDirectory;
+    const QStringList files = QFileDialog::getOpenFileNames(
+        this, Vanta::tr("Choose one or more game executables"), start,
+        Vanta::tr("Windows executables (*.exe);;All files (*)"));
+    if (files.isEmpty())
+        return;
+    m_quickAddDirectory = QFileInfo(files.first()).absolutePath();
+    quickAddFiles(files);
+}
+
+void MainWindow::quickAddFiles(const QStringList &files)
+{
+    QList<Game> added;
+    QStringList known;
+    QString knownId;
+    QStringList problems;
+    QStringList notes;
+    for (const QString &file : files) {
+        // Checked against this batch too: two links can lead to one file.
+        QString existing = QuickAdd::existingGameId(m_library.games(), file);
+        if (existing.isEmpty() && !QuickAdd::existingGameId(added, file).isEmpty())
+            continue;
+        if (!existing.isEmpty()) {
+            knownId = existing;
+            known.append(m_library.gameById(existing).name);
+            continue;
+        }
+        const QuickAddResult result = QuickAdd::build(file, m_library.settings());
+        if (!result.ok()) {
+            if (!problems.contains(result.error))
+                problems.append(result.error);
+            continue;
+        }
+        for (const QString &note : result.notes) {
+            if (!notes.contains(note))
+                notes.append(note);
+        }
+        added.append(result.game);
+    }
+
+    if (!added.isEmpty() && m_library.addGames(added) == 0) {
+        // The library already reported why it could not be written.
+        return;
+    }
+
+    if (!added.isEmpty() || !knownId.isEmpty()) {
+        m_selectedGameId = added.isEmpty() ? knownId : added.last().id;
+        m_libraryView->setSelectedGame(m_selectedGameId);
+        refreshSelectionBar();
+    }
+
+    QStringList message;
+    if (added.size() == 1) {
+        const Game &game = added.first();
+        const QString runner = game.runner == RunnerType::Proton
+            ? QFileInfo(RunnerDetector::protonBaseDirectory(game.runnerPath)).fileName()
+            : runnerDisplayName(game.runner);
+        message.append(Vanta::tr("Added %1 with %2. Right-click it to edit.").arg(game.name, runner));
+    } else if (added.size() > 1) {
+        message.append(Vanta::tr("Added %n game(s).", nullptr, static_cast<int>(added.size())));
+    }
+    if (!known.isEmpty())
+        message.append(Vanta::tr("Already in the library: %1.").arg(known.join(QStringLiteral(", "))));
+    message.append(notes);
+    if (!message.isEmpty())
+        setStatusMessage(message.join(QLatin1Char(' ')), 12000);
+
+    prepareAddedGames(added);
+    if (!problems.isEmpty())
+        warn(problems.join(QStringLiteral("\n\n")));
+}
+
+void MainWindow::openFromAnotherStart(const QStringList &files, const QString &activationToken)
+{
+    if (isMinimized())
+        setWindowState(windowState() & ~Qt::WindowMinimized);
+    show();
+    raise();
+    // Wayland only lets a window take focus with a token from the application
+    // the user acted in. Qt reads it from the environment, where it must not
+    // stay: a game started later would inherit it.
+    if (!activationToken.isEmpty())
+        qputenv("XDG_ACTIVATION_TOKEN", activationToken.toUtf8());
+    activateWindow();
+    qunsetenv("XDG_ACTIVATION_TOKEN");
+    if (!files.isEmpty())
+        quickAddFiles(files);
 }
 
 void MainWindow::fetchCoverForGame(const QString &gameId, const QString &gameName)
@@ -1399,6 +1532,10 @@ void MainWindow::retranslateUi()
         m_addButton->setText(Vanta::tr("Add game"));
         m_addButton->setToolTip(Vanta::tr("Add game (Ctrl+N)"));
     }
+    if (m_addMenuButton) {
+        m_addMenuButton->setToolTip(Vanta::tr("Quick add and other ways to add games"));
+        m_addMenuButton->setAccessibleName(m_addMenuButton->toolTip());
+    }
     if (m_viewMenuButton)
         m_viewMenuButton->setToolTip(Vanta::tr("View options"));
     if (m_viewOptionsButton)
@@ -1494,12 +1631,7 @@ void MainWindow::handleGamesImported(const QList<Game> &imported)
     refreshLibrary();
     setStatusMessage(Vanta::tr("Ported %n game(s).", nullptr, static_cast<int>(imported.size())));
 
-    for (const Game &game : imported) {
-        if (m_library.settings().automaticScanning)
-            scanGame(game.id, false);
-        if (m_library.settings().fetchCoversAutomatically && game.coverPath.trimmed().isEmpty())
-            fetchCoverForGame(game.id, game.name);
-    }
+    prepareAddedGames(imported);
 }
 
 void MainWindow::fetchMissingCovers()

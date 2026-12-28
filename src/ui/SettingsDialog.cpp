@@ -472,7 +472,7 @@ void SettingsDialog::buildUi()
     storageForm->addRow(Vanta::tr("Data files"), m_dataPaths);
     storageForm->addRow(UiHelp::helpLabel(
         Vanta::tr("Vanta stores everything under the XDG config and cache directories using atomic writes. "
-                  "Library and settings files can be copied to another machine to move your setup."),
+                  "To move your setup or keep a copy, use Back up library in the main menu."),
         storage));
 
     auto *importPanel = new QFrame(storage);

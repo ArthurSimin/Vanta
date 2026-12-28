@@ -9,6 +9,7 @@
 #include "LaunchLogs.h"
 #include "LaunchPlan.h"
 #include "LaunchProgressDialog.h"
+#include "LibraryBackup.h"
 #include "LibraryView.h"
 #include "LogsDialog.h"
 #include "ModManagerDialog.h"
@@ -822,6 +823,10 @@ void MainWindow::refreshIcons()
     connect(runnersAction, &QAction::triggered, this, &MainWindow::openRunnerInstallDialog);
     auto *portAction = m_mainMenu->addAction(Vanta::tr("Port external libraries…"));
     connect(portAction, &QAction::triggered, this, &MainWindow::openLibraryImportDialog);
+    auto *backupAction = m_mainMenu->addAction(Vanta::tr("Back up library…"));
+    connect(backupAction, &QAction::triggered, this, &MainWindow::backUpLibrary);
+    auto *restoreAction = m_mainMenu->addAction(Vanta::tr("Restore library…"));
+    connect(restoreAction, &QAction::triggered, this, &MainWindow::restoreLibrary);
     auto *settingsAction = m_mainMenu->addAction(Vanta::tr("Settings…"));
     connect(settingsAction, &QAction::triggered, this, &MainWindow::openSettingsDialog);
     auto *tutorialAction = m_mainMenu->addAction(Vanta::tr("Show tutorial"));
@@ -1585,6 +1590,16 @@ void MainWindow::openSettingsDialog()
         m_theme.apply();
         return;
     }
+    applyStoredSettings(previousLanguage);
+
+    setStatusMessage(Vanta::tr("Settings saved."));
+    if (dialog.replayTutorialRequested())
+        showTutorial(0);
+}
+
+void MainWindow::applyStoredSettings(const QString &previousLanguage)
+{
+    const AppSettings settings = m_library.settings();
     m_theme.setChoice(settings.theme);
     m_theme.setAnimationsEnabled(settings.animations);
     m_theme.apply();
@@ -1606,10 +1621,81 @@ void MainWindow::openSettingsDialog()
         m_scanner.clearCache();
         scanLibrary(false);
     }
+}
 
-    setStatusMessage(Vanta::tr("Settings saved."));
-    if (dialog.replayTutorialRequested())
-        showTutorial(0);
+void MainWindow::backUpLibrary()
+{
+    const QString path = QFileDialog::getSaveFileName(
+        this, Vanta::tr("Back up library"),
+        QDir::home().filePath(LibraryBackup::suggestedFileName()), LibraryBackup::fileFilter());
+    if (path.isEmpty())
+        return;
+    QString error;
+    if (!LibraryBackup::write(path, m_library.games(), m_library.settings(), &error)) {
+        warn(error);
+        return;
+    }
+    setStatusMessage(Vanta::tr("Library backed up to %1.").arg(QDir::toNativeSeparators(path)), 12000);
+}
+
+void MainWindow::restoreLibrary()
+{
+    // A running game writes its playtime into the entry it was started from.
+    if (!m_launcher.runningGameIds().isEmpty()) {
+        warn(Vanta::tr("Close the running games before restoring a backup."));
+        return;
+    }
+    const QString path = QFileDialog::getOpenFileName(this, Vanta::tr("Restore library"), QDir::homePath(),
+                                                      LibraryBackup::fileFilter());
+    if (path.isEmpty())
+        return;
+    QString error;
+    LibraryBackupContents contents;
+    if (!LibraryBackup::read(path, &contents, &error)) {
+        warn(error);
+        return;
+    }
+
+    QMessageBox box(this);
+    box.setIcon(QMessageBox::Question);
+    box.setWindowTitle(Vanta::tr("Restore library"));
+    box.setText(Vanta::tr("Replace your library with the %n game(s) in this backup?", nullptr,
+                          static_cast<int>(contents.games.size())));
+    box.setInformativeText(Vanta::tr("The backup is from %1. Your current library and settings are saved to a "
+                                     "backup of their own first. Game files are not touched.")
+                               .arg(formatLastPlayed(contents.createdAt)));
+    box.setStandardButtons(QMessageBox::Cancel | QMessageBox::Yes);
+    box.setDefaultButton(QMessageBox::Cancel);
+    if (box.exec() != QMessageBox::Yes)
+        return;
+
+    const QString safetyCopy = LibraryBackup::safetyCopyPath(m_storage.configDirectory());
+    if (!LibraryBackup::write(safetyCopy, m_library.games(), m_library.settings(), &error)) {
+        warn(Vanta::tr("Nothing was restored, because the current library could not be saved first. %1").arg(error));
+        return;
+    }
+    LibraryBackup::restoreCovers(contents);
+
+    const AppSettings current = m_library.settings();
+    AppSettings settings = contents.settings;
+    // These describe this computer or its user, not the library.
+    settings.steamGridDbApiKey = current.steamGridDbApiKey;
+    settings.windowGeometry = current.windowGeometry;
+    settings.windowMaximized = current.windowMaximized;
+    settings.tutorialCompleted = current.tutorialCompleted;
+    if (!m_library.replaceAll(contents.games, settings))
+        return;
+
+    m_selectedGameId.clear();
+    m_filterId = QStringLiteral("library.games");
+    m_hideNeedsAttention = settings.hideNeedsAttention;
+    m_hiddenRunners = settings.hiddenRunners;
+    m_scanner.clearCache();
+    applyStoredSettings(current.language);
+    if (settings.automaticScanning && settings.language == current.language && !contents.games.isEmpty())
+        scanLibrary(false);
+    setStatusMessage(Vanta::tr("Library restored. The previous one was saved to %1.")
+                         .arg(QDir::toNativeSeparators(safetyCopy)), 20000);
 }
 
 void MainWindow::retranslateUi()

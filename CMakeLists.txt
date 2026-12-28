@@ -91,6 +91,8 @@ set(VANTA_CORE_SOURCES
     src/core/LaunchPlan.h
     src/core/Library.cpp
     src/core/Library.h
+    src/core/LibraryBackup.cpp
+    src/core/LibraryBackup.h
     src/core/LibraryImporter.cpp
     src/core/LibraryImporter.h
     src/core/OnlineFix.cpp

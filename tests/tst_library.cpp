@@ -1,7 +1,7 @@
 #include "Library.h"
+#include "LibraryBackup.h"
 #include "TestEnvironment.h"
 
-#include <QSignalSpy>
 #include <QtTest>
 
 class LibraryTest : public QObject
@@ -67,6 +67,70 @@ private slots:
         const AppSettings copy = AppSettings::fromJson(settings.toJson());
         QCOMPARE(copy.toJson(), settings.toJson());
         QCOMPARE(copy.defaultWindowsRunner, RunnerType::Wine);
+    }
+
+    void backupRoundTrip()
+    {
+        Storage storage;
+        GameLibrary library(storage);
+        Game game = Game::create();
+        game.name = QStringLiteral("With cover");
+        game.coverPath = m_env->write(QStringLiteral("elsewhere/cover.png"), "image bytes");
+        QVERIFY(library.addGame(game));
+        AppSettings settings;
+        settings.steamGridDbApiKey = QStringLiteral("secret-key");
+        settings.scanDepth = 5;
+
+        const QString path = m_env->path(QStringLiteral("saved.vantabackup"));
+        QString error;
+        QVERIFY2(LibraryBackup::write(path, library.games(), settings, &error), qPrintable(error));
+        QFile file(path);
+        QVERIFY(file.open(QIODevice::ReadOnly));
+        QVERIFY(!file.readAll().contains("secret-key"));
+
+        // As on another computer, where the cover does not exist.
+        QVERIFY(QFile::remove(game.coverPath));
+        LibraryBackupContents contents;
+        QVERIFY2(LibraryBackup::read(path, &contents, &error), qPrintable(error));
+        LibraryBackup::restoreCovers(contents);
+        QCOMPARE(contents.settings.scanDepth, 5);
+        QVERIFY(library.replaceAll(contents.games, contents.settings));
+
+        const GameLibrary reloaded(storage);
+        QCOMPARE(reloaded.games().size(), 1);
+        QFile cover(reloaded.games().constFirst().coverPath);
+        QVERIFY(cover.open(QIODevice::ReadOnly));
+        QCOMPARE(cover.readAll(), QByteArray("image bytes"));
+        QCOMPARE(reloaded.settings().scanDepth, 5);
+    }
+
+    void refusesOtherFilesAsBackup()
+    {
+        LibraryBackupContents contents;
+        QString error;
+        const QString other = m_env->write(QStringLiteral("other.json"), "{\"games\": []}");
+        QVERIFY(!LibraryBackup::read(other, &contents, &error));
+        QVERIFY(!error.isEmpty());
+        QVERIFY(QFileInfo::exists(other));
+        const QString newer = m_env->write(
+            QStringLiteral("newer"),
+            "{\"format\":\"vanta-library-backup\",\"version\":99,\"games\":[],\"settings\":{}}");
+        QVERIFY(!LibraryBackup::read(newer, &contents, &error));
+    }
+
+    void failedReplaceKeepsTheLibrary()
+    {
+        Storage storage;
+        GameLibrary library(storage);
+        Game game = Game::create();
+        game.name = QStringLiteral("Keep me");
+        QVERIFY(library.addGame(game));
+        // A folder in place of settings.json makes the second write fail.
+        QFile::remove(storage.settingsPath());
+        QVERIFY(QDir().mkpath(storage.settingsPath() + QStringLiteral("/x")));
+        QVERIFY(!library.replaceAll({}, {}));
+        QCOMPARE(library.games().size(), 1);
+        QCOMPARE(storage.loadLibrary().size(), 1);
     }
 
 private:

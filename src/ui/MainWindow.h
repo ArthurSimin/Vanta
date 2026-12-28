@@ -99,6 +99,10 @@ private:
     void openLogs(const QString &gameId, const QString &path = QString());
     void openLogsForSelection();
     void openSettingsDialog();
+    // Brings the window in line with the stored settings after they changed.
+    void applyStoredSettings(const QString &previousLanguage);
+    void backUpLibrary();
+    void restoreLibrary();
     void openAboutDialog();
     void openRunnerInstallDialog();
     void openLibraryImportDialog();

@@ -25,6 +25,9 @@ public:
     bool updateGame(const Game &game);
     bool removeGame(const QString &id);
     bool updateSettings(const AppSettings &settings);
+    // Swaps in a whole library. Either both files are written or the current
+    // games and settings stay.
+    bool replaceAll(const QList<Game> &games, const AppSettings &settings);
 
     Storage &storage() { return m_storage; }
     const Storage &storage() const { return m_storage; }

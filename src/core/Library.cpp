@@ -156,6 +156,30 @@ bool GameLibrary::updateSettings(const AppSettings &settings)
     return true;
 }
 
+bool GameLibrary::replaceAll(const QList<Game> &games, const AppSettings &settings)
+{
+    const QList<Game> previousGames = m_games;
+    const AppSettings previousSettings = m_settings;
+    m_games.clear();
+    for (const Game &game : games)
+        m_games.append(withResolvedFallbackColor(game));
+    m_settings = settings;
+    QString error;
+    if (!saveLibrary(&error) || !saveSettings(&error)) {
+        m_games = previousGames;
+        m_settings = previousSettings;
+        // The library may already hold the new games when the settings failed.
+        // The first error is the one worth reporting.
+        QString ignored;
+        saveLibrary(&ignored);
+        emit saveError(error);
+        return false;
+    }
+    emit settingsChanged();
+    emit gamesChanged();
+    return true;
+}
+
 bool GameLibrary::saveLibrary(QString *error) const
 {
     if (m_storage.saveLibrary(m_games, error))

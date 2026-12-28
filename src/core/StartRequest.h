@@ -12,6 +12,8 @@ struct StartRequest
     QStringList files;
     // Library id from --launch, which desktop shortcuts use.
     QString launchGameId;
+    // --big-picture, for starting straight into the television view.
+    bool bigPicture = false;
     // Lets the running window take focus on Wayland.
     QString activationToken;
 

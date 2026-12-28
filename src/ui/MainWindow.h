@@ -2,6 +2,7 @@
 
 #include "DesktopShortcut.h"
 #include "Game.h"
+#include "Gamepad.h"
 #include "OnlineFix.h"
 #include "Prerequisites.h"
 #include "Scanner.h"
@@ -28,6 +29,7 @@ class QFrame;
 class LibraryView;
 class Sidebar;
 class TutorialOverlay;
+class BigPictureView;
 class LaunchProgressDialog;
 class SteamPrecondition;
 class CoverFetcher;
@@ -66,6 +68,14 @@ private:
     void connectSignals();
     void restoreState();
     void saveWindowState();
+    void storeWindowGeometry(AppSettings &settings) const;
+    void toggleBigPicture();
+    void enterBigPicture();
+    void leaveBigPicture();
+    void refreshBigPicture();
+    void handleGamepad(GamepadAction action);
+    // Starts the game, or asks before stopping one that is running.
+    void activateFromBigPicture(const QString &gameId);
 
     void refreshLibrary();
     void refreshLibraryImmediately();
@@ -182,6 +192,9 @@ private:
     TutorialOverlay *m_tutorial = nullptr;
     // Covers the window while files are dragged over it.
     QLabel *m_dropOverlay = nullptr;
+    BigPictureView *m_bigPicture = nullptr;
+    Gamepad *m_gamepad = nullptr;
+    Qt::WindowStates m_stateBeforeBigPicture;
     UpdateBanner *m_updateBanner = nullptr;
     UpdateChecker m_updateChecker;
     // Set once the user dismisses the banner, so a periodic check cannot bring

@@ -16,6 +16,8 @@ StartRequest StartRequest::fromArguments(const QStringList &arguments)
         if (!optionsEnded && argument.startsWith(QLatin1Char('-'))) {
             if (argument == QStringLiteral("--"))
                 optionsEnded = true;
+            else if (argument == QStringLiteral("--big-picture"))
+                request.bigPicture = true;
             else if (argument == launchOption && index + 1 < arguments.size())
                 request.launchGameId = arguments.at(++index);
             else if (argument.startsWith(launchOption + QLatin1Char('=')))
@@ -36,6 +38,7 @@ QJsonObject StartRequest::toJson() const
     QJsonObject object;
     object.insert(QStringLiteral("files"), QJsonArray::fromStringList(files));
     object.insert(QStringLiteral("launch"), launchGameId);
+    object.insert(QStringLiteral("bigPicture"), bigPicture);
     object.insert(QStringLiteral("activationToken"), activationToken);
     return object;
 }
@@ -49,6 +52,7 @@ StartRequest StartRequest::fromJson(const QJsonObject &object)
             request.files.append(entry.toString());
     }
     request.launchGameId = object.value(QStringLiteral("launch")).toString();
+    request.bigPicture = object.value(QStringLiteral("bigPicture")).toBool();
     request.activationToken = object.value(QStringLiteral("activationToken")).toString();
     return request;
 }

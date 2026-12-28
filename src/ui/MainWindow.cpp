@@ -2,6 +2,7 @@
 #include "AboutDialog.h"
 #include "AddEditDialog.h"
 #include "BepInEx.h"
+#include "BigPictureView.h"
 #include "Common.h"
 #include "GameDetailsDialog.h"
 #include "I18n.h"
@@ -45,6 +46,7 @@
 #include <QGridLayout>
 #include <QHBoxLayout>
 #include <QInputDialog>
+#include <QKeyEvent>
 #include <QLabel>
 #include <QLineEdit>
 #include <QMenu>
@@ -156,7 +158,7 @@ MainWindow::MainWindow(const QStringList &startupWarnings, QWidget *parent)
     }
 
     QTimer::singleShot(400, this, [this] {
-        if (!m_library.settings().tutorialCompleted)
+        if (!m_library.settings().tutorialCompleted && !m_bigPicture->isVisible())
             showTutorial(0);
         scheduleAutoScan();
     });
@@ -254,6 +256,16 @@ void MainWindow::buildUi()
     // The drag has to keep reaching the window underneath.
     m_dropOverlay->setAttribute(Qt::WA_TransparentForMouseEvents);
     m_dropOverlay->hide();
+    m_bigPicture = new BigPictureView(&m_theme, central);
+    connect(m_bigPicture, &BigPictureView::exitRequested, this, &MainWindow::leaveBigPicture);
+    connect(m_bigPicture, &BigPictureView::activated, this, &MainWindow::activateFromBigPicture);
+    connect(m_bigPicture, &BigPictureView::favoriteRequested, this, &MainWindow::toggleFavorite);
+    m_gamepad = new Gamepad(this);
+    connect(m_gamepad, &Gamepad::connectedChanged, m_bigPicture, &BigPictureView::setControllerConnected);
+    // Queued, because an action can open a dialog and the controller has to
+    // keep working inside it.
+    connect(m_gamepad, &Gamepad::action, this, &MainWindow::handleGamepad, Qt::QueuedConnection);
+
     setAcceptDrops(true);
     // A line edit takes a dropped file as text.
     m_searchField->setAcceptDrops(false);
@@ -454,6 +466,9 @@ void MainWindow::connectSignals()
     connect(m_addButton, &QToolButton::clicked, this, &MainWindow::openAddDialog);
     auto *find = new QShortcut(QKeySequence::Find, this);
     connect(find, &QShortcut::activated, this, [this] {
+        // The field is covered then, and would swallow the arrow keys.
+        if (m_bigPicture->isVisible())
+            return;
         m_searchField->setFocus(Qt::ShortcutFocusReason);
         m_searchField->selectAll();
     });
@@ -462,6 +477,8 @@ void MainWindow::connectSignals()
     connect(clearSearch, &QShortcut::activated, m_searchField, &QLineEdit::clear);
     auto *add = new QShortcut(QKeySequence::New, this);
     connect(add, &QShortcut::activated, this, &MainWindow::openAddDialog);
+    auto *bigPicture = new QShortcut(QKeySequence(Qt::Key_F11), this);
+    connect(bigPicture, &QShortcut::activated, this, &MainWindow::toggleBigPicture);
     auto *quickAdd = new QShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_N), this);
     connect(quickAdd, &QShortcut::activated, this, &MainWindow::openQuickAdd);
     connect(m_searchField, &QLineEdit::textChanged, this, [this](const QString &text) {
@@ -624,13 +641,131 @@ void MainWindow::restoreState()
         showMaximized();
 }
 
+void MainWindow::storeWindowGeometry(AppSettings &settings) const
+{
+    // Big picture stored the normal window's state on the way in.
+    if (m_bigPicture->isVisible())
+        return;
+    settings.windowGeometry = saveGeometry();
+    settings.windowMaximized = isMaximized();
+}
+
 void MainWindow::saveWindowState()
 {
     AppSettings settings = m_library.settings();
-    settings.windowGeometry = saveGeometry();
-    settings.windowMaximized = isMaximized();
+    storeWindowGeometry(settings);
     settings.lastSidebarItem = m_filterId;
     m_library.updateSettings(settings);
+}
+
+void MainWindow::toggleBigPicture()
+{
+    if (m_bigPicture->isVisible())
+        leaveBigPicture();
+    else
+        enterBigPicture();
+}
+
+void MainWindow::enterBigPicture()
+{
+    // The introduction covers the same area and has to be finished first.
+    if (m_bigPicture->isVisible() || m_tutorial->isVisible())
+        return;
+    saveWindowState();
+    m_stateBeforeBigPicture = windowState() & ~Qt::WindowMinimized;
+    m_bigPicture->setGeometry(centralWidget()->rect());
+    m_bigPicture->show();
+    m_bigPicture->raise();
+    m_bigPicture->setFocus();
+    refreshBigPicture();
+    m_gamepad->start();
+    setWindowState(m_stateBeforeBigPicture | Qt::WindowFullScreen);
+}
+
+void MainWindow::leaveBigPicture()
+{
+    if (!m_bigPicture->isVisible())
+        return;
+    m_gamepad->stop();
+    const QString gameId = m_bigPicture->currentGameId();
+    m_bigPicture->hide();
+    setWindowState(m_stateBeforeBigPicture);
+    m_libraryView->setFocus();
+    if (!gameId.isEmpty()) {
+        m_selectedGameId = gameId;
+        m_libraryView->setSelectedGame(gameId);
+        refreshSelectionBar();
+    }
+}
+
+void MainWindow::refreshBigPicture()
+{
+    if (!m_bigPicture->isVisible())
+        return;
+    QList<Game> all = m_library.games();
+    sortGames(all);
+    BigPictureView::Tab everything{QStringLiteral("all"), Vanta::tr("All games"), all};
+    BigPictureView::Tab favorites{QStringLiteral("favorites"), Vanta::tr("Favorites"), {}};
+    BigPictureView::Tab recent{QStringLiteral("recent"), Vanta::tr("Recently played"), {}};
+    for (const Game &game : all) {
+        if (game.favorite)
+            favorites.games.append(game);
+        if (game.lastPlayed.isValid())
+            recent.games.append(game);
+    }
+    std::stable_sort(recent.games.begin(), recent.games.end(), [](const Game &left, const Game &right) {
+        return left.lastPlayed > right.lastPlayed;
+    });
+    QList<BigPictureView::Tab> tabs = {everything, favorites, recent};
+    for (const QString &category : categoriesInUse(all)) {
+        BigPictureView::Tab tab{QStringLiteral("category.") + category, category, {}};
+        for (const Game &game : all) {
+            if (game.categories.contains(category, Qt::CaseInsensitive))
+                tab.games.append(game);
+        }
+        tabs.append(tab);
+    }
+    m_bigPicture->setTabs(tabs);
+    m_bigPicture->setRunningGames(m_launcher.runningGameIds());
+}
+
+void MainWindow::activateFromBigPicture(const QString &gameId)
+{
+    if (!m_launcher.isRunning(gameId)) {
+        requestLaunch(gameId);
+        return;
+    }
+    const auto reply = QMessageBox::question(
+        this, Vanta::tr("Stop game"), Vanta::tr("Stop %1? Unsaved progress is lost.").arg(m_library.gameById(gameId).name),
+        QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
+    if (reply == QMessageBox::Yes)
+        requestStop(gameId);
+}
+
+void MainWindow::handleGamepad(GamepadAction action)
+{
+    // Without a focused window the controller belongs to the game.
+    if (!m_bigPicture->isVisible() || !QApplication::activeWindow())
+        return;
+    QWidget *dialog = QApplication::activeModalWidget();
+    if (!dialog) {
+        m_bigPicture->handleAction(action);
+        return;
+    }
+    int key = 0;
+    switch (action) {
+    case GamepadAction::Left:
+    case GamepadAction::Up: key = Qt::Key_Backtab; break;
+    case GamepadAction::Right:
+    case GamepadAction::Down: key = Qt::Key_Tab; break;
+    case GamepadAction::Accept: key = Qt::Key_Space; break;
+    case GamepadAction::Back: key = Qt::Key_Escape; break;
+    default: return;
+    }
+    QWidget *target = dialog->focusWidget() ? dialog->focusWidget() : dialog;
+    const Qt::KeyboardModifiers modifiers = key == Qt::Key_Backtab ? Qt::ShiftModifier : Qt::NoModifier;
+    QApplication::postEvent(target, new QKeyEvent(QEvent::KeyPress, key, modifiers));
+    QApplication::postEvent(target, new QKeyEvent(QEvent::KeyRelease, key, modifiers));
 }
 
 void MainWindow::refreshLibrary()
@@ -652,6 +787,7 @@ void MainWindow::refreshLibraryImmediately()
     refreshSidebar();
     applyFilter();
     refreshStatus();
+    refreshBigPicture();
 }
 
 void MainWindow::refreshSidebar()
@@ -706,12 +842,14 @@ void MainWindow::setStatusMessage(const QString &message, int timeoutMs)
     if (!m_statusLabel)
         return;
     m_statusMessage = message;
+    m_bigPicture->setMessage(message);
     refreshStatus();
     const int serial = ++m_statusMessageSerial;
     QTimer::singleShot(timeoutMs, this, [this, serial] {
         if (serial != m_statusMessageSerial)
             return;
         m_statusMessage.clear();
+        m_bigPicture->setMessage(QString());
         refreshStatus();
     });
 }
@@ -824,6 +962,8 @@ void MainWindow::refreshIcons()
     connect(runnersAction, &QAction::triggered, this, &MainWindow::openRunnerInstallDialog);
     auto *portAction = m_mainMenu->addAction(Vanta::tr("Port external libraries…"));
     connect(portAction, &QAction::triggered, this, &MainWindow::openLibraryImportDialog);
+    auto *bigPictureAction = m_mainMenu->addAction(Vanta::tr("Big picture") + QStringLiteral("\tF11"));
+    connect(bigPictureAction, &QAction::triggered, this, &MainWindow::enterBigPicture);
     auto *backupAction = m_mainMenu->addAction(Vanta::tr("Back up library…"));
     connect(backupAction, &QAction::triggered, this, &MainWindow::backUpLibrary);
     auto *restoreAction = m_mainMenu->addAction(Vanta::tr("Restore library…"));
@@ -1292,6 +1432,8 @@ void MainWindow::openFromAnotherStart(const StartRequest &request)
 
 void MainWindow::handleStartRequest(const StartRequest &request)
 {
+    if (request.bigPicture)
+        enterBigPicture();
     if (!request.files.isEmpty())
         quickAddFiles(request.files);
     if (request.launchGameId.isEmpty())
@@ -1610,8 +1752,7 @@ void MainWindow::openSettingsDialog()
         return;
 
     AppSettings settings = dialog.resultSettings();
-    settings.windowGeometry = saveGeometry();
-    settings.windowMaximized = isMaximized();
+    storeWindowGeometry(settings);
     if (!m_library.updateSettings(settings)) {
         warn(Vanta::tr("Settings could not be saved."));
         // The dialog previewed the theme live, so the screen shows a choice that
@@ -2581,6 +2722,8 @@ void MainWindow::updateRunningState()
         m_running.insert(id);
     if (m_libraryView)
         m_libraryView->setRunningGames(ids);
+    if (m_bigPicture)
+        m_bigPicture->setRunningGames(ids);
     if (m_selectionBar) {
         m_selectionBar->setRunning(!m_selectedGameId.isEmpty()
                                    && m_running.contains(m_selectedGameId));

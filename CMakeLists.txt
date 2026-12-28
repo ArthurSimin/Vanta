@@ -68,6 +68,8 @@ endif()
 # tests. It must stay free of Widgets.
 set(VANTA_CORE_SOURCES
     src/core/Game.cpp
+    src/core/Gamepad.cpp
+    src/core/Gamepad.h
     src/core/Game.h
     src/core/I18n.cpp
     src/core/I18n.h
@@ -139,6 +141,8 @@ set(VANTA_SOURCES
     src/ui/AboutDialog.h
     src/ui/AddEditDialog.cpp
     src/ui/AddEditDialog.h
+    src/ui/BigPictureView.cpp
+    src/ui/BigPictureView.h
     src/ui/Common.cpp
     src/ui/Common.h
     src/ui/GameCard.cpp

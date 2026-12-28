@@ -22,6 +22,8 @@ private slots:
         QCOMPARE(request.launchGameId, QStringLiteral("some-id"));
         QCOMPARE(StartRequest::fromArguments({QStringLiteral("--launch=x")}).launchGameId, QStringLiteral("x"));
         QCOMPARE(StartRequest::fromArguments({QStringLiteral("--launch")}).launchGameId, QString());
+        QVERIFY(!request.bigPicture);
+        QVERIFY(StartRequest::fromArguments({QStringLiteral("--big-picture")}).bigPicture);
         QCOMPARE(request.files, QStringList({QStringLiteral("/a b.exe"), QStringLiteral("/c d.exe"),
                                      here.filePath(QStringLiteral("rel.exe")),
                                      here.filePath(QStringLiteral("-dash.exe"))}));
@@ -47,6 +49,7 @@ private slots:
             StartRequest request;
             request.files = QStringList{QStringLiteral("/z é.exe")};
             request.launchGameId = QStringLiteral("id");
+            request.bigPicture = true;
             request.activationToken = QStringLiteral("token");
             delivered = SingleInstance(key).forward(request);
         }));
@@ -56,6 +59,7 @@ private slots:
         QCOMPARE(received.size(), 1);
         QCOMPARE(received.at(0).files, QStringList({QStringLiteral("/z é.exe")}));
         QCOMPARE(received.at(0).launchGameId, QStringLiteral("id"));
+        QVERIFY(received.at(0).bigPicture);
         QCOMPARE(received.at(0).activationToken, QStringLiteral("token"));
 
         owner.reset();

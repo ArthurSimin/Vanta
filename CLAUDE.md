@@ -23,6 +23,9 @@ cmake --build build --clean-first -j"$(nproc)" 2>&1 | grep -cE "warning:|error:"
 
 The answer must be `0`.
 
+Run the unit tests with `-DVANTA_BUILD_TESTS=ON` and
+`ctest --test-dir build --output-on-failure`.
+
 ## Verifying UI changes without a display
 
 Never drive the user's real desktop with `xdotool` — on a Wayland session it
@@ -125,6 +128,13 @@ A settled screenshot cannot tell you whether the slide happened.
   non-zero (Qt reports it with `CrashExit`), but the *stopped* flag is what
   decides the log's result line. Recording `-1` instead made every quit read
   "the process never started", which was wrong and confusing.
+
+- **The controller is tested through a pipe, not a virtual device.** A uinput
+  gamepad shows up on the user's real desktop and in every running game.
+  `tst_gamepad` feeds joystick events through a FIFO instead.
+- **`MainWindow` stores its geometry on the way into big picture.** Saving it
+  while big picture is open would remember a full-screen window as the normal
+  size; go through `storeWindowGeometry()`.
 
 ## Editing discipline
 

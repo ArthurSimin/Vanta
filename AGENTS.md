@@ -28,7 +28,15 @@ cmake --build build -j"$(nproc)"
 
 # Run
 ./build/vanta
+
+# Test (configure with -DVANTA_BUILD_TESTS=ON first)
+ctest --test-dir build --output-on-failure
 ```
+
+`src/core` is built as the static library `vanta_core`, which the application
+and the tests in `tests/` share. New core behaviour comes with a test. Tests use
+`TestEnvironment`, which redirects `HOME` and the XDG directories, so they never
+reach a real library. They need Qt's `Test` module; the application does not.
 
 Requirements: CMake ≥ 3.21, a C++17 compiler, Qt ≥ 6.2 with the `Widgets`,
 `Svg`, `Concurrent` and `Network` modules, and zlib.
@@ -114,7 +122,11 @@ src/
     Launcher.*          Process launch, playtime accounting, signals
     LaunchPlan.*        Builds the argv/env for a launch
     RunnerDetector.*    Finds Wine/Proton installs across launchers
-    QuickAdd.*          Library entry from an executable and the user's defaults
+    QuickAdd.*          Library entry from an executable, defaults and profiles
+    LibraryBackup.*     One-file backup of games, settings and covers
+    DesktopShortcut.*   Menu and desktop entries that start one game
+    Gamepad.*           Controller events from the kernel's joystick interface
+    StartRequest.*      What the command line asks for
     RunnerInstaller.*   Installs and uninstalls Wine/GE-Proton
     UmuLauncher.*       Finds umu-run, the game id and the Proton build it needs
     UmuFixLookup.*      Reads the umu fix index for a Steam app id
@@ -122,7 +134,7 @@ src/
     LibraryImporter.*   Read-only Lutris/Heroic discovery and porting
     OnlineFix.*         Signature detection and confirmed INI writes
     Prerequisites.*     Missing Windows runtimes and the installers a game ships
-    SingleInstance.*    One process per config directory, forwards files to it
+    SingleInstance.*    One process per config directory, forwards requests to it
     SteamPrecondition.* Steam-closed prompts before an OnlineFix launch
     BepInEx.*           Installation detection, plugin listing, safe toggle
     ModInstaller.*      ZIP reading, install planning, backups, atomic writes
@@ -137,6 +149,7 @@ src/
 
   ui/                   Qt Widgets only. No file I/O, no process spawning.
     MainWindow.*        Wiring, actions, dialogs, status bar
+    BigPictureView.*    Full-screen library for controllers
     GameCard.*          Grid card painting
     GameGridView.*      Grid layout, keyboard nav
     GameListView.*      Table view
@@ -396,8 +409,10 @@ itself, and the README release badge is a live shield that follows the tag.
 ## Storage rules
 
 - All state lives under XDG paths, resolved once in `Storage`:
-  - config: `$XDG_CONFIG_HOME/vanta/` (`library.json`, `settings.json`)
-  - data: `$XDG_DATA_HOME/vanta/` (covers, installed runners, launch logs)
+  - config: `$XDG_CONFIG_HOME/vanta/` (`library.json`, `settings.json`,
+    `backups/`)
+  - data: `$XDG_DATA_HOME/vanta/` (covers, installed runners, launch logs,
+    shortcut icons)
   - cache: `$XDG_CACHE_HOME/vanta/` (`scan-cache.json`)
 - JSON writes are **atomic**: write to a temporary file in the same directory,
   `fsync`, then `rename` over the target. Never truncate the real file first —
@@ -406,7 +421,9 @@ itself, and the README release badge is a live shield that follows the tag.
   migration path, not a silent reinterpretation.
 - Never write outside the XDG directories except to a game's own prefix, an
   OnlineFix INI the user explicitly confirmed, a mod file the user installed or
-  toggled in the mod manager, or runner directories (such as
+  toggled in the mod manager, a backup file the user chose the place of, a
+  desktop entry the user asked for (application menu or desktop folder, and only
+  files carrying that game's `X-Vanta-GameId`), or runner directories (such as
   Steam's compatibilitytools.d or Vanta's managed runners) when the user explicitly
   requests runner uninstallation.
 

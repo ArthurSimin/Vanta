@@ -121,75 +121,75 @@
         <translation>%1. Проверьте подключение к интернету.</translation>
     </message>
     <message>
-        <location filename="../src/core/CoverFetcher.cpp" line="631"/>
-        <location filename="../src/core/CoverFetcher.cpp" line="672"/>
+        <location filename="../src/core/CoverFetcher.cpp" line="652"/>
+        <location filename="../src/core/CoverFetcher.cpp" line="693"/>
         <source>No SteamGridDB API key is configured.</source>
         <translation>Ключ API SteamGridDB не настроен.</translation>
     </message>
     <message>
-        <location filename="../src/core/CoverFetcher.cpp" line="706"/>
+        <location filename="../src/core/CoverFetcher.cpp" line="727"/>
         <source>SteamGridDB could not be searched</source>
         <translation>Не удалось выполнить поиск в SteamGridDB</translation>
     </message>
     <message>
-        <location filename="../src/core/CoverFetcher.cpp" line="714"/>
+        <location filename="../src/core/CoverFetcher.cpp" line="735"/>
         <source>SteamGridDB returned no results for “%1”.</source>
         <translation>SteamGridDB не вернул результатов по запросу «%1».</translation>
     </message>
     <message>
-        <location filename="../src/core/CoverFetcher.cpp" line="737"/>
+        <location filename="../src/core/CoverFetcher.cpp" line="758"/>
         <source>No SteamGridDB match was close enough to “%1”.</source>
         <translation>В SteamGridDB не нашлось достаточно близкого совпадения с «%1».</translation>
     </message>
     <message>
-        <location filename="../src/core/CoverFetcher.cpp" line="774"/>
+        <location filename="../src/core/CoverFetcher.cpp" line="795"/>
         <source>SteamGridDB has no grid list for the matched game</source>
         <translation>У SteamGridDB нет списка сеток для найденной игры</translation>
     </message>
     <message>
-        <location filename="../src/core/CoverFetcher.cpp" line="801"/>
+        <location filename="../src/core/CoverFetcher.cpp" line="822"/>
         <source>SteamGridDB has no portrait grid for this game yet.</source>
         <translation>В SteamGridDB пока нет вертикальной сетки для этой игры.</translation>
     </message>
     <message>
-        <location filename="../src/core/CoverFetcher.cpp" line="868"/>
+        <location filename="../src/core/CoverFetcher.cpp" line="891"/>
         <source>The cover image could not be downloaded.</source>
         <translation>Не удалось скачать обложку.</translation>
     </message>
     <message>
-        <location filename="../src/core/CoverFetcher.cpp" line="877"/>
-        <location filename="../src/core/CoverFetcher.cpp" line="882"/>
+        <location filename="../src/core/CoverFetcher.cpp" line="900"/>
+        <location filename="../src/core/CoverFetcher.cpp" line="905"/>
         <source>The cover image could not be saved to %1.</source>
         <translation>Не удалось сохранить обложку в %1.</translation>
     </message>
     <message>
-        <location filename="../src/core/CoverFetcher.cpp" line="887"/>
+        <location filename="../src/core/CoverFetcher.cpp" line="910"/>
         <source>The downloaded cover image was empty.</source>
         <translation>Скачанная обложка оказалась пустой.</translation>
     </message>
     <message>
-        <location filename="../src/core/Game.cpp" line="290"/>
+        <location filename="../src/core/Game.cpp" line="362"/>
         <location filename="../src/ui/GameSelectionBar.cpp" line="41"/>
         <source>Never played</source>
         <translation>Не запускалась</translation>
     </message>
     <message>
-        <location filename="../src/core/Game.cpp" line="294"/>
+        <location filename="../src/core/Game.cpp" line="366"/>
         <source>%1h %2m</source>
         <translation>%1 ч %2 мин</translation>
     </message>
     <message>
-        <location filename="../src/core/Game.cpp" line="296"/>
+        <location filename="../src/core/Game.cpp" line="368"/>
         <source>%1m</source>
         <translation>%1m</translation>
     </message>
     <message>
-        <location filename="../src/core/Game.cpp" line="297"/>
+        <location filename="../src/core/Game.cpp" line="369"/>
         <source>&lt;1m</source>
         <translation>&lt;1m</translation>
     </message>
     <message>
-        <location filename="../src/core/Game.cpp" line="303"/>
+        <location filename="../src/core/Game.cpp" line="375"/>
         <source>Never</source>
         <translation>Никогда</translation>
     </message>
@@ -197,7 +197,7 @@
         <location filename="../src/core/IniFile.cpp" line="24"/>
         <location filename="../src/core/IniFile.cpp" line="30"/>
         <location filename="../src/core/LaunchLogs.cpp" line="287"/>
-        <location filename="../src/core/ModInstaller.cpp" line="584"/>
+        <location filename="../src/core/ModInstaller.cpp" line="589"/>
         <location filename="../src/core/Storage.cpp" line="54"/>
         <location filename="../src/core/Storage.cpp" line="60"/>
         <source>Could not read %1: %2</source>
@@ -206,7 +206,7 @@
     <message>
         <location filename="../src/core/IniFile.cpp" line="241"/>
         <location filename="../src/core/IniFile.cpp" line="268"/>
-        <location filename="../src/core/ModInstaller.cpp" line="837"/>
+        <location filename="../src/core/ModInstaller.cpp" line="842"/>
         <location filename="../src/core/Storage.cpp" line="104"/>
         <source>Could not write %1: %2</source>
         <translation>Не удалось записать %1: %2</translation>
@@ -218,19 +218,19 @@
     </message>
     <message>
         <location filename="../src/core/IniFile.cpp" line="274"/>
-        <location filename="../src/core/ModInstaller.cpp" line="841"/>
+        <location filename="../src/core/ModInstaller.cpp" line="846"/>
         <source>Could not finish writing %1: %2</source>
         <translation>Не удалось завершить запись %1: %2</translation>
     </message>
     <message>
         <location filename="../src/core/Launcher.cpp" line="37"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1648"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1833"/>
         <source>The previous session is still shutting down. Try again in a moment.</source>
         <translation>Предыдущий сеанс ещё завершается. Повторите попытку через момент.</translation>
     </message>
     <message>
         <location filename="../src/core/Launcher.cpp" line="38"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1644"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1829"/>
         <source>This game is already running.</source>
         <translation>Эта игра уже запущена.</translation>
     </message>
@@ -241,7 +241,7 @@
     </message>
     <message>
         <location filename="../src/core/Launcher.cpp" line="48"/>
-        <location filename="../src/core/LaunchPlan.cpp" line="525"/>
+        <location filename="../src/core/LaunchPlan.cpp" line="530"/>
         <source>The working directory does not exist: %1</source>
         <translation>Рабочая папка не существует: %1</translation>
     </message>
@@ -262,7 +262,7 @@
         <translation>Не удалось запустить процесс запуска: %1</translation>
     </message>
     <message>
-        <location filename="../src/core/Launcher.cpp" line="333"/>
+        <location filename="../src/core/Launcher.cpp" line="336"/>
         <source>%1 exited unexpectedly with code %2.</source>
         <translation>%1 неожиданно завершился с кодом %2.</translation>
     </message>
@@ -327,92 +327,92 @@
         <translation>Файл Wine не является исполняемым: %1</translation>
     </message>
     <message>
-        <location filename="../src/core/LaunchPlan.cpp" line="267"/>
-        <location filename="../src/core/LaunchPlan.cpp" line="313"/>
-        <location filename="../src/core/LaunchPlan.cpp" line="337"/>
-        <location filename="../src/core/LaunchPlan.cpp" line="502"/>
+        <location filename="../src/core/LaunchPlan.cpp" line="272"/>
+        <location filename="../src/core/LaunchPlan.cpp" line="318"/>
+        <location filename="../src/core/LaunchPlan.cpp" line="342"/>
+        <location filename="../src/core/LaunchPlan.cpp" line="507"/>
         <source>The game executable is missing: %1</source>
         <translation>Отсутствует исполняемый файл игры: %1</translation>
     </message>
     <message>
-        <location filename="../src/core/LaunchPlan.cpp" line="272"/>
+        <location filename="../src/core/LaunchPlan.cpp" line="277"/>
         <source>The game executable is not executable: %1</source>
         <translation>Исполняемый файл игры не является исполняемым: %1</translation>
     </message>
     <message>
-        <location filename="../src/core/LaunchPlan.cpp" line="295"/>
+        <location filename="../src/core/LaunchPlan.cpp" line="300"/>
         <source>The BepInEx launcher script is not executable: %1</source>
         <translation>Скрипт запуска BepInEx не является исполняемым: %1</translation>
     </message>
     <message>
-        <location filename="../src/core/LaunchPlan.cpp" line="322"/>
-        <location filename="../src/core/LaunchPlan.cpp" line="704"/>
+        <location filename="../src/core/LaunchPlan.cpp" line="327"/>
+        <location filename="../src/core/LaunchPlan.cpp" line="709"/>
         <source>Wine was not found.</source>
         <translation>Wine не найден.</translation>
     </message>
     <message>
-        <location filename="../src/core/LaunchPlan.cpp" line="344"/>
-        <location filename="../src/core/LaunchPlan.cpp" line="679"/>
+        <location filename="../src/core/LaunchPlan.cpp" line="349"/>
+        <location filename="../src/core/LaunchPlan.cpp" line="684"/>
         <source>Proton was not found.</source>
         <translation>Proton не найден.</translation>
     </message>
     <message>
-        <location filename="../src/core/LaunchPlan.cpp" line="367"/>
+        <location filename="../src/core/LaunchPlan.cpp" line="372"/>
         <source>umu-launcher needs a Proton build with a toolmanifest.vdf file. %1 has none. Choose another build in the Runner tab.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/LaunchPlan.cpp" line="463"/>
+        <location filename="../src/core/LaunchPlan.cpp" line="468"/>
         <source>The flatpak command was not found.</source>
         <translation>Команда flatpak не найдена.</translation>
     </message>
     <message>
-        <location filename="../src/core/LaunchPlan.cpp" line="468"/>
+        <location filename="../src/core/LaunchPlan.cpp" line="473"/>
         <source>Set the Flatpak application ID in the runner path field.</source>
         <translation>Укажите идентификатор приложения Flatpak в поле пути к раннеру.</translation>
     </message>
     <message>
-        <location filename="../src/core/LaunchPlan.cpp" line="476"/>
+        <location filename="../src/core/LaunchPlan.cpp" line="481"/>
         <source>Set the custom runner command.</source>
         <translation>Укажите команду пользовательского раннера.</translation>
     </message>
     <message>
-        <location filename="../src/core/LaunchPlan.cpp" line="482"/>
+        <location filename="../src/core/LaunchPlan.cpp" line="487"/>
         <source>The custom runner command is empty.</source>
         <translation>Пользовательская команда раннера пуста.</translation>
     </message>
     <message>
-        <location filename="../src/core/LaunchPlan.cpp" line="490"/>
+        <location filename="../src/core/LaunchPlan.cpp" line="495"/>
         <source>Custom runner command was not found: %1</source>
         <translation>Пользовательская команда раннера не найдена: %1</translation>
     </message>
     <message>
-        <location filename="../src/core/LaunchPlan.cpp" line="512"/>
+        <location filename="../src/core/LaunchPlan.cpp" line="517"/>
         <source>The launch command could not be assembled.</source>
         <translation>Не удалось собрать команду запуска.</translation>
     </message>
     <message>
-        <location filename="../src/core/LaunchPlan.cpp" line="603"/>
+        <location filename="../src/core/LaunchPlan.cpp" line="608"/>
         <source>The wrapper command was not found: %1</source>
         <translation>Команда-обёртка не найдена: %1</translation>
     </message>
     <message>
-        <location filename="../src/core/LaunchPlan.cpp" line="653"/>
+        <location filename="../src/core/LaunchPlan.cpp" line="658"/>
         <source>Installing software in a prefix needs a Wine or Proton game.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/LaunchPlan.cpp" line="659"/>
+        <location filename="../src/core/LaunchPlan.cpp" line="664"/>
         <source>The installer is missing: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/Library.cpp" line="139"/>
+        <location filename="../src/core/Library.cpp" line="153"/>
         <source>Could not save the game library.</source>
         <translation>Не удалось сохранить библиотеку игр.</translation>
     </message>
     <message>
-        <location filename="../src/core/Library.cpp" line="149"/>
+        <location filename="../src/core/Library.cpp" line="163"/>
         <source>Could not save settings.</source>
         <translation>Не удалось сохранить настройки.</translation>
     </message>
@@ -463,207 +463,212 @@
         <translation>Архив содержит зашифрованную запись.</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="134"/>
+        <location filename="../src/core/ModInstaller.cpp" line="124"/>
+        <source>The archive contains an absolute path: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ModInstaller.cpp" line="139"/>
         <source>The archive contains an unsafe path: %1</source>
         <translation>Архив содержит небезопасный путь: %1</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="142"/>
+        <location filename="../src/core/ModInstaller.cpp" line="147"/>
         <source>The archive contains a symbolic link, which Vanta refuses to create: %1</source>
         <translation>Архив содержит символическую ссылку, которую Vanta отказывается создавать: %1</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="151"/>
+        <location filename="../src/core/ModInstaller.cpp" line="156"/>
         <source>The archive entry %1 is larger than the 512 MiB limit.</source>
         <translation>Элемент архива %1 превышает ограничение в 512 МиБ.</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="154"/>
+        <location filename="../src/core/ModInstaller.cpp" line="159"/>
         <source>The archive expands to more than 1 GiB.</source>
         <translation>Архив распаковывается более чем на 1 ГиБ.</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="161"/>
+        <location filename="../src/core/ModInstaller.cpp" line="166"/>
         <source>The archive entry %1 has a damaged local header.</source>
         <translation>У записи архива %1 повреждён локальный заголовок.</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="167"/>
+        <location filename="../src/core/ModInstaller.cpp" line="172"/>
         <source>The archive entry %1 points outside the archive.</source>
         <translation>Запись архива %1 указывает за пределы архива.</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="180"/>
+        <location filename="../src/core/ModInstaller.cpp" line="185"/>
         <source>The bundled decompressor could not start.</source>
         <translation>Встроенный распаковщик не удалось запустить.</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="185"/>
+        <location filename="../src/core/ModInstaller.cpp" line="190"/>
         <source>The archive entry %1 could not be decompressed.</source>
         <translation>Не удалось распаковать запись архива %1.</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="188"/>
+        <location filename="../src/core/ModInstaller.cpp" line="193"/>
         <source>The archive entry %1 uses an unsupported compression method (%2).</source>
         <translation>Элемент архива %1 использует неподдерживаемый метод сжатия (%2).</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="195"/>
+        <location filename="../src/core/ModInstaller.cpp" line="200"/>
         <source>The archive entry %1 has inconsistent stored sizes.</source>
         <translation>У записи архива %1 несогласованные сохранённые размеры.</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="205"/>
+        <location filename="../src/core/ModInstaller.cpp" line="210"/>
         <source>The archive contains no files.</source>
         <translation>Архив не содержит файлов.</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="347"/>
+        <location filename="../src/core/ModInstaller.cpp" line="352"/>
         <source>manifest.json could not be parsed: %1</source>
         <translation>Не удалось разобрать manifest.json: %1</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="375"/>
+        <location filename="../src/core/ModInstaller.cpp" line="380"/>
         <source>Refusing the unsafe install path: %1</source>
         <translation>Отказ от небезопасного пути установки: %1</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="404"/>
-        <location filename="../src/core/ModInstaller.cpp" line="510"/>
-        <location filename="../src/core/ModInstaller.cpp" line="788"/>
+        <location filename="../src/core/ModInstaller.cpp" line="409"/>
+        <location filename="../src/core/ModInstaller.cpp" line="515"/>
+        <location filename="../src/core/ModInstaller.cpp" line="793"/>
         <source>Refusing to replace the symbolic link %1.</source>
         <translation>Отказ от замены символической ссылки %1.</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="412"/>
+        <location filename="../src/core/ModInstaller.cpp" line="417"/>
         <source>Refusing to write through the symbolic link %1.</source>
         <translation>Запись через символическую ссылку %1 отклонена.</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="435"/>
+        <location filename="../src/core/ModInstaller.cpp" line="440"/>
         <source>Refusing to write %1 because its folder resolves outside %2.</source>
         <translation>Запись %1 отклонена: её папка выходит за пределы %2.</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="462"/>
-        <location filename="../src/core/ModInstaller.cpp" line="571"/>
-        <location filename="../src/core/ModInstaller.cpp" line="629"/>
-        <location filename="../src/core/ModInstaller.cpp" line="767"/>
+        <location filename="../src/core/ModInstaller.cpp" line="467"/>
+        <location filename="../src/core/ModInstaller.cpp" line="576"/>
+        <location filename="../src/core/ModInstaller.cpp" line="634"/>
+        <location filename="../src/core/ModInstaller.cpp" line="772"/>
         <source>The game folder is not available.</source>
         <translation>Папка игры недоступна.</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="464"/>
-        <location filename="../src/core/ModInstaller.cpp" line="769"/>
+        <location filename="../src/core/ModInstaller.cpp" line="469"/>
+        <location filename="../src/core/ModInstaller.cpp" line="774"/>
         <source>The package does not contain any installable files.</source>
         <translation>Пакет не содержит файлов, которые можно установить.</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="468"/>
-        <location filename="../src/core/ModInstaller.cpp" line="646"/>
-        <location filename="../src/core/ModInstaller.cpp" line="773"/>
+        <location filename="../src/core/ModInstaller.cpp" line="473"/>
+        <location filename="../src/core/ModInstaller.cpp" line="651"/>
+        <location filename="../src/core/ModInstaller.cpp" line="778"/>
         <source>The BepInEx folder is not inside the game folder.</source>
         <translation>Папка BepInEx находится не внутри папки игры.</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="472"/>
+        <location filename="../src/core/ModInstaller.cpp" line="477"/>
         <source>The BepInEx plugins or patchers folder is not inside the game folder.</source>
         <translation>Папка plugins или patchers BepInEx находится вне папки игры.</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="487"/>
+        <location filename="../src/core/ModInstaller.cpp" line="492"/>
         <source>Two files in this package target the same path: %1</source>
         <translation>Два файла в этом пакете указывают на один и тот же путь: %1</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="514"/>
-        <location filename="../src/core/ModInstaller.cpp" line="792"/>
+        <location filename="../src/core/ModInstaller.cpp" line="519"/>
+        <location filename="../src/core/ModInstaller.cpp" line="797"/>
         <source>A folder already exists where the package wants to write a file: %1</source>
         <translation>Там, куда пакет хочет записать файл, уже существует папка: %1</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="518"/>
+        <location filename="../src/core/ModInstaller.cpp" line="523"/>
         <source>The package target is not a regular file: %1</source>
         <translation>Цель установки пакета не является обычным файлом: %1</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="524"/>
-        <location filename="../src/core/ModInstaller.cpp" line="798"/>
+        <location filename="../src/core/ModInstaller.cpp" line="529"/>
+        <location filename="../src/core/ModInstaller.cpp" line="803"/>
         <source>Could not read the existing file %1: %2</source>
         <translation>Не удалось прочитать существующий файл %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="574"/>
+        <location filename="../src/core/ModInstaller.cpp" line="579"/>
         <source>The selected mod file does not exist.</source>
         <translation>Выбранный файл мода не существует.</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="576"/>
+        <location filename="../src/core/ModInstaller.cpp" line="581"/>
         <source>The selected file is larger than the 512 MiB import limit.</source>
         <translation>Выбранный файл превышает предел импорта в 512 МиБ.</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="580"/>
+        <location filename="../src/core/ModInstaller.cpp" line="585"/>
         <source>Choose a .dll or .zip mod file.</source>
         <translation>Выберите файл мода .dll или .zip.</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="606"/>
+        <location filename="../src/core/ModInstaller.cpp" line="611"/>
         <source>BepInEx is not installed yet. The DLL will be placed in a new plugins folder, but it will not load until BepInEx is installed.</source>
         <translation>BepInEx ещё не установлен. DLL будет помещён в новую папку plugins, но не загрузится, пока BepInEx не установлен.</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="696"/>
+        <location filename="../src/core/ModInstaller.cpp" line="701"/>
         <source>The archive does not contain any installable files.</source>
         <translation>Архив не содержит файлов, пригодных для установки.</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="699"/>
+        <location filename="../src/core/ModInstaller.cpp" line="704"/>
         <source>The package does not contain a DLL. It may be an asset-only package.</source>
         <translation>Пакет не содержит DLL. Возможно, это пакет только с ресурсами.</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="703"/>
+        <location filename="../src/core/ModInstaller.cpp" line="708"/>
         <source>This package includes BepInEx core files. Existing files will be backed up before they are replaced.</source>
         <translation>Этот пакет содержит основные файлы BepInEx. Существующие файлы будут скопированы в резервную копию перед заменой.</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="708"/>
+        <location filename="../src/core/ModInstaller.cpp" line="713"/>
         <source>BepInEx is not installed yet. A package that only contains a plugin will not work until BepInEx is installed.</source>
         <translation>BepInEx ещё не установлен. Пакет, содержащий только плагин, не заработает, пока BepInEx не установлен.</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="713"/>
+        <location filename="../src/core/ModInstaller.cpp" line="718"/>
         <source>The package has no manifest.json. Its declared dependencies cannot be read.</source>
         <translation>В пакете нет manifest.json. Объявленные зависимости прочитать невозможно.</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="727"/>
+        <location filename="../src/core/ModInstaller.cpp" line="732"/>
         <source>No package plans were produced.</source>
         <translation>Планы установки пакетов не созданы.</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="808"/>
+        <location filename="../src/core/ModInstaller.cpp" line="813"/>
         <source>Refusing to overwrite the existing file %1 without confirmation.</source>
         <translation>Перезапись существующего файла %1 без подтверждения отклонена.</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="815"/>
+        <location filename="../src/core/ModInstaller.cpp" line="820"/>
         <source>Could not create the backup folder %1.</source>
         <translation>Не удалось создать папку резервных копий %1.</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="819"/>
+        <location filename="../src/core/ModInstaller.cpp" line="824"/>
         <source>Could not back up %1 before replacing it.</source>
         <translation>Не удалось создать резервную копию %1 перед заменой.</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="826"/>
+        <location filename="../src/core/ModInstaller.cpp" line="831"/>
         <source>Could not create the folder %1.</source>
         <translation>Не удалось создать папку %1.</translation>
     </message>
     <message>
-        <location filename="../src/core/ModInstaller.cpp" line="832"/>
+        <location filename="../src/core/ModInstaller.cpp" line="837"/>
         <source>Could not create %1: %2</source>
         <translation>Не удалось создать %1: %2</translation>
     </message>
@@ -879,127 +884,128 @@
         <translation>Загрузка %1...</translation>
     </message>
     <message>
-        <location filename="../src/core/RunnerInstaller.cpp" line="762"/>
-        <source>The download was cancelled.</source>
-        <translation>Загрузка отменена.</translation>
-    </message>
-    <message>
-        <location filename="../src/core/RunnerInstaller.cpp" line="764"/>
+        <location filename="../src/core/RunnerInstaller.cpp" line="766"/>
         <location filename="../src/core/UmuInstaller.cpp" line="208"/>
         <source>The download failed: %1</source>
         <translation>Загрузка не удалась: %1</translation>
     </message>
     <message>
-        <location filename="../src/core/RunnerInstaller.cpp" line="768"/>
+        <location filename="../src/core/RunnerInstaller.cpp" line="770"/>
         <location filename="../src/core/UmuInstaller.cpp" line="212"/>
         <source>The download server returned HTTP %1.</source>
         <translation>Сервер загрузки вернул HTTP %1.</translation>
     </message>
     <message>
-        <location filename="../src/core/RunnerInstaller.cpp" line="773"/>
+        <location filename="../src/core/RunnerInstaller.cpp" line="775"/>
         <location filename="../src/core/UmuInstaller.cpp" line="217"/>
         <source>The downloaded archive is empty.</source>
         <translation>Загруженный архив пуст.</translation>
     </message>
     <message>
-        <location filename="../src/core/RunnerInstaller.cpp" line="777"/>
+        <location filename="../src/core/RunnerInstaller.cpp" line="779"/>
         <source>The downloaded archive is incomplete (%1 of %2 bytes).</source>
         <translation>Скачанный архив неполный (%1 из %2 байт).</translation>
     </message>
     <message>
-        <location filename="../src/core/RunnerInstaller.cpp" line="788"/>
+        <location filename="../src/core/RunnerInstaller.cpp" line="790"/>
         <location filename="../src/core/UmuInstaller.cpp" line="227"/>
         <source>The tar command was not found; the downloaded archive cannot be extracted.</source>
         <translation>Команда tar не найдена; загруженный архив невозможно распаковать.</translation>
     </message>
     <message>
-        <location filename="../src/core/RunnerInstaller.cpp" line="800"/>
+        <location filename="../src/core/RunnerInstaller.cpp" line="813"/>
         <location filename="../src/core/UmuInstaller.cpp" line="244"/>
         <source>The downloaded archive could not be read.</source>
         <translation>Не удалось прочитать скачанный архив.</translation>
     </message>
     <message>
-        <location filename="../src/core/RunnerInstaller.cpp" line="810"/>
+        <location filename="../src/core/RunnerInstaller.cpp" line="823"/>
         <location filename="../src/core/UmuInstaller.cpp" line="294"/>
         <source>The downloaded archive contains a path outside its own folder: %1</source>
         <translation>Загруженный архив содержит путь за пределами своей папки: %1</translation>
     </message>
     <message>
-        <location filename="../src/core/RunnerInstaller.cpp" line="817"/>
+        <location filename="../src/core/RunnerInstaller.cpp" line="802"/>
         <source>Extracting %1…</source>
         <translation>Распаковка %1...</translation>
     </message>
     <message>
-        <location filename="../src/core/RunnerInstaller.cpp" line="827"/>
+        <location filename="../src/core/RunnerInstaller.cpp" line="851"/>
         <source>Could not create the extraction folder: %1</source>
         <translation>Не удалось создать папку распаковки: %1</translation>
     </message>
     <message>
-        <location filename="../src/core/RunnerInstaller.cpp" line="848"/>
+        <location filename="../src/core/RunnerInstaller.cpp" line="835"/>
+        <location filename="../src/core/RunnerInstaller.cpp" line="872"/>
         <location filename="../src/core/UmuInstaller.cpp" line="258"/>
         <location filename="../src/core/UmuInstaller.cpp" line="336"/>
         <source>The tar command could not be started.</source>
         <translation>Не удалось запустить команду tar.</translation>
     </message>
     <message>
-        <location filename="../src/core/RunnerInstaller.cpp" line="864"/>
+        <location filename="../src/core/RunnerInstaller.cpp" line="764"/>
+        <source>The download stopped responding. Check your connection and try again.</source>
+        <translation>Загрузка перестала отвечать. Проверьте подключение и попробуйте снова.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/RunnerInstaller.cpp" line="888"/>
         <source>The archive could not be extracted.</source>
         <translation>Не удалось распаковать архив.</translation>
     </message>
     <message>
-        <location filename="../src/core/RunnerInstaller.cpp" line="865"/>
+        <location filename="../src/core/RunnerInstaller.cpp" line="889"/>
         <source>The archive could not be extracted:
 %1</source>
         <translation>Не удалось распаковать архив:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/core/RunnerInstaller.cpp" line="874"/>
+        <location filename="../src/core/RunnerInstaller.cpp" line="899"/>
         <source>The downloaded archive does not contain a Proton launcher.</source>
         <translation>Скачанный архив не содержит лаунчер Proton.</translation>
     </message>
     <message>
-        <location filename="../src/core/RunnerInstaller.cpp" line="875"/>
+        <location filename="../src/core/RunnerInstaller.cpp" line="900"/>
         <source>The downloaded archive does not contain a Wine executable.</source>
         <translation>Скачанный архив не содержит исполняемого файла Wine.</translation>
     </message>
     <message>
-        <location filename="../src/core/RunnerInstaller.cpp" line="893"/>
+        <location filename="../src/core/RunnerInstaller.cpp" line="919"/>
         <source>The downloaded archive did not contain any files.</source>
         <translation>Загруженный архив не содержит файлов.</translation>
     </message>
     <message>
-        <location filename="../src/core/RunnerInstaller.cpp" line="908"/>
+        <location filename="../src/core/RunnerInstaller.cpp" line="934"/>
         <source>Could not replace the existing runner at %1.</source>
         <translation>Не удалось заменить существующий раннер по пути %1.</translation>
     </message>
     <message>
-        <location filename="../src/core/RunnerInstaller.cpp" line="916"/>
+        <location filename="../src/core/RunnerInstaller.cpp" line="942"/>
         <source>Could not move the extracted runner into %1.</source>
         <translation>Не удалось переместить распакованный раннер в %1.</translation>
     </message>
     <message>
-        <location filename="../src/core/RunnerInstaller.cpp" line="933"/>
+        <location filename="../src/core/RunnerInstaller.cpp" line="961"/>
         <source>The archive was extracted, but no Proton launcher was found in %1.</source>
         <translation>Архив распакован, но в %1 не найден лаунчер Proton.</translation>
     </message>
     <message>
-        <location filename="../src/core/RunnerInstaller.cpp" line="934"/>
+        <location filename="../src/core/RunnerInstaller.cpp" line="962"/>
         <source>The archive was extracted, but no Wine executable was found in %1.</source>
         <translation>Архив распакован, но исполняемый файл Wine не найден в %1.</translation>
     </message>
     <message>
-        <location filename="../src/core/RunnerInstaller.cpp" line="939"/>
+        <location filename="../src/core/RunnerInstaller.cpp" line="967"/>
         <source>Downloaded %1 %2 to %3.</source>
         <translation>Загружено %1 %2 в %3.</translation>
     </message>
     <message>
-        <location filename="../src/core/RunnerInstaller.cpp" line="953"/>
+        <location filename="../src/core/RunnerInstaller.cpp" line="981"/>
         <source>The package manager did not install Wine successfully.</source>
         <translation>Менеджеру пакетов не удалось установить Wine.</translation>
     </message>
     <message>
-        <location filename="../src/core/RunnerInstaller.cpp" line="955"/>
+        <location filename="../src/core/RunnerInstaller.cpp" line="983"/>
         <source>
 
 %1</source>
@@ -1008,7 +1014,7 @@
 %1</translation>
     </message>
     <message>
-        <location filename="../src/core/RunnerInstaller.cpp" line="957"/>
+        <location filename="../src/core/RunnerInstaller.cpp" line="985"/>
         <source>
 
 You can run this command manually:
@@ -1019,7 +1025,7 @@ You can run this command manually:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/core/RunnerInstaller.cpp" line="958"/>
+        <location filename="../src/core/RunnerInstaller.cpp" line="986"/>
         <source>
 
 Alternatively install the portable Wine build from this dialog.</source>
@@ -1028,22 +1034,22 @@ Alternatively install the portable Wine build from this dialog.</source>
 Либо установите портативную сборку Wine из этого диалога.</translation>
     </message>
     <message>
-        <location filename="../src/core/RunnerInstaller.cpp" line="964"/>
+        <location filename="../src/core/RunnerInstaller.cpp" line="992"/>
         <source>The package manager finished, but the wine command is still not available. Log out and back in, or use the portable Wine download below.</source>
         <translation>Пакетный менеджер завершил работу, но команда wine по-прежнему недоступна. Войдите в систему заново или используйте переносимую сборку Wine ниже.</translation>
     </message>
     <message>
-        <location filename="../src/core/RunnerInstaller.cpp" line="967"/>
+        <location filename="../src/core/RunnerInstaller.cpp" line="995"/>
         <source>Wine was installed successfully: %1</source>
         <translation>Wine успешно установлен: %1</translation>
     </message>
     <message>
-        <location filename="../src/core/RunnerInstaller.cpp" line="979"/>
+        <location filename="../src/core/RunnerInstaller.cpp" line="1007"/>
         <source>The package manager did not uninstall Wine successfully.</source>
         <translation>Пакетному менеджеру не удалось удалить Wine.</translation>
     </message>
     <message>
-        <location filename="../src/core/RunnerInstaller.cpp" line="980"/>
+        <location filename="../src/core/RunnerInstaller.cpp" line="1008"/>
         <source>The package manager did not uninstall Wine successfully:
 
 %1</source>
@@ -1052,12 +1058,12 @@ Alternatively install the portable Wine build from this dialog.</source>
 %1</translation>
     </message>
     <message>
-        <location filename="../src/core/RunnerInstaller.cpp" line="983"/>
+        <location filename="../src/core/RunnerInstaller.cpp" line="1011"/>
         <source>System Wine was uninstalled.</source>
         <translation>Системный Wine удалён.</translation>
     </message>
     <message>
-        <location filename="../src/core/RunnerInstaller.cpp" line="1042"/>
+        <location filename="../src/core/RunnerInstaller.cpp" line="1070"/>
         <source>The package manager is still running. Wait for it to finish before closing this dialog.</source>
         <translation>Менеджер пакетов всё ещё работает. Дождитесь его завершения, прежде чем закрывать это окно.</translation>
     </message>
@@ -1323,27 +1329,27 @@ Alternatively install the portable Wine build from this dialog.</source>
         <translation>Обнаружен OnlineFix</translation>
     </message>
     <message>
-        <location filename="../src/core/SteamPrecondition.cpp" line="289"/>
+        <location filename="../src/core/SteamPrecondition.cpp" line="302"/>
         <source>Steam is required for an OnlineFix launch, but the steam command was not found on PATH. Disable the Steam precondition in Settings if you do not need the Steam client.</source>
         <translation>Для запуска с OnlineFix требуется Steam, но команда steam не найдена в PATH. Отключите проверку Steam в настройках, если клиент Steam вам не нужен.</translation>
     </message>
     <message>
-        <location filename="../src/core/SteamPrecondition.cpp" line="314"/>
+        <location filename="../src/core/SteamPrecondition.cpp" line="327"/>
         <source>Starting Steam and waiting for the client to become ready…</source>
         <translation>Запуск Steam и ожидание готовности клиента...</translation>
     </message>
     <message>
-        <location filename="../src/core/SteamPrecondition.cpp" line="317"/>
+        <location filename="../src/core/SteamPrecondition.cpp" line="330"/>
         <source>Steam could not be started. Start Steam manually and try again.</source>
         <translation>Не удалось запустить Steam. Запустите Steam вручную и повторите попытку.</translation>
     </message>
     <message>
-        <location filename="../src/core/SteamPrecondition.cpp" line="339"/>
+        <location filename="../src/core/SteamPrecondition.cpp" line="352"/>
         <source>Steam did not finish starting within seven minutes. Start Steam manually, verify that you are signed in, and try again.</source>
         <translation>Steam не завершил запуск за семь минут. Запустите Steam вручную, убедитесь, что вы вошли в аккаунт, и повторите попытку.</translation>
     </message>
     <message>
-        <location filename="../src/core/SteamPrecondition.cpp" line="342"/>
+        <location filename="../src/core/SteamPrecondition.cpp" line="355"/>
         <source>Waiting for Steam… (%1/420)</source>
         <translation>Ожидание Steam... (%1/420)</translation>
     </message>
@@ -1418,57 +1424,62 @@ Alternatively install the portable Wine build from this dialog.</source>
         <translation>Не удалось связаться с Thunderstore. Проверьте подключение к интернету.</translation>
     </message>
     <message>
-        <location filename="../src/core/Thunderstore.cpp" line="387"/>
+        <location filename="../src/core/Thunderstore.cpp" line="389"/>
         <source>%1 %2 is not published here; Vanta installed %3 instead.</source>
         <translation>%1 %2 здесь не опубликован; вместо него Vanta установила %3.</translation>
     </message>
     <message>
-        <location filename="../src/core/Thunderstore.cpp" line="414"/>
+        <location filename="../src/core/Thunderstore.cpp" line="416"/>
         <source>Enter a Thunderstore community slug first.</source>
         <translation>Сначала введите слаг сообщества Thunderstore.</translation>
     </message>
     <message>
-        <location filename="../src/core/Thunderstore.cpp" line="423"/>
+        <location filename="../src/core/Thunderstore.cpp" line="425"/>
         <source>The Thunderstore package address is incomplete.</source>
         <translation>Адрес пакета Thunderstore неполный.</translation>
     </message>
     <message>
-        <location filename="../src/core/Thunderstore.cpp" line="435"/>
+        <location filename="../src/core/Thunderstore.cpp" line="437"/>
         <source>The package has no download address.</source>
         <translation>У пакета нет адреса загрузки.</translation>
     </message>
     <message>
-        <location filename="../src/core/Thunderstore.cpp" line="441"/>
+        <location filename="../src/core/Thunderstore.cpp" line="443"/>
         <source>The package download address is not an https URL.</source>
         <translation>Адрес загрузки пакета не является URL-адресом https.</translation>
     </message>
     <message>
-        <location filename="../src/core/Thunderstore.cpp" line="515"/>
+        <location filename="../src/core/Thunderstore.cpp" line="509"/>
+        <source>Thunderstore stopped responding. Try again in a moment.</source>
+        <translation>Thunderstore перестал отвечать. Попробуйте снова чуть позже.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/Thunderstore.cpp" line="522"/>
         <source>Thunderstore returned a package list that could not be read.</source>
         <translation>Thunderstore вернул список пакетов, который не удалось прочитать.</translation>
     </message>
     <message>
-        <location filename="../src/core/Thunderstore.cpp" line="521"/>
+        <location filename="../src/core/Thunderstore.cpp" line="528"/>
         <source>Thunderstore did not return a package list: %1</source>
         <translation>Thunderstore не вернул список пакетов: %1</translation>
     </message>
     <message>
-        <location filename="../src/core/Thunderstore.cpp" line="527"/>
+        <location filename="../src/core/Thunderstore.cpp" line="534"/>
         <source>Thunderstore returned an unexpected package list.</source>
         <translation>Thunderstore вернул неожиданный список пакетов.</translation>
     </message>
     <message>
-        <location filename="../src/core/Thunderstore.cpp" line="548"/>
+        <location filename="../src/core/Thunderstore.cpp" line="555"/>
         <source>Thunderstore returned a package that could not be read.</source>
         <translation>Thunderstore вернул пакет, который не удалось прочитать.</translation>
     </message>
     <message>
-        <location filename="../src/core/Thunderstore.cpp" line="553"/>
+        <location filename="../src/core/Thunderstore.cpp" line="560"/>
         <source>Thunderstore returned an incomplete package.</source>
         <translation>Thunderstore вернул неполный пакет.</translation>
     </message>
     <message>
-        <location filename="../src/core/Thunderstore.cpp" line="562"/>
+        <location filename="../src/core/Thunderstore.cpp" line="569"/>
         <source>The downloaded package is empty.</source>
         <translation>Скачанный пакет пуст.</translation>
     </message>
@@ -1580,7 +1591,7 @@ Alternatively install the portable Wine build from this dialog.</source>
     <message>
         <location filename="../src/core/Types.cpp" line="220"/>
         <location filename="../src/core/Types.cpp" line="224"/>
-        <location filename="../src/ui/AddEditDialog.cpp" line="224"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="225"/>
         <source>Name</source>
         <translation>Название</translation>
     </message>
@@ -1691,7 +1702,7 @@ Alternatively install the portable Wine build from this dialog.</source>
     </message>
     <message>
         <location filename="../src/ui/AboutDialog.cpp" line="17"/>
-        <location filename="../src/ui/MainWindow.cpp" line="746"/>
+        <location filename="../src/ui/MainWindow.cpp" line="820"/>
         <source>About Vanta</source>
         <translation>О Vanta</translation>
     </message>
@@ -1743,7 +1754,7 @@ Alternatively install the portable Wine build from this dialog.</source>
     <message>
         <location filename="../src/ui/AboutDialog.cpp" line="127"/>
         <location filename="../src/ui/Common.cpp" line="198"/>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="365"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="364"/>
         <location filename="../src/ui/LaunchProgressDialog.cpp" line="90"/>
         <location filename="../src/ui/LogsDialog.cpp" line="111"/>
         <location filename="../src/ui/ModManagerDialog.cpp" line="218"/>
@@ -1753,275 +1764,280 @@ Alternatively install the portable Wine build from this dialog.</source>
         <translation>Закрыть</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="86"/>
-        <location filename="../src/ui/AddEditDialog.cpp" line="119"/>
-        <location filename="../src/ui/LibraryView.cpp" line="72"/>
-        <location filename="../src/ui/LibraryView.cpp" line="172"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="87"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="120"/>
+        <location filename="../src/ui/LibraryView.cpp" line="157"/>
+        <location filename="../src/ui/MainWindow.cpp" line="332"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1532"/>
         <source>Add game</source>
         <translation>Добавить игру</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="86"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="87"/>
         <source>Edit game</source>
         <translation>Изменить игру</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="114"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="115"/>
         <location filename="../src/ui/CoverPickerDialog.cpp" line="126"/>
         <location filename="../src/ui/LaunchProgressDialog.cpp" line="79"/>
-        <location filename="../src/ui/LibraryImportDialog.cpp" line="80"/>
+        <location filename="../src/ui/LibraryImportDialog.cpp" line="81"/>
         <location filename="../src/ui/OnlineFixDialog.cpp" line="262"/>
         <location filename="../src/ui/OnlineFixDialog.cpp" line="329"/>
         <location filename="../src/ui/RunnerInstallDialog.cpp" line="347"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="456"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="499"/>
         <location filename="../src/ui/SteamPromptDialog.cpp" line="79"/>
         <location filename="../src/ui/ThunderstoreDialog.cpp" line="315"/>
         <source>Cancel</source>
         <translation>Отмена</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="119"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="120"/>
         <source>Save changes</source>
         <translation>Сохранить изменения</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="137"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="138"/>
         <source>Matched “%1” (%2% similar). Loading the available artwork…</source>
         <translation>Совпадение: «%1» (сходство %2%). Загрузка доступных обложек...</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="160"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="161"/>
         <source>No artwork was selected.</source>
         <translation>Обложка не выбрана.</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="172"/>
-        <location filename="../src/ui/MainWindow.cpp" line="131"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="173"/>
+        <location filename="../src/ui/MainWindow.cpp" line="139"/>
         <source>Downloading the selected artwork…</source>
         <translation>Загрузка выбранной обложки...</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="183"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="184"/>
         <source>Cover saved to %1</source>
         <translation>Обложка сохранена в %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="223"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="224"/>
         <source>Game title</source>
         <translation>Название игры</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="240"/>
-        <location filename="../src/ui/LibraryImportDialog.cpp" line="49"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="241"/>
+        <location filename="../src/ui/LibraryImportDialog.cpp" line="50"/>
         <source>Source</source>
         <translation>Источник</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="245"/>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="204"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="246"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="203"/>
         <source>Executable</source>
         <translation>Исполняемый файл</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="247"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="248"/>
         <source>Path to the game executable</source>
         <translation>Путь к исполняемому файлу игры</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="248"/>
-        <location filename="../src/ui/AddEditDialog.cpp" line="258"/>
-        <location filename="../src/ui/AddEditDialog.cpp" line="280"/>
-        <location filename="../src/ui/AddEditDialog.cpp" line="335"/>
-        <location filename="../src/ui/AddEditDialog.cpp" line="347"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="254"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="249"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="259"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="281"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="336"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="348"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="255"/>
         <source>Browse…</source>
         <translation>Обзор...</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="252"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="253"/>
         <source>Optional arguments passed after the executable</source>
         <translation>Необязательные аргументы, передаваемые после исполняемого файла</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="253"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="254"/>
         <source>Game arguments</source>
         <translation>Аргументы игры</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="256"/>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="206"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="257"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="205"/>
         <source>Working folder</source>
         <translation>Рабочая папка</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="258"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="259"/>
         <source>Defaults to the executable&apos;s folder</source>
         <translation>По умолчанию — папка исполняемого файла</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="270"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="271"/>
         <source>Optional PNG, JPEG, WebP or SVG cover</source>
         <translation>Необязательная обложка в формате PNG, JPEG, WebP или SVG</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="272"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="273"/>
         <source>Find cover art…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="275"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="276"/>
         <source>Look for cover art on Steam and SteamGridDB, then choose which artwork to use</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="286"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="287"/>
         <source>Cover image</source>
         <translation>Обложка</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="294"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="295"/>
         <source>Mark this game as a favorite</source>
         <translation>Отметить эту игру как избранное</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="298"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="299"/>
         <source>Vanta never downloads games. Point it at a folder or executable you already own or manage.</source>
         <translation>Vanta никогда не загружает игры. Укажите папку или исполняемый файл, которыми вы уже владеете или управляете.</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="300"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="301"/>
         <source>General</source>
         <translation>Общие</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="314"/>
-        <location filename="../src/ui/AddEditDialog.cpp" line="380"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="315"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="381"/>
         <location filename="../src/ui/GameListView.cpp" line="61"/>
-        <location filename="../src/ui/LibraryImportDialog.cpp" line="50"/>
+        <location filename="../src/ui/LibraryImportDialog.cpp" line="51"/>
         <source>Runner</source>
         <translation>Раннер</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="319"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="320"/>
         <location filename="../src/ui/GameListView.cpp" line="61"/>
         <source>Platform</source>
         <translation>Платформа</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="323"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="324"/>
         <source>Pick one of the Wine or Proton builds Vanta found on this system, or choose a custom path.</source>
         <translation>Выберите одну из сборок Wine или Proton, найденных Vanta в этой системе, или укажите свой путь.</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="325"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="326"/>
         <source>Build</source>
         <translation>Сборка</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="340"/>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="208"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="341"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="207"/>
         <source>Runner path</source>
         <translation>Путь к раннеру</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="344"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="345"/>
         <source>Prefix folder</source>
         <translation>Папка префикса</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="346"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="347"/>
         <source>Optional; defaults to a Vanta Prefix folder beside the game</source>
         <translation>Необязательно; по умолчанию — папка Vanta Prefix рядом с игрой</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="355"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="356"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="342"/>
         <source>Use WineD3D instead of DXVK (Proton)</source>
         <translation>Использовать WineD3D вместо DXVK (Proton)</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="356"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="357"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="340"/>
         <source>Enable Proton native Wayland</source>
         <translation>Включить нативный Wayland в Proton</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="357"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="358"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="336"/>
         <source>Enable Steam overlay environment</source>
         <translation>Включить окружение оверлея Steam</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="358"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="359"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="338"/>
         <source>Wrap Proton with SteamLinuxRuntime</source>
         <translation>Обернуть Proton в SteamLinuxRuntime</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="359"/>
-        <location filename="../src/ui/AddEditDialog.cpp" line="709"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="360"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="710"/>
         <source>BepInEx compatibility (winhttp=n,b when detected)</source>
         <translation>Совместимость с BepInEx (winhttp=n,b при обнаружении)</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="365"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="366"/>
         <source>Options</source>
         <translation>Параметры</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="369"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="370"/>
         <source>DLL overrides</source>
         <translation>Переопределения DLL</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="371"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="372"/>
         <source>Stored overrides are appended after Vanta&apos;s forced DXVK chain. OnlineFix modules are added only for the launch and are never written here.</source>
         <translation>Сохранённые переопределения добавляются после принудительной цепочки DXVK от Vanta. Модули OnlineFix добавляются только на время запуска и никогда не записываются сюда.</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="375"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="376"/>
         <source>Optional wrapper, for example: gamescope -W 1920 -H 1080 --</source>
         <translation>Необязательная обёртка, например: gamescope -W 1920 -H 1080 --</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="376"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="377"/>
         <source>Wrapper arguments</source>
         <translation>Аргументы обёртки</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="390"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="391"/>
         <source>Use the default (%1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="390"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="391"/>
         <source>on</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="390"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="391"/>
         <source>off</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="392"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="393"/>
         <source>Always on</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="393"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="394"/>
         <source>Always off</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="416"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="417"/>
         <source>Runs the Proton build through umu-launcher so the game&apos;s protonfixes apply outside Steam.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="418"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="419"/>
         <source>umu-launcher</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="420"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="348"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="421"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="391"/>
         <location filename="../src/ui/UmuInstallDialog.cpp" line="15"/>
         <location filename="../src/ui/UmuInstallDialog.cpp" line="95"/>
         <location filename="../src/ui/UmuInstallDialog.cpp" line="121"/>
@@ -2029,455 +2045,487 @@ Alternatively install the portable Wine build from this dialog.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="438"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="439"/>
         <source>GameMode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="442"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="443"/>
         <source>MangoHud</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="446"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="447"/>
         <source>gamescope</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="453"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="336"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="454"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="379"/>
         <source>gamescope arguments</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="456"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="457"/>
         <source>These wrappers run on the host, outside the game&apos;s runner. A program that is not installed is reported in the launch log and the game starts without it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="460"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="461"/>
         <source>umu-launcher replaces Vanta&apos;s Proton command. It needs a Proton build that ships a toolmanifest.vdf file, which every modern GE-Proton and Proton build does.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="464"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="383"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="465"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="426"/>
         <source>Tools</source>
-        <translation type="unfinished"></translation>
+        <translation>Инструменты</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="485"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="486"/>
         <source>%1: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="490"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="491"/>
         <source>gamemoderun was not found on PATH. Install GameMode to use it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="493"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="494"/>
         <source>mangohud was not found on PATH. Install MangoHud to use it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="496"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="497"/>
         <source>gamescope was not found on PATH. Install it to use it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="501"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="502"/>
         <source>umu-run was not found. Install it here, or leave umu off for this game.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="502"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="503"/>
         <source>umu-launcher needs the Proton runner, and this game runs %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="508"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="634"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="509"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="698"/>
         <source>umu-run: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="509"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="635"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="510"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="699"/>
         <source>%1 at %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="511"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="637"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="512"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="701"/>
         <source>(installed by Vanta)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="514"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="515"/>
         <source>It is not used while this game runs %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="535"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="536"/>
         <source>Mode</source>
         <translation>Режим</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="537"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="538"/>
         <source>Auto applies the launch configuration only when OnlineFix signatures are detected. Force applies app IDs and the override chain for Wine or Proton even when no files are found. Disabled never applies it.</source>
         <translation>Авто применяет конфигурацию запуска только при обнаружении сигнатур OnlineFix. Принудительно применяет идентификаторы приложений и цепочку переопределений для Wine или Proton, даже если файлы не найдены. Отключено никогда не применяет её.</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="552"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="553"/>
         <source>Detect now</source>
         <translation>Определить сейчас</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="560"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="561"/>
         <source>Detection</source>
         <translation>Обнаружение</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="563"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="564"/>
         <source>Optional; read from the fix configuration</source>
         <translation>Необязательно; берётся из конфигурации фикса</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="564"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="565"/>
         <source>Real app ID</source>
         <translation>Настоящий ID приложения</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="566"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="567"/>
         <source>Optional; used for the Steam overlay game ID</source>
         <translation>Необязательно; используется для ID игры в оверлее Steam</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="567"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="568"/>
         <source>Fake app ID</source>
         <translation>Поддельный App ID</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="570"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="571"/>
         <source>Detected automatically when a SteamFix library is present</source>
         <translation>Определяется автоматически при наличии библиотеки SteamFix</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="571"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="572"/>
         <location filename="../src/ui/OnlineFixDialog.cpp" line="204"/>
         <source>Fix folder</source>
         <translation>Папка фикса</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="573"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="574"/>
         <source>Detected automatically beside a Photon Launcher.exe</source>
         <translation>Определяется автоматически рядом с Photon Launcher.exe</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="574"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="575"/>
         <source>Photon folder</source>
         <translation>Папка Photon</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="577"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="578"/>
         <source>OnlineFix configuration is launch-only. Vanta backs up OnlineFix INI files before editing them and never claims that detected files make a copy functional. A Steam precondition can be required in Settings.</source>
         <translation>Настройка OnlineFix действует только на время запуска. Vanta создаёт резервные копии INI-файлов OnlineFix перед их изменением и никогда не утверждает, что обнаруженные файлы делают копию рабочей. В настройках можно включить требование предварительной проверки Steam.</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="590"/>
-        <location filename="../src/ui/AddEditDialog.cpp" line="594"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="591"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="595"/>
         <source>Environment</source>
         <translation>Окружение</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="592"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="593"/>
         <source>One KEY=VALUE pair per line. Blank lines and lines starting with # are ignored. These values are inherited by the runner and the game.</source>
         <translation>По одной паре KEY=VALUE в строке. Пустые строки и строки, начинающиеся с #, игнорируются. Эти значения наследуются раннером и игрой.</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="675"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="676"/>
         <source>Not used for native launches</source>
         <translation>Не используется при нативных запусках</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="676"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="677"/>
         <source>The executable is started directly on Linux. Windows .exe files need Wine or Proton.</source>
         <translation>Исполняемый файл запускается напрямую в Linux. Для файлов .exe Windows нужен Wine или Proton.</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="679"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="680"/>
         <source>Wine executable; leave blank for system wine</source>
         <translation>Исполняемый файл Wine; оставьте пустым для системного wine</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="680"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="681"/>
         <source>Optional; the default prefix is &lt;game folder&gt;/Vanta Prefix/pfx</source>
         <translation>Необязательно; префикс по умолчанию — &lt;game folder&gt;/Vanta Prefix/pfx</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="681"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="682"/>
         <source>Wine receives WINEPREFIX pointing at the prefix&apos;s pfx folder and a forced DXVK override chain.</source>
         <translation>Wine получает WINEPREFIX, указывающий на папку pfx префикса, и принудительную цепочку переопределений DXVK.</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="684"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="685"/>
         <source>Proton folder or its proton script</source>
         <translation>Папка Proton или её скрипт proton</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="685"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="686"/>
         <source>Optional; the default is &lt;game folder&gt;/Vanta Prefix</source>
         <translation>Необязательно; по умолчанию &lt;game folder&gt;/Vanta Prefix</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="686"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="687"/>
         <source>Proton runs with the prefix folder as STEAM_COMPAT_DATA_PATH. Its pfx subfolder is used for teardown.</source>
         <translation>Proton использует папку префикса как STEAM_COMPAT_DATA_PATH. Её подпапка pfx используется при удалении.</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="689"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="690"/>
         <source>Flatpak application ID, for example com.example.Game</source>
         <translation>Идентификатор приложения Flatpak, например com.example.Game</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="690"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="691"/>
         <source>Vanta runs the game with flatpak run &lt;application ID&gt;. Game arguments are appended.</source>
         <translation>Vanta запускает игру командой flatpak run &lt;application ID&gt;. Аргументы игры добавляются в конец.</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="693"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="694"/>
         <source>Launcher executable and optional arguments, for example: mangohud</source>
         <translation>Исполняемый файл лаунчера и необязательные аргументы, например: mangohud</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="694"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="695"/>
         <source>The custom command is executed with the optional executable and game arguments appended.</source>
         <translation>Пользовательская команда выполняется с добавлением необязательного исполняемого файла и аргументов игры.</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="703"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="704"/>
         <source>BepInEx compatibility (doorstop launcher when detected)</source>
         <translation>Совместимость с BepInEx (лаунчер doorstop при обнаружении)</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="704"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="705"/>
         <source>A native Linux game loads BepInEx through the run_bepinex.sh doorstop launcher. Vanta uses that script when it is present next to the game.</source>
         <translation>Нативная игра для Linux загружает BepInEx через doorstop-лаунчер run_bepinex.sh. Vanta использует этот скрипт, если он находится рядом с игрой.</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="710"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="711"/>
         <source>Adds the winhttp=n,b DLL override for the launch when BepInEx files are detected.</source>
         <translation>Добавляет переопределение DLL winhttp=n,b при запуске, если обнаружены файлы BepInEx.</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="714"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="715"/>
         <source>BepInEx compatibility (not available for this runner)</source>
         <translation>Совместимость с BepInEx (недоступна для этого раннера)</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="715"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="716"/>
         <source>BepInEx can only be loaded for Native, Wine and Proton launches.</source>
         <translation>BepInEx можно загружать только для запусков Native, Wine и Proton.</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="732"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="733"/>
         <source>Detection is based on filenames and INI values. It does not prove online functionality.</source>
         <translation>Обнаружение основано на именах файлов и значениях INI. Оно не доказывает наличие работающего сетевого режима.</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="735"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="736"/>
         <source>No OnlineFix signatures detected</source>
         <translation>Сигнатуры OnlineFix не обнаружены</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="737"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="738"/>
         <source>Choose the game executable to inspect its folder.</source>
         <translation>Выберите исполняемый файл игры, чтобы посмотреть её папку.</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="738"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="739"/>
         <source>Inspection looked at the executable folder. OnlineFix files are never fabricated or downloaded.</source>
         <translation>Проверка охватила папку исполняемого файла. Файлы OnlineFix не создаются и не скачиваются.</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="742"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="743"/>
         <source>OnlineFix detected: %1</source>
         <translation>Обнаружен OnlineFix: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="744"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="745"/>
         <source>%1 matching file(s), %2 override module(s).</source>
         <translation>%1 подходящих файлов, %2 модулей переопределения.</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="747"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="748"/>
         <source>Real app ID: %1</source>
         <translation>Настоящий App ID: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="749"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="750"/>
         <source>Fake app ID: %1</source>
         <translation>Поддельный идентификатор приложения: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="751"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="752"/>
         <source>SteamFix folder: %1</source>
         <translation>Папка SteamFix: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="753"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="754"/>
         <source>Photon launcher folder: %1</source>
         <translation>Папка лаунчера Photon: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="783"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="784"/>
         <source>System Wine (chosen at launch)</source>
         <translation>Системный Wine (выбирается при запуске)</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="795"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="796"/>
         <source>Custom path…</source>
         <translation>Другой путь...</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="798"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="799"/>
         <source>Custom path… (no builds were detected)</source>
         <translation>Другой путь... (сборки не обнаружены)</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="837"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="838"/>
         <source>Choose game executable</source>
         <translation>Выберите исполняемый файл игры</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="884"/>
-        <source>Windows executable detected — Proton selected. Change the runner in the Runner tab if needed.</source>
-        <translation>Обнаружен исполняемый файл Windows — выбран Proton. При необходимости измените раннер на вкладке «Раннер».</translation>
+        <location filename="../src/ui/AddEditDialog.cpp" line="839"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1185"/>
+        <source>Windows executables (*.exe);;All files (*)</source>
+        <translation>Исполняемые файлы Windows (*.exe);;Все файлы (*)</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="894"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="898"/>
+        <source>Windows executable detected — runner: %1. Change it in the Runner tab if needed.</source>
+        <translation>Обнаружен исполняемый файл Windows — раннер: %1. При необходимости измените его на вкладке «Раннер».</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AddEditDialog.cpp" line="909"/>
         <source>Native Linux executable detected — Native selected.</source>
         <translation>Обнаружен исполняемый файл Linux — выбран вариант Native.</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="905"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="920"/>
         <source>Choose working folder</source>
         <translation>Выберите рабочую папку</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="915"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="930"/>
         <source>Choose cover image</source>
         <translation>Выбрать изображение обложки</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="927"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="942"/>
         <source>Give the game a name first so SteamGridDB can be searched.</source>
         <translation>Сначала задайте имя игры, чтобы можно было выполнить поиск в SteamGridDB.</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="941"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1116"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="956"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1297"/>
         <source>Looking for cover art for “%1”…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="958"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="973"/>
         <source>Choose Proton folder</source>
         <translation>Выбрать папку Proton</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="964"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="979"/>
         <source>Choose runner executable</source>
         <translation>Выберите исполняемый файл раннера</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="973"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="988"/>
         <source>Choose prefix folder</source>
         <translation>Выбрать папку префикса</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="991"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="1006"/>
         <source>Give the game a name.</source>
         <translation>Укажите название игры.</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="1002"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="1017"/>
         <source>Choose the game executable.</source>
         <translation>Выберите исполняемый файл игры.</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="1009"/>
+        <location filename="../src/core/QuickAdd.cpp" line="156"/>
+        <source>The default Wine build is missing (%1), so the system Wine is used.</source>
+        <translation>Сборка Wine по умолчанию не найдена (%1), поэтому используется системный Wine.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/QuickAdd.cpp" line="162"/>
+        <source>Wine was not found. Install it with Download runners in the main menu, or choose Proton in Settings → Adding games.</source>
+        <translation>Wine не найден. Установите его через «Скачать раннеры» в главном меню или выберите Proton в «Настройки → Добавление игр».</translation>
+    </message>
+    <message>
+        <location filename="../src/core/QuickAdd.cpp" line="179"/>
+        <source>No Proton build was found. Install one with Download runners in the main menu, or choose Wine in Settings → Adding games.</source>
+        <translation>Сборка Proton не найдена. Установите её через «Скачать раннеры» в главном меню или выберите Wine в «Настройки → Добавление игр».</translation>
+    </message>
+    <message>
+        <location filename="../src/core/QuickAdd.cpp" line="184"/>
+        <source>The default Proton build is missing (%1), so %2 is used.</source>
+        <translation>Сборка Proton по умолчанию не найдена (%1), поэтому используется %2.</translation>
+    </message>
+    <message>
+        <location filename="../src/core/QuickAdd.cpp" line="225"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="1024"/>
         <source>The executable does not exist: %1</source>
         <translation>Исполняемый файл не существует: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="1026"/>
+        <location filename="../src/core/QuickAdd.cpp" line="240"/>
+        <source>%1 is neither a Windows .exe nor marked as executable.</source>
+        <translation>%1 не является файлом .exe для Windows и не помечен как исполняемый.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/AddEditDialog.cpp" line="1041"/>
         <source>A Windows .exe cannot run through the Native runner. Choose Wine or Proton in the Runner tab.</source>
         <translation>Файл .exe для Windows не может запускаться через нативный раннер. Выберите Wine или Proton на вкладке «Раннер».</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="1030"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="1045"/>
         <source>The native executable is not marked executable.</source>
         <translation>У нативного исполняемого файла нет прав на выполнение.</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="1038"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="1053"/>
         <source>The working folder does not exist: %1</source>
         <translation>Рабочая папка не существует: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="1045"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="1060"/>
         <source>The cover image does not exist: %1</source>
         <translation>Изображение обложки не существует: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="1053"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="1068"/>
         <source>The Wine executable does not exist: %1</source>
         <translation>Исполняемый файл Wine не существует: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="1059"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="1074"/>
         <source>Choose a Proton folder or proton script.</source>
         <translation>Выберите папку Proton или скрипт proton.</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="1063"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="1078"/>
         <source>Enter the Flatpak application ID, for example com.example.Game.</source>
         <translation>Введите идентификатор приложения Flatpak, например com.example.Game.</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="1068"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="1083"/>
         <source>Enter a custom launcher command.</source>
         <translation>Введите команду пользовательского лаунчера.</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="1074"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="1089"/>
         <source>The custom launcher does not exist: %1</source>
         <translation>Пользовательский лаунчер не существует: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="1078"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="1093"/>
         <source>The custom launcher was not found on PATH: %1</source>
         <translation>Свой лаунчер не найден в PATH: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="1085"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="1100"/>
         <source>The prefix path is not a folder: %1</source>
         <translation>Путь к префиксу не является папкой: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="1100"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="1115"/>
         <source>The real app ID must contain digits only.</source>
         <translation>Настоящий ID приложения должен содержать только цифры.</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="1104"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="1119"/>
         <source>The fake app ID must contain digits only.</source>
         <translation>Поддельный app ID должен содержать только цифры.</translation>
     </message>
     <message>
-        <location filename="../src/ui/AddEditDialog.cpp" line="1116"/>
+        <location filename="../src/ui/AddEditDialog.cpp" line="1131"/>
         <source>%1 is controlled by Vanta and cannot be stored per game. Set it through the Runner options instead.</source>
         <translation>%1 управляется Vanta и не может храниться для каждой игры отдельно. Задайте его в параметрах раннеров.</translation>
     </message>
@@ -2539,13 +2587,13 @@ Alternatively install the portable Wine build from this dialog.</source>
     </message>
     <message>
         <location filename="../src/core/Types.cpp" line="142"/>
-        <location filename="../src/ui/GameCard.cpp" line="352"/>
+        <location filename="../src/ui/GameCard.cpp" line="259"/>
         <source>Missing</source>
         <translation>Отсутствует</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameCard.cpp" line="389"/>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="130"/>
+        <location filename="../src/ui/GameCard.cpp" line="294"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="129"/>
         <source>Running</source>
         <translation>Запущено</translation>
     </message>
@@ -2555,241 +2603,241 @@ Alternatively install the portable Wine build from this dialog.</source>
         <translation>Сведения об игре</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="116"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="115"/>
         <source>Untitled game</source>
         <translation>Игра без названия</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="128"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="127"/>
         <source>Favorite</source>
         <translation>Избранное</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="134"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="133"/>
         <source>Playtime: %1    ·    Last played: %2    ·    Added: %3</source>
         <translation>Время в игре: %1    ·    Последний запуск: %2    ·    Добавлена: %3</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="145"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1480"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="144"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1664"/>
         <source>Play</source>
         <translation>Играть</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="155"/>
-        <location filename="../src/ui/GameSelectionBar.cpp" line="322"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1480"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="154"/>
+        <location filename="../src/ui/GameSelectionBar.cpp" line="321"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1664"/>
         <source>Stop</source>
         <translation>Остановить</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="162"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="161"/>
         <source>Edit</source>
         <translation>Изменить</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="168"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1497"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="167"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1681"/>
         <source>OnlineFix…</source>
         <translation>OnlineFix...</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="174"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1500"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="173"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1684"/>
         <source>Mods…</source>
         <translation>Моды...</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="181"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="180"/>
         <source>Scan</source>
         <translation>Сканировать</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="199"/>
-        <location filename="../src/ui/MainWindow.cpp" line="779"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="198"/>
+        <location filename="../src/ui/MainWindow.cpp" line="853"/>
         <source>Installation</source>
         <translation>Установка</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="205"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="204"/>
         <source>Game folder</source>
         <translation>Папка игры</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="209"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="208"/>
         <source>Prefix</source>
         <translation>Префикс</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="212"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="211"/>
         <source>Arguments</source>
         <translation>Аргументы</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="222"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="221"/>
         <source>Compatibility scan</source>
         <translation>Проверка совместимости</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="237"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="236"/>
         <source>Selected executable: %1 (%2)</source>
         <translation>Выбранный исполняемый файл: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="239"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="238"/>
         <source>unknown architecture</source>
         <translation>неизвестная архитектура</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="247"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="246"/>
         <source>Component</source>
         <translation>Компонент</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="247"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="246"/>
         <source>Category</source>
         <translation>Категория</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="248"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="247"/>
         <source>Architecture</source>
         <translation>Архитектура</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="271"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="270"/>
         <source>Showing %1 of %2 detected components.</source>
         <translation>Показано %1 из %2 обнаруженных компонентов.</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="276"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="275"/>
         <source>Warnings: %1</source>
         <translation>Предупреждения: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="280"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="279"/>
         <source>Missing paths: %1</source>
         <translation>Отсутствующие пути: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="285"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="284"/>
         <source>Last scanned: %1</source>
         <translation>Последнее сканирование: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="289"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="288"/>
         <source>Detection is informational only. Vanta does not execute detected components by itself and cannot confirm that a game or a fix will work.</source>
         <translation>Обнаружение носит информационный характер. Vanta не запускает обнаруженные компоненты сама и не может подтвердить, что игра или исправление будут работать.</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="307"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="306"/>
         <source>OnlineFix files</source>
         <translation>Файлы OnlineFix</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="312"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="311"/>
         <source>Detected: %1. Detection never means the fix is functional. Vanta only writes OnlineFix configuration files after creating backups, and applies DLL overrides to the launch environment without storing them.</source>
         <translation>Обнаружено: %1. Обнаружение не означает, что исправление работает. Vanta записывает файлы конфигурации OnlineFix только после создания резервных копий и применяет переопределения DLL к окружению запуска, не сохраняя их.</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="319"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="318"/>
         <source>%1 signature file(s) detected.</source>
         <translation>Обнаружено файлов-сигнатур: %1.</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="325"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="324"/>
         <source>OnlineFix is disabled for this game, so a launch does not apply this configuration.</source>
         <translation>Для этой игры OnlineFix отключён, поэтому при запуске эта конфигурация не применяется.</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="329"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="328"/>
         <source>Use the OnlineFix dialog to review detection, available launch overrides, and per-game policy.</source>
         <translation>Откройте окно OnlineFix, чтобы просмотреть результаты обнаружения, доступные переопределения запуска и политику для отдельной игры.</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="347"/>
-        <location filename="../src/ui/MainWindow.cpp" line="732"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1503"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="346"/>
+        <location filename="../src/ui/MainWindow.cpp" line="806"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1687"/>
         <source>Logs…</source>
         <translation>Журналы...</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="353"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="352"/>
         <location filename="../src/ui/LogsDialog.cpp" line="98"/>
         <location filename="../src/ui/ModManagerDialog.cpp" line="205"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="410"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="453"/>
         <source>Open folder</source>
         <translation>Открыть папку</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="358"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="357"/>
         <source>Open prefix</source>
         <translation>Открыть префикс</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="376"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="375"/>
         <source>This game has not been scanned yet. Run a scan to inspect executables, components, prefixes, and OnlineFix signatures. Scanning is read-only.</source>
         <translation>Эта игра ещё не сканировалась. Запустите сканирование, чтобы проверить исполняемые файлы, компоненты, префиксы и сигнатуры OnlineFix. Сканирование выполняется только для чтения.</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="380"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="379"/>
         <source>No scan has been recorded for this game.</source>
         <translation>Для этой игры не записано ни одного сканирования.</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="382"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="381"/>
         <source>A scan is currently running. Results appear when it finishes.</source>
         <translation>Сейчас выполняется сканирование. Результаты появятся по его завершении.</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="384"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="383"/>
         <source>No known compatibility components were detected. This is not an error: many games are self-contained or ship files Vanta does not recognize.</source>
         <translation>Известные компоненты совместимости не обнаружены. Это не ошибка: многие игры самодостаточны или содержат файлы, которые Vanta не распознаёт.</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="387"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="386"/>
         <source>%1 compatibility component(s) were detected. Use the game&apos;s runner settings to choose how they should be used; Vanta does not enable them automatically.</source>
         <translation>Обнаружено %1 компонентов совместимости. Выберите в настройках раннера игры, как их использовать; Vanta не включает их автоматически.</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="391"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="390"/>
         <source>The installation appears incomplete. Verify the game files and try scanning again.</source>
         <translation>Установка выглядит неполной. Проверьте файлы игры и попробуйте просканировать снова.</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="393"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="392"/>
         <source>The selected executable has an architecture that may not work with the configured runner. Check the executable and runner combination.</source>
         <translation>Архитектура выбранного исполняемого файла может не подойти настроенному раннеру. Проверьте сочетание исполняемого файла и раннера.</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="396"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="395"/>
         <source>Some expected files are missing. Verify that the game folder contains a complete installation.</source>
         <translation>Некоторые ожидаемые файлы отсутствуют. Убедитесь, что в папке игры есть полная установка.</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="399"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="398"/>
         <source>The scan did not complete successfully: %1</source>
         <translation>Сканирование не завершилось успешно: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="400"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="399"/>
         <source>unknown error</source>
         <translation>неизвестная ошибка</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameDetailsDialog.cpp" line="402"/>
+        <location filename="../src/ui/GameDetailsDialog.cpp" line="401"/>
         <source>No compatibility information is available.</source>
         <translation>Информация о совместимости недоступна.</translation>
     </message>
     <message>
         <location filename="../src/ui/GameListView.cpp" line="61"/>
-        <location filename="../src/ui/LibraryImportDialog.cpp" line="48"/>
+        <location filename="../src/ui/LibraryImportDialog.cpp" line="49"/>
         <source>Game</source>
         <translation>Игра</translation>
     </message>
     <message>
         <location filename="../src/ui/GameListView.cpp" line="62"/>
-        <location filename="../src/ui/MainWindow.cpp" line="761"/>
-        <location filename="../src/ui/Sidebar.cpp" line="607"/>
+        <location filename="../src/ui/MainWindow.cpp" line="835"/>
+        <location filename="../src/ui/Sidebar.cpp" line="564"/>
         <source>Compatibility</source>
         <translation>Совместимость</translation>
     </message>
@@ -2799,20 +2847,20 @@ Alternatively install the portable Wine build from this dialog.</source>
         <translation>★  %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameListView.cpp" line="127"/>
-        <location filename="../src/ui/GameListView.cpp" line="211"/>
+        <location filename="../src/ui/GameListView.cpp" line="126"/>
+        <location filename="../src/ui/GameListView.cpp" line="210"/>
         <source>%1
 This game is running.</source>
         <translation>%1
 Игра запущена.</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameListView.cpp" line="154"/>
+        <location filename="../src/ui/GameListView.cpp" line="153"/>
         <source>The configured executable is missing.</source>
         <translation>Настроенный исполняемый файл отсутствует.</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameListView.cpp" line="157"/>
+        <location filename="../src/ui/GameListView.cpp" line="156"/>
         <source>Filename signatures associated with OnlineFix were detected. Detection is not proof that a copy is functional.</source>
         <translation>Обнаружены сигнатуры имён файлов, связанные с OnlineFix. Обнаружение не доказывает, что копия работоспособна.</translation>
     </message>
@@ -2827,17 +2875,17 @@ This game is running.</source>
         <translation>Последний запуск %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameSelectionBar.cpp" line="337"/>
+        <location filename="../src/ui/GameSelectionBar.cpp" line="336"/>
         <source>Apply the OnlineFix configuration for this launch. Vanta backs up every file it touches, and detection is not proof that a fix works.</source>
         <translation>Применить конфигурацию OnlineFix для этого запуска. Vanta создаёт резервную копию каждого изменяемого файла, а обнаружение не доказывает, что исправление работает.</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameSelectionBar.cpp" line="297"/>
+        <location filename="../src/ui/GameSelectionBar.cpp" line="296"/>
         <source>OnlineFix off</source>
         <translation>OnlineFix отключён</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameSelectionBar.cpp" line="340"/>
+        <location filename="../src/ui/GameSelectionBar.cpp" line="339"/>
         <source>More actions for this game</source>
         <translation>Другие действия для этой игры</translation>
     </message>
@@ -2857,14 +2905,14 @@ This game is running.</source>
         <translation>Исполняемый файл не найден</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameSelectionBar.cpp" line="306"/>
-        <location filename="../src/ui/GameSelectionBar.cpp" line="322"/>
+        <location filename="../src/ui/GameSelectionBar.cpp" line="305"/>
+        <location filename="../src/ui/GameSelectionBar.cpp" line="321"/>
         <location filename="../src/ui/LogsDialog.cpp" line="52"/>
         <source>Launch</source>
         <translation>Запустить</translation>
     </message>
     <message>
-        <location filename="../src/ui/GameSelectionBar.cpp" line="318"/>
+        <location filename="../src/ui/GameSelectionBar.cpp" line="317"/>
         <source>The configured executable is missing. Set the game&apos;s executable first.</source>
         <translation>Настроенный исполняемый файл отсутствует. Сначала укажите исполняемый файл игры.</translation>
     </message>
@@ -2910,58 +2958,58 @@ This game is running.</source>
         <translation>Перенести внешние библиотеки</translation>
     </message>
     <message>
-        <location filename="../src/ui/LibraryImportDialog.cpp" line="37"/>
+        <location filename="../src/ui/LibraryImportDialog.cpp" line="38"/>
         <source>Vanta scans your system for games installed through Lutris and Heroic Games Launcher. Select which games you want to port into your Vanta library. Games already in your library are marked and skipped.</source>
         <translation>Vanta сканирует вашу систему на наличие игр, установленных через Lutris и Heroic Games Launcher. Выберите игры, которые хотите перенести в свою библиотеку Vanta. Игры, уже присутствующие в библиотеке, отмечены и пропускаются.</translation>
     </message>
     <message>
-        <location filename="../src/ui/LibraryImportDialog.cpp" line="41"/>
+        <location filename="../src/ui/LibraryImportDialog.cpp" line="42"/>
         <source>Scanning external libraries…</source>
         <translation>Сканирование внешних библиотек...</translation>
     </message>
     <message>
-        <location filename="../src/ui/LibraryImportDialog.cpp" line="51"/>
+        <location filename="../src/ui/LibraryImportDialog.cpp" line="52"/>
         <source>Location / Executable</source>
         <translation>Расположение / исполняемый файл</translation>
     </message>
     <message>
-        <location filename="../src/ui/LibraryImportDialog.cpp" line="65"/>
+        <location filename="../src/ui/LibraryImportDialog.cpp" line="66"/>
         <source>Select all new</source>
         <translation>Выбрать все новые</translation>
     </message>
     <message>
-        <location filename="../src/ui/LibraryImportDialog.cpp" line="72"/>
+        <location filename="../src/ui/LibraryImportDialog.cpp" line="73"/>
         <source>Deselect all</source>
         <translation>Снять выделение со всех</translation>
     </message>
     <message>
-        <location filename="../src/ui/LibraryImportDialog.cpp" line="86"/>
-        <location filename="../src/ui/LibraryImportDialog.cpp" line="176"/>
+        <location filename="../src/ui/LibraryImportDialog.cpp" line="87"/>
+        <location filename="../src/ui/LibraryImportDialog.cpp" line="172"/>
         <source>Port selected games</source>
         <translation>Перенести выбранные игры</translation>
     </message>
     <message>
-        <location filename="../src/ui/LibraryImportDialog.cpp" line="132"/>
+        <location filename="../src/ui/LibraryImportDialog.cpp" line="133"/>
         <source>%1 (Already in library)</source>
         <translation>%1 (уже в библиотеке)</translation>
     </message>
     <message>
-        <location filename="../src/ui/LibraryImportDialog.cpp" line="142"/>
+        <location filename="../src/ui/LibraryImportDialog.cpp" line="143"/>
         <source>%1 from Lutris</source>
         <translation>%1 из Lutris</translation>
     </message>
     <message>
-        <location filename="../src/ui/LibraryImportDialog.cpp" line="144"/>
+        <location filename="../src/ui/LibraryImportDialog.cpp" line="145"/>
         <source>%1 from Heroic</source>
         <translation>%1 из Heroic</translation>
     </message>
     <message>
-        <location filename="../src/ui/LibraryImportDialog.cpp" line="147"/>
+        <location filename="../src/ui/LibraryImportDialog.cpp" line="148"/>
         <source>no external games found</source>
         <translation>внешние игры не найдены</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/LibraryImportDialog.cpp" line="151"/>
+        <location filename="../src/ui/LibraryImportDialog.cpp" line="152"/>
         <source>Found %n external game(s) (%1). %2 ready to port, %3 already present.</source>
         <translation>
             <numerusform>Найдена %n внешняя игра (%1). Готовы к переносу: %2, уже добавлены: %3.</numerusform>
@@ -2970,38 +3018,37 @@ This game is running.</source>
         </translation>
     </message>
     <message>
-        <location filename="../src/ui/LibraryImportDialog.cpp" line="158"/>
-        <location filename="../src/ui/LibraryImportDialog.cpp" line="175"/>
+        <location filename="../src/ui/LibraryImportDialog.cpp" line="171"/>
         <source>Port %1 games to Vanta</source>
         <translation>Перенести %1 игр в Vanta</translation>
     </message>
     <message>
-        <location filename="../src/ui/LibraryImportDialog.cpp" line="199"/>
+        <location filename="../src/ui/LibraryImportDialog.cpp" line="206"/>
         <source>No games selected</source>
         <translation>Игры не выбраны</translation>
     </message>
     <message>
-        <location filename="../src/ui/LibraryImportDialog.cpp" line="200"/>
+        <location filename="../src/ui/LibraryImportDialog.cpp" line="207"/>
         <source>No new games were selected for porting.</source>
         <translation>Не выбрано ни одной новой игры для переноса.</translation>
     </message>
     <message>
-        <location filename="../src/ui/LibraryImportDialog.cpp" line="217"/>
+        <location filename="../src/ui/LibraryImportDialog.cpp" line="224"/>
         <source>Could not save the library</source>
         <translation>Не удалось сохранить библиотеку</translation>
     </message>
     <message>
-        <location filename="../src/ui/LibraryImportDialog.cpp" line="218"/>
+        <location filename="../src/ui/LibraryImportDialog.cpp" line="225"/>
         <source>%1 of %2 games could not be saved. The library file may be unwritable.</source>
         <translation>Не удалось сохранить игры: %1 из %2. Возможно, файл библиотеки недоступен для записи.</translation>
     </message>
     <message>
-        <location filename="../src/ui/LibraryImportDialog.cpp" line="227"/>
+        <location filename="../src/ui/LibraryImportDialog.cpp" line="234"/>
         <source>Port completed</source>
         <translation>Перенос завершён</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/LibraryImportDialog.cpp" line="228"/>
+        <location filename="../src/ui/LibraryImportDialog.cpp" line="235"/>
         <source>Successfully ported %n game(s) into your Vanta library.</source>
         <translation>
             <numerusform>Успешно перенесена %n игра в вашу библиотеку Vanta.</numerusform>
@@ -3010,37 +3057,25 @@ This game is running.</source>
         </translation>
     </message>
     <message>
-        <location filename="../src/ui/LibraryView.cpp" line="104"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1023"/>
+        <location filename="../src/ui/LibraryView.cpp" line="103"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1107"/>
         <source>No games yet</source>
         <translation>Пока нет игр</translation>
     </message>
     <message>
-        <location filename="../src/ui/LibraryView.cpp" line="105"/>
-        <source>Add a game folder or executable to start building your Vanta library.</source>
-        <translation>Добавьте папку игры или исполняемый файл, чтобы начать собирать библиотеку Vanta.</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/LibraryView.cpp" line="172"/>
-        <location filename="../src/ui/LibraryView.cpp" line="213"/>
-        <location filename="../src/ui/MainWindow.cpp" line="844"/>
+        <location filename="../src/ui/LibraryView.cpp" line="157"/>
+        <location filename="../src/ui/MainWindow.cpp" line="918"/>
         <source>Clear filters</source>
         <translation>Сбросить фильтры</translation>
     </message>
     <message>
-        <location filename="../src/ui/LibraryView.cpp" line="210"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1029"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1112"/>
         <source>No games match your filters</source>
         <translation>Нет игр, соответствующих фильтрам</translation>
     </message>
     <message>
-        <location filename="../src/ui/LibraryView.cpp" line="211"/>
-        <source>Try a different search, or clear the active filters to see your whole library.</source>
-        <translation>Попробуйте другой запрос или сбросьте активные фильтры, чтобы увидеть всю библиотеку.</translation>
-    </message>
-    <message>
         <location filename="../src/ui/LogsDialog.cpp" line="24"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1283"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1464"/>
         <source>Logs</source>
         <translation>Журналы</translation>
     </message>
@@ -3163,82 +3198,82 @@ This game is running.</source>
         <translation>Удалено файлов журнала: %1.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="81"/>
+        <location filename="../src/ui/MainWindow.cpp" line="87"/>
         <source>SteamGridDB matched “%1” to “%2” (%3%).</source>
         <translation>SteamGridDB сопоставил «%1» с «%2» (%3%).</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="97"/>
+        <location filename="../src/ui/MainWindow.cpp" line="103"/>
         <source>Fetched cover art for %1.</source>
         <translation>Обложка для %1 загружена.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="104"/>
+        <location filename="../src/ui/MainWindow.cpp" line="110"/>
         <source>No cover art for %1: %2</source>
         <translation>Нет обложки для %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="217"/>
-        <location filename="../src/ui/MainWindow.cpp" line="618"/>
-        <source>Ready.</source>
-        <translation>Готово.</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/MainWindow.cpp" line="255"/>
-        <location filename="../src/ui/Sidebar.cpp" line="466"/>
+        <location filename="../src/ui/MainWindow.cpp" line="261"/>
+        <location filename="../src/ui/Sidebar.cpp" line="423"/>
         <source>All games</source>
         <translation>Все игры</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="282"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1345"/>
+        <location filename="../src/ui/MainWindow.cpp" line="289"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1526"/>
         <source>Search your library…</source>
         <translation>Поиск по библиотеке...</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="288"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1347"/>
+        <location filename="../src/ui/MainWindow.cpp" line="304"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1530"/>
         <source>Clear the search</source>
         <translation>Очистить поиск</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="302"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1349"/>
+        <location filename="../src/ui/MainWindow.cpp" line="319"/>
+        <location filename="../src/ui/MainWindow.cpp" line="933"/>
         <source>Filters</source>
         <translation>Фильтры</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="310"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1351"/>
+        <location filename="../src/ui/MainWindow.cpp" line="331"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1533"/>
         <source>Add game (Ctrl+N)</source>
         <translation>Добавить игру (Ctrl+N)</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="320"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1353"/>
+        <location filename="../src/ui/MainWindow.cpp" line="341"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1536"/>
+        <source>Quick add and other ways to add games</source>
+        <translation>Быстрое добавление и другие способы добавить игры</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindow.cpp" line="353"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1542"/>
         <source>Change view</source>
         <translation>Сменить вид</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="336"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1355"/>
+        <location filename="../src/ui/MainWindow.cpp" line="372"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1544"/>
         <source>More actions</source>
         <translation>Другие действия</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="460"/>
+        <location filename="../src/ui/MainWindow.cpp" line="515"/>
         <source>Game started.</source>
         <translation>Игра запущена.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="479"/>
-        <location filename="../src/ui/MainWindow.cpp" line="485"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1925"/>
+        <location filename="../src/ui/MainWindow.cpp" line="534"/>
+        <location filename="../src/ui/MainWindow.cpp" line="540"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2118"/>
         <source>Launch failed</source>
         <translation>Не удалось запустить</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="486"/>
+        <location filename="../src/ui/MainWindow.cpp" line="541"/>
         <source>%1
 
 The launch log has the full command and any output from the process. Open it now?</source>
@@ -3247,27 +3282,27 @@ The launch log has the full command and any output from the process. Open it now
 В журнале запуска есть полная команда и весь вывод процесса. Открыть его сейчас?</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="494"/>
+        <location filename="../src/ui/MainWindow.cpp" line="549"/>
         <source>Stopping the game…</source>
         <translation>Остановка игры...</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="506"/>
+        <location filename="../src/ui/MainWindow.cpp" line="561"/>
         <source>Vanta is up to date.</source>
         <translation>Установлена актуальная версия Vanta.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="512"/>
+        <location filename="../src/ui/MainWindow.cpp" line="567"/>
         <source>This build has no release version, so updates cannot be checked.</source>
         <translation>У этой сборки нет версии выпуска, поэтому проверить обновления невозможно.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="518"/>
+        <location filename="../src/ui/MainWindow.cpp" line="573"/>
         <source>The update check failed. %1</source>
         <translation>Проверка обновлений не удалась. %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/MainWindow.cpp" line="614"/>
+        <location filename="../src/ui/MainWindow.cpp" line="676"/>
         <source>Scanning %n game(s)…</source>
         <translation>
             <numerusform>Сканируется %n игра...</numerusform>
@@ -3276,213 +3311,226 @@ The launch log has the full command and any output from the process. Open it now
         </translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="624"/>
+        <location filename="../src/ui/MainWindow.cpp" line="686"/>
         <source>%1 running</source>
         <translation>Запущено: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="670"/>
+        <location filename="../src/ui/MainWindow.cpp" line="734"/>
+        <location filename="../src/ui/MainWindow.cpp" line="798"/>
+        <source>Quick add…</source>
+        <translation>Быстрое добавление…</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindow.cpp" line="743"/>
         <source>Grid view</source>
         <translation>Сетка</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="680"/>
+        <location filename="../src/ui/MainWindow.cpp" line="753"/>
         <source>List view</source>
         <translation>Режим списка</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="691"/>
+        <location filename="../src/ui/MainWindow.cpp" line="764"/>
         <source>Show badges</source>
         <translation>Показывать значки</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="699"/>
+        <location filename="../src/ui/MainWindow.cpp" line="772"/>
         <source>Subtle animations</source>
         <translation>Плавные анимации</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="709"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="160"/>
+        <location filename="../src/ui/MainWindow.cpp" line="782"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="161"/>
         <source>Cover size</source>
         <translation>Размер обложек</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="723"/>
+        <location filename="../src/ui/MainWindow.cpp" line="736"/>
+        <location filename="../src/ui/MainWindow.cpp" line="796"/>
         <source>Add game…</source>
         <translation>Добавить игру...</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="726"/>
+        <location filename="../src/ui/MainWindow.cpp" line="800"/>
         <source>Scan library</source>
         <translation>Сканировать библиотеку</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="728"/>
+        <location filename="../src/ui/MainWindow.cpp" line="802"/>
         <source>Rescan all games</source>
         <translation>Пересканировать все игры</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="730"/>
+        <location filename="../src/ui/MainWindow.cpp" line="804"/>
         <source>Fetch missing covers</source>
         <translation>Загрузить недостающие обложки</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="735"/>
+        <location filename="../src/ui/MainWindow.cpp" line="809"/>
         <source>Download runners…</source>
         <translation>Скачать раннеры...</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="737"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="444"/>
+        <location filename="../src/ui/MainWindow.cpp" line="739"/>
+        <location filename="../src/ui/MainWindow.cpp" line="811"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="487"/>
         <source>Port external libraries…</source>
         <translation>Перенос внешних библиотек...</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="739"/>
+        <location filename="../src/ui/MainWindow.cpp" line="813"/>
         <source>Settings…</source>
         <translation>Настройки...</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="741"/>
+        <location filename="../src/ui/MainWindow.cpp" line="815"/>
         <source>Show tutorial</source>
         <translation>Показать обучение</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="744"/>
+        <location filename="../src/ui/MainWindow.cpp" line="818"/>
         <source>Check for updates…</source>
         <translation>Проверить обновления...</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="748"/>
+        <location filename="../src/ui/MainWindow.cpp" line="822"/>
         <source>Quit</source>
         <translation>Выход</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="796"/>
+        <location filename="../src/ui/MainWindow.cpp" line="870"/>
         <source>Favorites only</source>
         <translation>Только избранное</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="807"/>
+        <location filename="../src/ui/MainWindow.cpp" line="881"/>
         <source>Hide</source>
         <translation>Скрыть</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="809"/>
+        <location filename="../src/ui/MainWindow.cpp" line="883"/>
         <source>Games that need attention</source>
         <translation>Игры, требующие внимания</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="827"/>
+        <location filename="../src/ui/MainWindow.cpp" line="901"/>
         <source>%1 games</source>
         <translation>Игры: %1</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1024"/>
-        <source>Add a game folder or executable to start building your Vanta library. Vanta never downloads games.</source>
-        <translation>Добавьте папку игры или исполняемый файл, чтобы начать собирать библиотеку Vanta. Vanta никогда не скачивает игры.</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1030"/>
-        <source>Try a different search term, choose another sidebar filter, or clear the active filters.</source>
-        <translation>Попробуйте другой поисковый запрос, выберите другой фильтр на боковой панели или сбросьте активные фильтры.</translation>
     </message>
     <message>
         <location filename="../src/ui/ModManagerDialog.cpp" line="364"/>
         <source>%1 %2</source>
         <translation>%1 %2</translation>
     </message>
-    <message numerus="yes">
-        <location filename="../src/ui/MainWindow.cpp" line="1037"/>
-        <source>%n game(s)</source>
-        <translation>
-            <numerusform>%n игра</numerusform>
-            <numerusform>%n игры</numerusform>
-            <numerusform>%n игр</numerusform>
-        </translation>
-    </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1053"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1136"/>
         <source>The selected game is no longer in the library.</source>
         <translation>Выбранной игры больше нет в библиотеке.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1063"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1146"/>
         <source>Add a game before scanning.</source>
         <translation>Добавьте игру перед сканированием.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1078"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1161"/>
         <source>The game could not be added. Check that the name and paths are valid.</source>
         <translation>Не удалось добавить игру. Проверьте, что имя и пути указаны верно.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1083"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1166"/>
         <source>Added %1.</source>
         <translation>Добавлено: %1.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1109"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1184"/>
+        <source>Choose one or more game executables</source>
+        <translation>Выберите один или несколько исполняемых файлов игр</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindow.cpp" line="1239"/>
+        <source>Added %1 with %2. Right-click it to edit.</source>
+        <translation>Добавлено: %1, раннер: %2. Чтобы изменить, щёлкните правой кнопкой мыши.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/ui/MainWindow.cpp" line="1241"/>
+        <source>Added %n game(s).</source>
+        <translation>
+            <numerusform>Добавлена %n игра.</numerusform>
+            <numerusform>Добавлено %n игры.</numerusform>
+            <numerusform>Добавлено %n игр.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindow.cpp" line="1244"/>
+        <source>Already in the library: %1.</source>
+        <translation>Уже в библиотеке: %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/MainWindow.cpp" line="1290"/>
         <source>Add a SteamGridDB API key in Settings → Covers first.</source>
         <translation>Сначала добавьте ключ API SteamGridDB в разделе Настройки → Обложки.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1132"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1313"/>
         <source>The game could not be saved.</source>
         <translation>Не удалось сохранить игру.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1136"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1317"/>
         <source>Saved %1.</source>
         <translation>Сохранено: %1.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1199"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1380"/>
         <source>The OnlineFix policy could not be saved.</source>
         <translation>Не удалось сохранить политику OnlineFix.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1202"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1383"/>
         <source>Updated the OnlineFix policy for %1.</source>
         <translation>Политика OnlineFix обновлена для %1.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1284"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1465"/>
         <source>No launch log has been recorded yet. Start a game once and Vanta will keep the runner output so you can inspect it here afterwards.</source>
         <translation>Журнал запуска пока не записан. Запустите игру один раз, и Vanta сохранит вывод раннера, чтобы вы могли посмотреть его здесь.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1304"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1485"/>
         <source>Settings could not be saved.</source>
         <translation>Не удалось сохранить настройки.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1336"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1517"/>
         <source>Settings saved.</source>
         <translation>Настройки сохранены.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1395"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1584"/>
         <source>Checking for updates…</source>
         <translation>Проверка обновлений...</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1408"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1597"/>
         <source>Vanta %1 is available.</source>
         <translation>Доступна Vanta %1.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1418"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1607"/>
         <source>The release page could not be opened in a browser.</source>
         <translation>Не удалось открыть страницу выпуска в браузере.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1425"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1614"/>
         <source>Runner discovery refreshed.</source>
         <translation>Поиск раннеров обновлён.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/MainWindow.cpp" line="1443"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1632"/>
         <source>Ported %n game(s).</source>
         <translation>
             <numerusform>Перенесена %n игра.</numerusform>
@@ -3491,7 +3539,7 @@ The launch log has the full command and any output from the process. Open it now
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/MainWindow.cpp" line="1465"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1649"/>
         <source>Queued cover lookups for %n game(s).</source>
         <translation>
             <numerusform>Поиск обложек поставлен в очередь для %n игры.</numerusform>
@@ -3500,277 +3548,277 @@ The launch log has the full command and any output from the process. Open it now
         </translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1467"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1651"/>
         <source>All games in the library already have covers.</source>
         <translation>У всех игр в библиотеке уже есть обложки.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1487"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1671"/>
         <source>Details</source>
         <translation>Сведения</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1489"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1673"/>
         <source>Edit…</source>
         <translation>Изменить...</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1492"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1676"/>
         <source>Remove from favorites</source>
         <translation>Убрать из избранного</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1493"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1677"/>
         <source>Add to favorites</source>
         <translation>Добавить в избранное</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1495"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1679"/>
         <source>Scan now</source>
         <translation>Сканировать сейчас</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1505"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1689"/>
         <source>Choose cover art…</source>
         <translation>Выбрать обложку...</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1508"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1692"/>
         <source>Open game folder</source>
         <translation>Открыть папку игры</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1511"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1695"/>
         <source>Open prefix folder</source>
         <translation>Открыть папку префикса</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1515"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1699"/>
         <source>Remove from library</source>
         <translation>Удалить из библиотеки</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1532"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1716"/>
         <source>Welcome to Vanta</source>
         <translation>Добро пожаловать в Vanta</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1533"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1717"/>
         <source>Vanta keeps your local game library in one place and launches native, Wine, and Proton games without hiding what it does. This short tour points out the main parts of the window. You can leave at any time and reopen it from the sidebar.</source>
         <translation>Vanta хранит вашу локальную библиотеку игр в одном месте и запускает нативные игры, а также игры для Wine и Proton, не скрывая своих действий. Этот короткий обзор показывает основные части окна. Вы можете выйти в любой момент и снова открыть его из боковой панели.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1541"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1725"/>
         <source>Library filters</source>
         <translation>Фильтры библиотеки</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1542"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1726"/>
         <source>The sidebar groups your games by source, runner, platform, and scan status. Groups collapse when you click their header, and Vanta can remember that layout. Settings, this tutorial, and About live at the bottom.</source>
         <translation>Боковая панель группирует игры по источнику, раннеру, платформе и статусу сканирования. Группы сворачиваются при нажатии на их заголовок, и Vanta может запоминать этот вид. Настройки, это руководство и «О программе» находятся внизу.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1545"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1729"/>
         <source>Click a filter to narrow the library instantly.</source>
         <translation>Нажмите на фильтр, чтобы сразу сузить библиотеку.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1550"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1734"/>
         <source>Search and filter</source>
         <translation>Поиск и фильтры</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1551"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1735"/>
         <source>Search matches names, sources, runners, and paths. The filter button adds compatibility and installation filters on top of the current sidebar selection.</source>
         <translation>Поиск находит по названиям, источникам, раннерам и путям. Кнопка фильтров добавляет фильтры совместимости и установки к текущему выбору в боковой панели.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1554"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1738"/>
         <source>Filters combine with the active sidebar item.</source>
         <translation>Фильтры сочетаются с выбранным элементом боковой панели.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1559"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1743"/>
         <source>Add a game</source>
         <translation>Добавить игру</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1560"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1744"/>
         <source>Point Vanta at a folder or an executable you already have. Vanta never downloads games. Adding a game also runs a read-only scan when automatic scanning is enabled, so runner and fix detection is available immediately.</source>
         <translation>Укажите Vanta папку или исполняемый файл, которые у вас уже есть. Vanta никогда не скачивает игры. При добавлении игры также выполняется сканирование только для чтения, если включено автоматическое сканирование, поэтому определение раннеров и фиксов становится доступно сразу.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1563"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1747"/>
         <source>The editor has tabs for general details, the runner, OnlineFix, and environment variables.</source>
         <translation>В редакторе есть вкладки с общими сведениями, раннером, OnlineFix и переменными окружения.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1568"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1752"/>
         <source>Change the view</source>
         <translation>Изменить вид</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1569"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1753"/>
         <source>Switch between the cover grid and a compact table, resize covers, and toggle badges or subtle animations. Right-click any game for launch, edit, scan, and favourite actions.</source>
         <translation>Переключайтесь между сеткой обложек и компактной таблицей, меняйте размер обложек и включайте или отключайте значки и лёгкие анимации. Щёлкните игру правой кнопкой для запуска, редактирования, сканирования и добавления в избранное.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1572"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1756"/>
         <source>The small arrow opens more view options.</source>
         <translation>Маленькая стрелка открывает дополнительные параметры вида.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1576"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1760"/>
         <source>OnlineFix is supported, not guaranteed</source>
         <translation>OnlineFix поддерживается, но не гарантируется</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1577"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1761"/>
         <source>Vanta can detect OnlineFix signature files and apply the launcher-side behaviour of OnlineFix Linux: INI updates with backups, the FreeTP app-id swap, ExtraProtection set to false, and launch-only Wine DLL overrides. Detection is not proof that a fix works, and Vanta never patches game binaries or downloads fix files.</source>
         <translation>Vanta может обнаруживать файлы подписи OnlineFix и применять поведение OnlineFix Linux на стороне лаунчера: обновление INI с резервными копиями, подмену app-id FreeTP, установку ExtraProtection в false и переопределения DLL Wine только на время запуска. Обнаружение не доказывает, что исправление работает, и Vanta никогда не патчит игровые бинарные файлы и не загружает файлы исправлений.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1586"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1770"/>
         <source>Runners are discovered automatically</source>
         <translation>Раннеры обнаруживаются автоматически</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1587"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1771"/>
         <source>Vanta finds Wine and Proton builds from Steam, Lutris, Heroic, Bottles, and its own runner folder. If you need a new runner, the runner dialog can install Wine through your package manager or download portable Wine and GE-Proton builds from their official GitHub releases.</source>
         <translation>Vanta находит сборки Wine и Proton в Steam, Lutris, Heroic, Bottles и в собственной папке раннеров. Если нужен новый раннер, в диалоге раннеров можно установить Wine через менеджер пакетов или скачать портативные сборки Wine и GE-Proton из их официальных релизов на GitHub.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1591"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1775"/>
         <source>Open Settings → Runners, or use the main menu, to install a runner.</source>
         <translation>Откройте Настройки → Раннеры или воспользуйтесь главным меню, чтобы установить раннер.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1595"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1779"/>
         <source>You are ready</source>
         <translation>Всё готово</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1596"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1780"/>
         <source>Double-click a card to launch. Vanta tracks playtime and the last played time, keeps launch diagnostics for failures, and stops games cleanly, including the Wine prefix when needed. Reopen this tour from the sidebar whenever you want.</source>
         <translation>Дважды щёлкните карточку, чтобы запустить игру. Vanta учитывает время игры и время последнего запуска, сохраняет диагностику запуска при сбоях и корректно останавливает игры, включая префикс Wine при необходимости. Этот обзор можно снова открыть из боковой панели в любой момент.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1656"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1841"/>
         <source>Set an executable for this game before launching it.</source>
         <translation>Укажите исполняемый файл для этой игры перед её запуском.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1703"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1752"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1776"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1888"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1937"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1961"/>
         <source>Launch cancelled.</source>
         <translation>Запуск отменён.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1728"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1913"/>
         <source>Launching without umu-launcher.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1756"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1941"/>
         <source>Launching without Steam. Online play will not work.</source>
         <translation>Запуск без Steam. Сетевая игра работать не будет.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1788"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1981"/>
         <source>Starting Steam…</source>
         <translation>Запуск Steam...</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1790"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1983"/>
         <source>Vanta will launch the game once Steam is running and signed in.</source>
         <translation>Vanta запустит игру, как только Steam будет запущен и выполнен вход.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1820"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1862"/>
-        <location filename="../src/ui/MainWindow.cpp" line="2063"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2013"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2055"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2254"/>
         <source>The game is no longer in the library.</source>
         <translation>Игры больше нет в библиотеке.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1828"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2021"/>
         <source>Steam is not running. Online features will not work for this session.</source>
         <translation>Steam не запущен. В этом сеансе сетевые функции работать не будут.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1832"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2025"/>
         <source>Applying OnlineFix configuration…</source>
         <translation>Применение конфигурации OnlineFix...</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1837"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2030"/>
         <source>Wrote: %1</source>
         <translation>Записано: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1839"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2032"/>
         <source>Backup: %1</source>
         <translation>Резервная копия: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1841"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2034"/>
         <source>Error: %1</source>
         <translation>Ошибка: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1844"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2037"/>
         <source>The OnlineFix configuration could not be updated.</source>
         <translation>Не удалось обновить конфигурацию OnlineFix.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1846"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2039"/>
         <source>OnlineFix configuration failed. The launch was stopped before starting the game.</source>
         <translation>Не удалось настроить OnlineFix. Запуск был остановлен до старта игры.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1877"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2070"/>
         <source>The launch plan could not be built.</source>
         <translation>Не удалось построить план запуска.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1882"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2075"/>
         <source>Starting the game…</source>
         <translation>Запуск игры...</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1892"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2085"/>
         <source>The game could not be started.</source>
         <translation>Не удалось запустить игру.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1963"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2154"/>
         <source>Game stopped.</source>
         <translation>Игра остановлена.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1967"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2158"/>
         <source>The game</source>
         <translation>Игра</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1968"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2159"/>
         <source>The game exited unexpectedly (code %1).</source>
         <translation>Игра неожиданно завершилась (код %1).</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1985"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1992"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2176"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2183"/>
         <source>Game exited unexpectedly</source>
         <translation>Игра завершилась неожиданно</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1986"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2177"/>
         <source>%1 exited with code %2. Diagnostics from the launch are below.</source>
         <translation>%1 завершился с кодом %2. Ниже приведена диагностика запуска.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1993"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2184"/>
         <source>%1 exited with code %2. Vanta saved the launch log, including everything the runner printed, so you can see what happened.
 
 Open the log now?</source>
@@ -3779,17 +3827,17 @@ Open the log now?</source>
 Открыть журнал сейчас?</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2001"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2192"/>
         <source>Game closed.</source>
         <translation>Игра закрыта.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2017"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2208"/>
         <source>%1 (the output points at this)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2022"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2213"/>
         <source>Vanta read the output of the failed launch and it points at software the game&apos;s prefix is missing. The game&apos;s folder ships installers that can add it:
 
 %1
@@ -3798,102 +3846,102 @@ Run them in the game&apos;s prefix now?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2047"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2238"/>
         <source>At least one installer did not finish. What each installer printed is above; Vanta cannot tell whether the game starts now.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2021"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2212"/>
         <source>Missing software</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2050"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2241"/>
         <source>The installers finished. Try launching the game again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2052"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2243"/>
         <source>The installers did not all finish.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2053"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2244"/>
         <source>The installers finished.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2081"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2272"/>
         <source>Installation cancelled.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2094"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2285"/>
         <source>Installing %1...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2101"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2292"/>
         <source>Running %1 in the game&apos;s prefix. This can take a few minutes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2165"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2356"/>
         <source>Added to favorites.</source>
         <translation>Добавлено в избранное.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2165"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2356"/>
         <source>Removed from favorites.</source>
         <translation>Удалено из избранного.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2176"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2367"/>
         <source>Remove game</source>
         <translation>Удалить игру</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2177"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2368"/>
         <source>Remove %1 from the library?</source>
         <translation>Удалить %1 из библиотеки?</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2178"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2369"/>
         <source>Game files are not touched. Only the library entry and its cached scan result are removed.</source>
         <translation>Файлы игры не затрагиваются. Удаляются только запись в библиотеке и её кэшированный результат сканирования.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2189"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2380"/>
         <source>The game could not be removed from the library.</source>
         <translation>Не удалось удалить игру из библиотеки.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2194"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2385"/>
         <source>Removed %1.</source>
         <translation>Удалено: %1.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2217"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2408"/>
         <source>This game has no configured Wine prefix.</source>
         <translation>Для этой игры не настроен префикс Wine.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2221"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2412"/>
         <source>The prefix folder does not exist yet and could not be created.</source>
         <translation>Папка префикса ещё не существует, и её не удалось создать.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2230"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2421"/>
         <source>The folder no longer exists: %1</source>
         <translation>Папка больше не существует: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2241"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2432"/>
         <source>Quit Vanta</source>
         <translation>Выйти из Vanta</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/MainWindow.cpp" line="2242"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2433"/>
         <source>%n game(s) still running. Quit anyway?</source>
         <translation>
             <numerusform>%n игра всё ещё выполняется. Всё равно выйти?</numerusform>
@@ -3902,7 +3950,7 @@ Run them in the game&apos;s prefix now?</source>
         </translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2243"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2434"/>
         <source>Running games will be stopped.</source>
         <translation>Запущенные игры будут остановлены.</translation>
     </message>
@@ -4020,7 +4068,7 @@ Run them in the game&apos;s prefix now?</source>
         <location filename="../src/core/Types.cpp" line="132"/>
         <location filename="../src/ui/ModManagerDialog.cpp" line="276"/>
         <location filename="../src/ui/OnlineFixDialog.cpp" line="117"/>
-        <location filename="../src/ui/Sidebar.cpp" line="595"/>
+        <location filename="../src/ui/Sidebar.cpp" line="552"/>
         <source>Not detected</source>
         <translation>Не обнаружено</translation>
     </message>
@@ -4188,7 +4236,7 @@ Vanta copies each replaced file under BepInEx/.vanta-backups before writing. Not
     <message>
         <location filename="../src/core/Types.cpp" line="130"/>
         <location filename="../src/ui/OnlineFixDialog.cpp" line="117"/>
-        <location filename="../src/ui/Sidebar.cpp" line="577"/>
+        <location filename="../src/ui/Sidebar.cpp" line="534"/>
         <source>Detected</source>
         <translation>Обнаружено</translation>
     </message>
@@ -4549,293 +4597,323 @@ This will remove the runner files.</source>
         <translation>%1 скачан</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="57"/>
-        <location filename="../src/ui/Sidebar.cpp" line="262"/>
-        <location filename="../src/ui/Sidebar.cpp" line="268"/>
-        <location filename="../src/ui/Sidebar.cpp" line="337"/>
-        <location filename="../src/ui/Sidebar.cpp" line="340"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="58"/>
+        <location filename="../src/ui/Sidebar.cpp" line="231"/>
+        <location filename="../src/ui/Sidebar.cpp" line="237"/>
+        <location filename="../src/ui/Sidebar.cpp" line="295"/>
+        <location filename="../src/ui/Sidebar.cpp" line="298"/>
         <source>Settings</source>
         <translation>Настройки</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="130"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="131"/>
         <source>Theme</source>
         <translation>Тема</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="132"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="133"/>
         <source>System (light or dark) follows the desktop color scheme reported by Qt. Follow system colors reads the palette of the active desktop theme directly, so a Breeze Dark or Breeze Light scheme is reproduced with its own window, text and accent colors instead of Vanta&apos;s built-in palette.</source>
         <translation>Системная (светлая или тёмная) следует цветовой схеме рабочего стола, сообщаемой Qt. «Следовать цветам системы» напрямую считывает палитру активной темы рабочего стола, поэтому схема Breeze Dark или Breeze Light воспроизводится с её собственными цветами окон, текста и акцентов вместо встроенной палитры Vanta.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="139"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="140"/>
         <source>System default</source>
         <translation>Как в системе</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="143"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="144"/>
         <source>Language</source>
         <translation>Язык</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="145"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="146"/>
         <source>Translations come from the community. The interface switches to the new language when the settings are saved.</source>
         <translation>Переводы создаёт сообщество. Интерфейс переключается на новый язык при сохранении настроек.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="149"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="150"/>
         <source>Enable interface animations</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="152"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="153"/>
         <source>Hover, selection, page and dialog transitions. Turning this off makes every change instant, including switching between the grid and the list.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="165"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="166"/>
         <source>Default view</source>
         <translation>Вид по умолчанию</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="171"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="172"/>
         <source>Sort by</source>
         <translation>Сортировка</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="173"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="174"/>
         <source>Sort ascending</source>
         <translation>Сортировать по возрастанию</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="176"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="177"/>
         <source>Show runner and platform badges on cards</source>
         <translation>Показывать значки раннера и платформы на карточках</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="179"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="180"/>
         <source>Remember the selected sidebar filter</source>
         <translation>Запоминать выбранный фильтр боковой панели</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="182"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="183"/>
         <source>Remember collapsed sidebar groups</source>
         <translation>Запоминать свёрнутые группы боковой панели</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="185"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="186"/>
         <source>Show the tutorial again</source>
         <translation>Показать обучение снова</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="196"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="197"/>
         <source>Appearance</source>
         <translation>Внешний вид</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="200"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="201"/>
         <source>Scan new games automatically when they are added</source>
         <translation>Автоматически сканировать новые игры при добавлении</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="202"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="203"/>
         <source>Rescan when the game folder changed since the last scan</source>
         <translation>Повторно сканировать, если папка игры изменилась с прошлого сканирования</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="207"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="208"/>
         <source> levels</source>
         <translation> уровней</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="208"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="209"/>
         <source>Scan depth</source>
         <translation>Глубина сканирования</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="213"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="214"/>
         <source> entries</source>
         <translation> записей</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="214"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="215"/>
         <source>Scan entry limit</source>
         <translation>Предел записей сканирования</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="217"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="218"/>
         <source>Scans run in the background and are read-only, except for confirmed OnlineFix INI updates and the Photon Newtonsoft.Json link. Lower limits keep very large folders responsive.</source>
         <translation>Сканирование выполняется в фоне и только читает данные, кроме подтверждённых обновлений INI OnlineFix и ссылки на Photon Newtonsoft.Json. Меньшие ограничения сохраняют отзывчивость очень больших папок.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="220"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="221"/>
         <source>Scanning</source>
         <translation>Сканирование</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="225"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="226"/>
         <source>Ask before every launch</source>
         <translation>Спрашивать перед каждым запуском</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="227"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="228"/>
         <source>Always apply when detected</source>
         <translation>Всегда применять при обнаружении</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="229"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="230"/>
         <source>Never apply</source>
         <translation>Никогда не применять</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="231"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="232"/>
         <source>Launch policy</source>
         <translation>Политика запуска</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="233"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="234"/>
         <source>Require Steam to be running before an OnlineFix launch</source>
         <translation>Требовать запущенный Steam перед запуском с OnlineFix</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="238"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="239"/>
         <source>Per-game modes override this policy. OnlineFix overrides are applied to the launch environment only and are never saved into the game&apos;s stored environment. Configuration files are backed up before they are changed. Vanta cannot verify that a fix works.</source>
         <translation>Режимы для отдельных игр переопределяют эту политику. Переопределения OnlineFix применяются только к среде запуска и никогда не сохраняются в сохранённой среде игры. Файлы конфигурации копируются перед изменением. Vanta не может проверить, работает ли фикс.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="252"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="253"/>
         <source>Optional custom Wine executable or build folder</source>
         <translation>Необязательный пользовательский исполняемый файл или папка сборки Wine</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="259"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="260"/>
         <source>Custom Wine</source>
         <translation>Другой Wine</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="265"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="266"/>
         <source>Custom Proton paths</source>
         <translation>Свои пути к Proton</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="269"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="270"/>
         <source>Add folder…</source>
         <translation>Добавить папку...</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="273"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="274"/>
         <source>Remove</source>
         <translation>Удалить</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="280"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="281"/>
         <source>Download or install runners…</source>
         <translation>Скачать или установить раннеры...</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="290"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="291"/>
         <source>Wine log detail</source>
         <translation>Детализация журнала Wine</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="292"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="293"/>
         <source>Controls how much Wine writes to the launch log. “Errors only” keeps real failures visible without the fixme noise. Every launch keeps the full output in the log viewer, so raising this is only useful while diagnosing a problem.</source>
         <translation>Определяет, сколько Wine пишет в журнал запуска. «Только ошибки» сохраняет видимыми реальные сбои без шума fixme. Каждый запуск сохраняет полный вывод в просмотрщике журнала, поэтому повышать этот уровень стоит только при диагностике проблемы.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="302"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="303"/>
         <source>Vanta also detects runners installed by Steam, Lutris, Heroic and Bottles, including Flatpak installations. Detected runners are available in the game editor without extra setup.</source>
         <translation>Vanta также обнаруживает раннеры, установленные Steam, Lutris, Heroic и Bottles, включая установки Flatpak. Обнаруженные раннеры доступны в редакторе игры без дополнительной настройки.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="305"/>
-        <location filename="../src/ui/Sidebar.cpp" line="605"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="306"/>
+        <location filename="../src/ui/Sidebar.cpp" line="562"/>
         <source>Runners</source>
         <translation>Раннеры</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="310"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="311"/>
+        <source>Quick add creates an entry straight from an executable. New Windows games start with these defaults, in Quick add and in the game editor, and every game can be changed afterwards. Native Linux games run directly.</source>
+        <translation>Быстрое добавление создаёт запись прямо из исполняемого файла. Новые игры для Windows получают эти параметры и при быстром добавлении, и в редакторе; каждую игру можно изменить позже. Нативные игры для Linux запускаются напрямую.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/SettingsDialog.cpp" line="322"/>
+        <source>Default runner</source>
+        <translation>Раннер по умолчанию</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/SettingsDialog.cpp" line="334"/>
+        <source>Default build</source>
+        <translation>Сборка по умолчанию</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/SettingsDialog.cpp" line="337"/>
+        <source>Proton options</source>
+        <translation>Параметры Proton</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/SettingsDialog.cpp" line="345"/>
+        <source>umu-launcher, GameMode, MangoHud and gamescope have their own defaults in the Tools tab. Games you already added keep their settings.</source>
+        <translation>Для umu-launcher, GameMode, MangoHud и gamescope есть отдельные параметры по умолчанию на вкладке «Инструменты». Уже добавленные игры сохраняют свои настройки.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/SettingsDialog.cpp" line="348"/>
+        <source>Adding games</source>
+        <translation>Добавление игр</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/SettingsDialog.cpp" line="353"/>
         <source>These defaults apply to every game whose Tools tab says “Use the default”. A game can override each one in either direction.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="314"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="357"/>
         <source>Run Proton games through umu-launcher</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="317"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="360"/>
         <source>umu-launcher applies the game&apos;s protonfixes without Steam. It only affects games that use the Proton runner.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="321"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="364"/>
         <source>Wrap launches with GameMode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="325"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="368"/>
         <source>Wrap launches with MangoHud</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="329"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="372"/>
         <source>Wrap launches with gamescope</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="339"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="382"/>
         <source>A wrapper that is not installed is reported in the launch log and the game starts without it. Vanta never downloads gamescope, MangoHud or GameMode.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="358"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="401"/>
         <source>Remove the umu-launcher Vanta installed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="368"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="411"/>
         <source>Remove umu-launcher</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="369"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="412"/>
         <source>Remove the umu-launcher copy Vanta installed?
 This only deletes the copy in Vanta&apos;s own folder and never touches a umu-run from your distribution.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="380"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="423"/>
         <source>A umu-run from your distribution is used first and is never touched by Vanta. Removing only deletes the copy Vanta installed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="388"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="431"/>
         <source>Fetch missing cover art automatically when a game is added</source>
         <translation>Автоматически загружать отсутствующие обложки при добавлении игры</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="394"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="437"/>
         <source>SteamGridDB API key</source>
         <translation>Ключ API SteamGridDB</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="396"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="439"/>
         <source>Covers are taken from the game&apos;s own Steam library art when Vanta can match the release, and from SteamGridDB otherwise. Vanta ships with a working SteamGridDB key, so the field can stay empty; paste your own key from steamgriddb.com/profile/preferences/api if you want the lookups to use your account instead. Names are matched fuzzily, so a typo like “Testris” still resolves to “Tetris”.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="417"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="460"/>
         <source>Cover folder</source>
         <translation>Папка обложек</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="418"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="461"/>
         <source>Covers</source>
         <translation>Обложки</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="426"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="469"/>
         <source>Library: %1
 Settings: %2
 Scan cache: %3</source>
@@ -4844,122 +4922,130 @@ Scan cache: %3</source>
 Кэш сканирования: %3</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="428"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="471"/>
         <source>Data files</source>
         <translation>Файлы данных</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="430"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="473"/>
         <source>Vanta stores everything under the XDG config and cache directories using atomic writes. Library and settings files can be copied to another machine to move your setup.</source>
         <translation>Vanta хранит все данные в каталогах конфигурации и кэша XDG, используя атомарную запись. Файлы библиотеки и настроек можно скопировать на другой компьютер, чтобы перенести вашу конфигурацию.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="439"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="482"/>
         <source>External library porting</source>
         <translation>Перенос из внешних библиотек</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="441"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="484"/>
         <source>Scan your machine for installed games from Lutris and Heroic Games Launcher, and import them into Vanta automatically.</source>
         <translation>Находить на вашем компьютере игры, установленные через Lutris и Heroic Games Launcher, и автоматически переносить их в Vanta.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="451"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="494"/>
         <source>Data</source>
         <translation>Данные</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="461"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="504"/>
         <source>Save settings</source>
         <translation>Сохранить настройки</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="577"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="638"/>
         <source>Select a Wine executable</source>
         <translation>Выберите исполняемый файл Wine</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="585"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="646"/>
         <source>Select a Proton build folder</source>
         <translation>Выберите папку сборки Proton</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="629"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="693"/>
         <source>umu-run was not found on PATH.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="640"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="704"/>
         <source>Vanta&apos;s own copy is installed, but a system umu-run takes precedence.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="662"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="736"/>
+        <source>Custom or system Wine (chosen at launch)</source>
+        <translation>Пользовательский или системный Wine (выбирается при запуске)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/SettingsDialog.cpp" line="741"/>
+        <source>Automatic (no Proton build was found)</source>
+        <translation>Автоматически (сборки Proton не найдены)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/SettingsDialog.cpp" line="742"/>
+        <source>Automatic — newest build, now %1</source>
+        <translation>Автоматически — новейшая сборка, сейчас %1</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/SettingsDialog.cpp" line="755"/>
+        <source>%1 (missing)</source>
+        <translation>%1 (не найдено)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/SettingsDialog.cpp" line="775"/>
         <source>Detected Wine builds: %1</source>
         <translation>Найденные сборки Wine: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="663"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="776"/>
         <source>Detected Proton builds: %1</source>
         <translation>Обнаруженные сборки Proton: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/Sidebar.cpp" line="217"/>
-        <location filename="../src/ui/Sidebar.cpp" line="336"/>
-        <source>GAME LIBRARY</source>
-        <translation>БИБЛИОТЕКА ИГР</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/Sidebar.cpp" line="263"/>
-        <location filename="../src/ui/Sidebar.cpp" line="269"/>
-        <location filename="../src/ui/Sidebar.cpp" line="338"/>
-        <location filename="../src/ui/Sidebar.cpp" line="341"/>
+        <location filename="../src/ui/Sidebar.cpp" line="232"/>
+        <location filename="../src/ui/Sidebar.cpp" line="238"/>
+        <location filename="../src/ui/Sidebar.cpp" line="296"/>
+        <location filename="../src/ui/Sidebar.cpp" line="299"/>
         <source>Tutorial</source>
         <translation>Руководство</translation>
     </message>
     <message>
-        <location filename="../src/ui/Sidebar.cpp" line="264"/>
-        <location filename="../src/ui/Sidebar.cpp" line="270"/>
-        <location filename="../src/ui/Sidebar.cpp" line="339"/>
-        <location filename="../src/ui/Sidebar.cpp" line="342"/>
+        <location filename="../src/ui/Sidebar.cpp" line="233"/>
+        <location filename="../src/ui/Sidebar.cpp" line="239"/>
+        <location filename="../src/ui/Sidebar.cpp" line="297"/>
+        <location filename="../src/ui/Sidebar.cpp" line="300"/>
         <source>About</source>
         <translation>О программе</translation>
     </message>
     <message>
-        <location filename="../src/ui/Sidebar.cpp" line="272"/>
-        <location filename="../src/ui/Sidebar.cpp" line="343"/>
-        <source>Version %1</source>
-        <translation>Версия %1</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/Sidebar.cpp" line="349"/>
-        <location filename="../src/ui/Sidebar.cpp" line="603"/>
+        <location filename="../src/ui/Sidebar.cpp" line="306"/>
+        <location filename="../src/ui/Sidebar.cpp" line="560"/>
         <source>Library</source>
         <translation>Библиотека</translation>
     </message>
     <message>
-        <location filename="../src/ui/Sidebar.cpp" line="474"/>
+        <location filename="../src/ui/Sidebar.cpp" line="431"/>
         <source>Favorites</source>
         <translation>Избранное</translation>
     </message>
     <message>
-        <location filename="../src/ui/Sidebar.cpp" line="486"/>
+        <location filename="../src/ui/Sidebar.cpp" line="443"/>
         <source>Recently played</source>
         <translation>Недавно запускавшиеся</translation>
     </message>
     <message>
         <location filename="../src/core/Types.cpp" line="131"/>
-        <location filename="../src/ui/Sidebar.cpp" line="586"/>
+        <location filename="../src/ui/Sidebar.cpp" line="543"/>
         <source>Needs attention</source>
         <translation>Требует внимания</translation>
     </message>
     <message>
-        <location filename="../src/ui/Sidebar.cpp" line="604"/>
+        <location filename="../src/ui/Sidebar.cpp" line="561"/>
         <source>Sources</source>
         <translation>Источники</translation>
     </message>
     <message>
-        <location filename="../src/ui/Sidebar.cpp" line="606"/>
+        <location filename="../src/ui/Sidebar.cpp" line="563"/>
         <source>Platforms</source>
         <translation>Платформы</translation>
     </message>
@@ -5348,30 +5434,30 @@ Continue only if you want to change the loader version.</source>
         <translation>Операция отменена. Ни один файл не был записан.</translation>
     </message>
     <message>
-        <location filename="../src/ui/TutorialOverlay.cpp" line="85"/>
-        <location filename="../src/ui/TutorialOverlay.cpp" line="150"/>
+        <location filename="../src/ui/TutorialOverlay.cpp" line="115"/>
+        <location filename="../src/ui/TutorialOverlay.cpp" line="182"/>
         <source>Skip tutorial</source>
         <translation>Пропустить обучение</translation>
     </message>
     <message>
-        <location filename="../src/ui/TutorialOverlay.cpp" line="97"/>
-        <location filename="../src/ui/TutorialOverlay.cpp" line="151"/>
+        <location filename="../src/ui/TutorialOverlay.cpp" line="128"/>
+        <location filename="../src/ui/TutorialOverlay.cpp" line="183"/>
         <source>Back</source>
         <translation>Назад</translation>
     </message>
     <message>
-        <location filename="../src/ui/TutorialOverlay.cpp" line="105"/>
-        <location filename="../src/ui/TutorialOverlay.cpp" line="173"/>
+        <location filename="../src/ui/TutorialOverlay.cpp" line="136"/>
+        <location filename="../src/ui/TutorialOverlay.cpp" line="210"/>
         <source>Next</source>
         <translation>Далее</translation>
     </message>
     <message>
-        <location filename="../src/ui/TutorialOverlay.cpp" line="170"/>
+        <location filename="../src/ui/TutorialOverlay.cpp" line="207"/>
         <source>Step %1 of %2</source>
         <translation>Шаг %1 из %2</translation>
     </message>
     <message>
-        <location filename="../src/ui/TutorialOverlay.cpp" line="172"/>
+        <location filename="../src/ui/TutorialOverlay.cpp" line="209"/>
         <source>Finish</source>
         <translation>Готово</translation>
     </message>
@@ -5408,7 +5494,7 @@ Continue only if you want to change the loader version.</source>
         <translation>У вас установлена версия %1. Обновление устанавливается через менеджер пакетов вашего дистрибутива, поэтому Vanta только открывает страницу выпуска.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="2013"/>
+        <location filename="../src/ui/MainWindow.cpp" line="2204"/>
         <location filename="../src/ui/UpdateBanner.cpp" line="119"/>
         <source>%1 — %2</source>
         <translation>%1 — %2</translation>
@@ -5680,39 +5766,39 @@ Continue only if you want to change the loader version.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/LibraryView.cpp" line="100"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1062"/>
+        <location filename="../src/ui/LibraryView.cpp" line="104"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1108"/>
         <source>Add a game from a folder or executable on this computer.</source>
         <translation>Добавьте игру из папки или исполняемого файла на этом компьютере.</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1067"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1113"/>
         <source>Try another search or clear the filters.</source>
         <translation>Попробуйте другой запрос или сбросьте фильтры.</translation>
     </message>
     <message>
-        <location filename="../src/ui/LibraryView.cpp" line="152"/>
+        <location filename="../src/ui/LibraryView.cpp" line="156"/>
         <source>Import library</source>
         <translation>Импортировать библиотеку</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="887"/>
+        <location filename="../src/ui/MainWindow.cpp" line="933"/>
         <source>Filters are active</source>
         <translation>Фильтры активны</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="344"/>
-        <location filename="../src/ui/MainWindow.cpp" line="1392"/>
+        <location filename="../src/ui/MainWindow.cpp" line="362"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1540"/>
         <source>View options</source>
         <translation>Настройки вида</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1073"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1119"/>
         <source>%L1 total</source>
         <translation>Всего: %L1</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="1074"/>
+        <location filename="../src/ui/MainWindow.cpp" line="1120"/>
         <source>Showing %L1 of %L2</source>
         <translation>Показано %L1 из %L2</translation>
     </message>

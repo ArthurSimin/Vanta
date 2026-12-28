@@ -42,6 +42,8 @@ private:
     void readRequest(QLocalSocket *socket);
 
     QString m_socketPath;
+    // Beside the library, for when the runtime directory cannot be used.
+    QString m_fallbackPath;
     std::unique_ptr<QLockFile> m_lock;
     QLocalServer *m_server = nullptr;
 };

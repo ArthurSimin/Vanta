@@ -29,9 +29,15 @@ SingleInstance::SingleInstance(const QString &key, QObject *parent)
     if (directory.isEmpty())
         directory = QDir::tempPath();
     m_socketPath = QDir(directory).filePath(QStringLiteral("vanta-%1.sock").arg(QString::fromLatin1(digest)));
+    m_fallbackPath = QFileInfo(key).dir().filePath(QStringLiteral("instance.sock"));
 }
 
-SingleInstance::~SingleInstance() = default;
+SingleInstance::~SingleInstance()
+{
+    // Closing the server removes the socket file, so it has to happen while the
+    // lock still keeps the next process from creating its own.
+    delete m_server;
+}
 
 bool SingleInstance::claim()
 {
@@ -42,11 +48,19 @@ bool SingleInstance::claim()
     // and the age limit is off because a long session is not a stale one.
     m_lock = std::make_unique<QLockFile>(m_socketPath + QStringLiteral(".lock"));
     m_lock->setStaleLockTime(0);
-    if (!m_lock->tryLock(0)) {
+    if (!m_lock->tryLock(0) && m_lock->error() != QLockFile::LockFailedError) {
+        // The runtime directory is unusable, so the lock goes next to the
+        // library it protects.
+        m_socketPath = m_fallbackPath;
+        m_lock = std::make_unique<QLockFile>(m_socketPath + QStringLiteral(".lock"));
+        m_lock->setStaleLockTime(0);
+        m_lock->tryLock(0);
+    }
+    if (!m_lock->isLocked()) {
         const bool heldElsewhere = m_lock->error() == QLockFile::LockFailedError;
         m_lock.reset();
-        // An unwritable runtime directory says nothing about another process,
-        // so Vanta starts normally instead of waiting for one.
+        // Without write access to that folder either, no process can save the
+        // library, so there is nothing a second window could overwrite.
         return !heldElsewhere;
     }
 
@@ -56,7 +70,10 @@ bool SingleInstance::claim()
     m_server = new QLocalServer(this);
     m_server->setSocketOptions(QLocalServer::UserAccessOption);
     connect(m_server, &QLocalServer::newConnection, this, &SingleInstance::acceptConnections);
-    m_server->listen(m_socketPath);
+    // The lock alone still keeps the library safe. Later starts then say that
+    // Vanta is open instead of handing over their files.
+    if (!m_server->listen(m_socketPath))
+        qWarning("Vanta cannot receive files from later starts: %s", qPrintable(m_server->errorString()));
     return true;
 }
 

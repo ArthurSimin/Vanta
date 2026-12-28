@@ -7,6 +7,7 @@
 #include <QApplication>
 #include <QIcon>
 #include <QLocale>
+#include <QMessageBox>
 #include <QTimer>
 
 int main(int argc, char *argv[])
@@ -36,12 +37,21 @@ int main(int argc, char *argv[])
 
     Storage storage;
     SingleInstance instance(storage.settingsPath());
-    if (!instance.claim()) {
+    while (!instance.claim()) {
         if (instance.forward(files, qEnvironmentVariable("XDG_ACTIVATION_TOKEN")))
             return 0;
-        // Nobody answered: the other process was quitting or is stuck. Take over
-        // if it is gone by now, and start either way so the user gets a window.
-        instance.claim();
+        // The other process was quitting, or it is stuck. A second window would
+        // overwrite what the first one saves, so there is none until it is gone.
+        if (instance.claim())
+            break;
+        QStringList ignored;
+        I18n::install(storage.loadSettings(&ignored).language);
+        const auto reply = QMessageBox::warning(
+            nullptr, QStringLiteral("Vanta"),
+            Vanta::tr("Vanta is already open but does not respond. Close it, then try again."),
+            QMessageBox::Retry | QMessageBox::Cancel, QMessageBox::Retry);
+        if (reply != QMessageBox::Retry)
+            return 1;
     }
 
     // The catalog is installed before the first window exists, so the first

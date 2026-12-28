@@ -407,12 +407,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/Library.cpp" line="153"/>
+        <location filename="../src/core/Library.cpp" line="164"/>
         <source>Could not save the game library.</source>
         <translation>Не удалось сохранить библиотеку игр.</translation>
     </message>
     <message>
-        <location filename="../src/core/Library.cpp" line="163"/>
+        <location filename="../src/core/Library.cpp" line="173"/>
         <source>Could not save settings.</source>
         <translation>Не удалось сохранить настройки.</translation>
     </message>
@@ -1785,7 +1785,7 @@ Alternatively install the portable Wine build from this dialog.</source>
         <location filename="../src/ui/OnlineFixDialog.cpp" line="262"/>
         <location filename="../src/ui/OnlineFixDialog.cpp" line="329"/>
         <location filename="../src/ui/RunnerInstallDialog.cpp" line="347"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="499"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="500"/>
         <location filename="../src/ui/SteamPromptDialog.cpp" line="79"/>
         <location filename="../src/ui/ThunderstoreDialog.cpp" line="315"/>
         <source>Cancel</source>
@@ -1845,7 +1845,7 @@ Alternatively install the portable Wine build from this dialog.</source>
         <location filename="../src/ui/AddEditDialog.cpp" line="281"/>
         <location filename="../src/ui/AddEditDialog.cpp" line="336"/>
         <location filename="../src/ui/AddEditDialog.cpp" line="348"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="255"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="256"/>
         <source>Browse…</source>
         <translation>Обзор...</translation>
     </message>
@@ -1947,25 +1947,25 @@ Alternatively install the portable Wine build from this dialog.</source>
     </message>
     <message>
         <location filename="../src/ui/AddEditDialog.cpp" line="356"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="342"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="343"/>
         <source>Use WineD3D instead of DXVK (Proton)</source>
         <translation>Использовать WineD3D вместо DXVK (Proton)</translation>
     </message>
     <message>
         <location filename="../src/ui/AddEditDialog.cpp" line="357"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="340"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="341"/>
         <source>Enable Proton native Wayland</source>
         <translation>Включить нативный Wayland в Proton</translation>
     </message>
     <message>
         <location filename="../src/ui/AddEditDialog.cpp" line="358"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="336"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="337"/>
         <source>Enable Steam overlay environment</source>
         <translation>Включить окружение оверлея Steam</translation>
     </message>
     <message>
         <location filename="../src/ui/AddEditDialog.cpp" line="359"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="338"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="339"/>
         <source>Wrap Proton with SteamLinuxRuntime</source>
         <translation>Обернуть Proton в SteamLinuxRuntime</translation>
     </message>
@@ -2037,7 +2037,7 @@ Alternatively install the portable Wine build from this dialog.</source>
     </message>
     <message>
         <location filename="../src/ui/AddEditDialog.cpp" line="421"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="391"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="392"/>
         <location filename="../src/ui/UmuInstallDialog.cpp" line="15"/>
         <location filename="../src/ui/UmuInstallDialog.cpp" line="95"/>
         <location filename="../src/ui/UmuInstallDialog.cpp" line="121"/>
@@ -2061,7 +2061,7 @@ Alternatively install the portable Wine build from this dialog.</source>
     </message>
     <message>
         <location filename="../src/ui/AddEditDialog.cpp" line="454"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="379"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="380"/>
         <source>gamescope arguments</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2077,7 +2077,7 @@ Alternatively install the portable Wine build from this dialog.</source>
     </message>
     <message>
         <location filename="../src/ui/AddEditDialog.cpp" line="465"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="426"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="427"/>
         <source>Tools</source>
         <translation>Инструменты</translation>
     </message>
@@ -2113,19 +2113,19 @@ Alternatively install the portable Wine build from this dialog.</source>
     </message>
     <message>
         <location filename="../src/ui/AddEditDialog.cpp" line="509"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="698"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="701"/>
         <source>umu-run: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/AddEditDialog.cpp" line="510"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="699"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="702"/>
         <source>%1 at %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/AddEditDialog.cpp" line="512"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="701"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="704"/>
         <source>(installed by Vanta)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2430,8 +2430,8 @@ Alternatively install the portable Wine build from this dialog.</source>
     </message>
     <message>
         <location filename="../src/core/QuickAdd.cpp" line="156"/>
-        <source>The default Wine build is missing (%1), so the system Wine is used.</source>
-        <translation>Сборка Wine по умолчанию не найдена (%1), поэтому используется системный Wine.</translation>
+        <source>The default Wine build is missing (%1), so the custom or system Wine is used.</source>
+        <translation>Сборка Wine по умолчанию не найдена (%1), поэтому используется пользовательский или системный Wine.</translation>
     </message>
     <message>
         <location filename="../src/core/QuickAdd.cpp" line="162"/>
@@ -2764,7 +2764,7 @@ Alternatively install the portable Wine build from this dialog.</source>
         <location filename="../src/ui/GameDetailsDialog.cpp" line="352"/>
         <location filename="../src/ui/LogsDialog.cpp" line="98"/>
         <location filename="../src/ui/ModManagerDialog.cpp" line="205"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="453"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="454"/>
         <source>Open folder</source>
         <translation>Открыть папку</translation>
     </message>
@@ -3376,7 +3376,7 @@ The launch log has the full command and any output from the process. Open it now
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="739"/>
         <location filename="../src/ui/MainWindow.cpp" line="811"/>
-        <location filename="../src/ui/SettingsDialog.cpp" line="487"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="488"/>
         <source>Port external libraries…</source>
         <translation>Перенос внешних библиотек...</translation>
     </message>
@@ -4756,164 +4756,164 @@ This will remove the runner files.</source>
         <translation>Необязательный пользовательский исполняемый файл или папка сборки Wine</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="260"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="261"/>
         <source>Custom Wine</source>
         <translation>Другой Wine</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="266"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="267"/>
         <source>Custom Proton paths</source>
         <translation>Свои пути к Proton</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="270"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="271"/>
         <source>Add folder…</source>
         <translation>Добавить папку...</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="274"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="275"/>
         <source>Remove</source>
         <translation>Удалить</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="281"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="282"/>
         <source>Download or install runners…</source>
         <translation>Скачать или установить раннеры...</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="291"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="292"/>
         <source>Wine log detail</source>
         <translation>Детализация журнала Wine</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="293"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="294"/>
         <source>Controls how much Wine writes to the launch log. “Errors only” keeps real failures visible without the fixme noise. Every launch keeps the full output in the log viewer, so raising this is only useful while diagnosing a problem.</source>
         <translation>Определяет, сколько Wine пишет в журнал запуска. «Только ошибки» сохраняет видимыми реальные сбои без шума fixme. Каждый запуск сохраняет полный вывод в просмотрщике журнала, поэтому повышать этот уровень стоит только при диагностике проблемы.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="303"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="304"/>
         <source>Vanta also detects runners installed by Steam, Lutris, Heroic and Bottles, including Flatpak installations. Detected runners are available in the game editor without extra setup.</source>
         <translation>Vanta также обнаруживает раннеры, установленные Steam, Lutris, Heroic и Bottles, включая установки Flatpak. Обнаруженные раннеры доступны в редакторе игры без дополнительной настройки.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="306"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="307"/>
         <location filename="../src/ui/Sidebar.cpp" line="562"/>
         <source>Runners</source>
         <translation>Раннеры</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="311"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="312"/>
         <source>Quick add creates an entry straight from an executable. New Windows games start with these defaults, in Quick add and in the game editor, and every game can be changed afterwards. Native Linux games run directly.</source>
         <translation>Быстрое добавление создаёт запись прямо из исполняемого файла. Новые игры для Windows получают эти параметры и при быстром добавлении, и в редакторе; каждую игру можно изменить позже. Нативные игры для Linux запускаются напрямую.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="322"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="323"/>
         <source>Default runner</source>
         <translation>Раннер по умолчанию</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="334"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="335"/>
         <source>Default build</source>
         <translation>Сборка по умолчанию</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="337"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="338"/>
         <source>Proton options</source>
         <translation>Параметры Proton</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="345"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="346"/>
         <source>umu-launcher, GameMode, MangoHud and gamescope have their own defaults in the Tools tab. Games you already added keep their settings.</source>
         <translation>Для umu-launcher, GameMode, MangoHud и gamescope есть отдельные параметры по умолчанию на вкладке «Инструменты». Уже добавленные игры сохраняют свои настройки.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="348"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="349"/>
         <source>Adding games</source>
         <translation>Добавление игр</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="353"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="354"/>
         <source>These defaults apply to every game whose Tools tab says “Use the default”. A game can override each one in either direction.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="357"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="358"/>
         <source>Run Proton games through umu-launcher</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="360"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="361"/>
         <source>umu-launcher applies the game&apos;s protonfixes without Steam. It only affects games that use the Proton runner.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="364"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="365"/>
         <source>Wrap launches with GameMode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="368"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="369"/>
         <source>Wrap launches with MangoHud</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="372"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="373"/>
         <source>Wrap launches with gamescope</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="382"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="383"/>
         <source>A wrapper that is not installed is reported in the launch log and the game starts without it. Vanta never downloads gamescope, MangoHud or GameMode.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="401"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="402"/>
         <source>Remove the umu-launcher Vanta installed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="411"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="412"/>
         <source>Remove umu-launcher</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="412"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="413"/>
         <source>Remove the umu-launcher copy Vanta installed?
 This only deletes the copy in Vanta&apos;s own folder and never touches a umu-run from your distribution.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="423"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="424"/>
         <source>A umu-run from your distribution is used first and is never touched by Vanta. Removing only deletes the copy Vanta installed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="431"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="432"/>
         <source>Fetch missing cover art automatically when a game is added</source>
         <translation>Автоматически загружать отсутствующие обложки при добавлении игры</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="437"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="438"/>
         <source>SteamGridDB API key</source>
         <translation>Ключ API SteamGridDB</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="439"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="440"/>
         <source>Covers are taken from the game&apos;s own Steam library art when Vanta can match the release, and from SteamGridDB otherwise. Vanta ships with a working SteamGridDB key, so the field can stay empty; paste your own key from steamgriddb.com/profile/preferences/api if you want the lookups to use your account instead. Names are matched fuzzily, so a typo like “Testris” still resolves to “Tetris”.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="460"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="461"/>
         <source>Cover folder</source>
         <translation>Папка обложек</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="461"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="462"/>
         <source>Covers</source>
         <translation>Обложки</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="469"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="470"/>
         <source>Library: %1
 Settings: %2
 Scan cache: %3</source>
@@ -4922,82 +4922,82 @@ Scan cache: %3</source>
 Кэш сканирования: %3</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="471"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="472"/>
         <source>Data files</source>
         <translation>Файлы данных</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="473"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="474"/>
         <source>Vanta stores everything under the XDG config and cache directories using atomic writes. Library and settings files can be copied to another machine to move your setup.</source>
         <translation>Vanta хранит все данные в каталогах конфигурации и кэша XDG, используя атомарную запись. Файлы библиотеки и настроек можно скопировать на другой компьютер, чтобы перенести вашу конфигурацию.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="482"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="483"/>
         <source>External library porting</source>
         <translation>Перенос из внешних библиотек</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="484"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="485"/>
         <source>Scan your machine for installed games from Lutris and Heroic Games Launcher, and import them into Vanta automatically.</source>
         <translation>Находить на вашем компьютере игры, установленные через Lutris и Heroic Games Launcher, и автоматически переносить их в Vanta.</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="494"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="495"/>
         <source>Data</source>
         <translation>Данные</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="504"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="505"/>
         <source>Save settings</source>
         <translation>Сохранить настройки</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="638"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="639"/>
         <source>Select a Wine executable</source>
         <translation>Выберите исполняемый файл Wine</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="646"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="649"/>
         <source>Select a Proton build folder</source>
         <translation>Выберите папку сборки Proton</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="693"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="696"/>
         <source>umu-run was not found on PATH.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="704"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="707"/>
         <source>Vanta&apos;s own copy is installed, but a system umu-run takes precedence.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="736"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="739"/>
         <source>Custom or system Wine (chosen at launch)</source>
         <translation>Пользовательский или системный Wine (выбирается при запуске)</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="741"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="744"/>
         <source>Automatic (no Proton build was found)</source>
         <translation>Автоматически (сборки Proton не найдены)</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="742"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="745"/>
         <source>Automatic — newest build, now %1</source>
         <translation>Автоматически — новейшая сборка, сейчас %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="755"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="758"/>
         <source>%1 (missing)</source>
         <translation>%1 (не найдено)</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="775"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="778"/>
         <source>Detected Wine builds: %1</source>
         <translation>Найденные сборки Wine: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsDialog.cpp" line="776"/>
+        <location filename="../src/ui/SettingsDialog.cpp" line="779"/>
         <source>Detected Proton builds: %1</source>
         <translation>Обнаруженные сборки Proton: %1</translation>
     </message>
@@ -5801,6 +5801,11 @@ Continue only if you want to change the loader version.</source>
         <location filename="../src/ui/MainWindow.cpp" line="1120"/>
         <source>Showing %L1 of %L2</source>
         <translation>Показано %L1 из %L2</translation>
+    </message>
+    <message>
+        <location filename="../src/main.cpp" line="51"/>
+        <source>Vanta is already open but does not respond. Close it, then try again.</source>
+        <translation>Vanta уже открыта, но не отвечает. Закройте её и попробуйте снова.</translation>
     </message>
 </context>
 </TS>

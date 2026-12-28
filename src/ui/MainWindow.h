@@ -1,9 +1,11 @@
 #pragma once
 
+#include "DesktopShortcut.h"
 #include "Game.h"
 #include "OnlineFix.h"
 #include "Prerequisites.h"
 #include "Scanner.h"
+#include "StartRequest.h"
 #include "Storage.h"
 #include "Library.h"
 #include "ScanController.h"
@@ -44,7 +46,9 @@ public:
     // editor. Files already in the library are pointed out, not duplicated.
     void quickAddFiles(const QStringList &files);
     // Handles a second start that was redirected to this window.
-    void openFromAnotherStart(const QStringList &files, const QString &activationToken);
+    void openFromAnotherStart(const StartRequest &request);
+    // Does what this start of Vanta was asked to do on the command line.
+    void handleStartRequest(const StartRequest &request);
 
 protected:
     void closeEvent(QCloseEvent *event) override;
@@ -136,6 +140,7 @@ private:
     void scanLibrary(bool force);
     void toggleFavorite(const QString &gameId);
     void removeGame(const QString &gameId);
+    void createShortcut(const QString &gameId, DesktopShortcut::Location location);
     void openGameFolder(const QString &gameId);
     void openGamePrefix(const QString &gameId);
     void showGameInFileManager(const QString &path);

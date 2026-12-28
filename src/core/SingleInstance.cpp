@@ -3,8 +3,6 @@
 #include <QCryptographicHash>
 #include <QDir>
 #include <QElapsedTimer>
-#include <QFileInfo>
-#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QLocalServer>
@@ -12,7 +10,6 @@
 #include <QLockFile>
 #include <QStandardPaths>
 #include <QThread>
-#include <QUrl>
 
 namespace {
 // Far more than any file selection needs; it only bounds a misbehaving client.
@@ -77,7 +74,7 @@ bool SingleInstance::claim()
     return true;
 }
 
-bool SingleInstance::forward(const QStringList &files, const QString &activationToken, int timeoutMs) const
+bool SingleInstance::forward(const StartRequest &request, int timeoutMs) const
 {
     QElapsedTimer timer;
     timer.start();
@@ -97,36 +94,13 @@ bool SingleInstance::forward(const QStringList &files, const QString &activation
         QThread::msleep(50);
     }
 
-    QJsonObject request;
-    request.insert(QStringLiteral("files"), QJsonArray::fromStringList(files));
-    request.insert(QStringLiteral("activationToken"), activationToken);
-    socket.write(QJsonDocument(request).toJson(QJsonDocument::Compact) + '\n');
+    socket.write(QJsonDocument(request.toJson()).toJson(QJsonDocument::Compact) + '\n');
 
     while (!socket.canReadLine()) {
         if (remaining() <= 0 || !socket.waitForReadyRead(remaining()))
             return false;
     }
     return socket.readLine() == kAcknowledged;
-}
-
-QStringList SingleInstance::filesFromArguments(const QStringList &arguments)
-{
-    QStringList files;
-    bool optionsEnded = false;
-    for (const QString &argument : arguments) {
-        if (argument.isEmpty())
-            continue;
-        if (!optionsEnded && argument.startsWith(QLatin1Char('-'))) {
-            optionsEnded = argument == QStringLiteral("--");
-            continue;
-        }
-        const QUrl url(argument);
-        const QString path = url.isLocalFile() ? url.toLocalFile() : argument;
-        const QString absolute = QFileInfo(path).absoluteFilePath();
-        if (!files.contains(absolute))
-            files.append(absolute);
-    }
-    return files;
 }
 
 void SingleInstance::acceptConnections()
@@ -157,11 +131,5 @@ void SingleInstance::readRequest(QLocalSocket *socket)
     socket->flush();
     socket->disconnectFromServer();
 
-    QStringList files;
-    const QJsonArray entries = document.object().value(QStringLiteral("files")).toArray();
-    for (const QJsonValue &entry : entries) {
-        if (entry.isString())
-            files.append(entry.toString());
-    }
-    emit activated(files, document.object().value(QStringLiteral("activationToken")).toString());
+    emit activated(StartRequest::fromJson(document.object()));
 }

@@ -1,8 +1,9 @@
 #pragma once
 
+#include "StartRequest.h"
+
 #include <QObject>
 #include <QString>
-#include <QStringList>
 
 #include <memory>
 
@@ -12,7 +13,7 @@ class QLockFile;
 
 // Keeps one Vanta per configuration directory. Two processes would each hold
 // the library in memory and overwrite the other's library.json, so a second
-// start hands its files to the window that is already open and exits.
+// start hands its request to the window that is already open and exits.
 class SingleInstance : public QObject
 {
     Q_OBJECT
@@ -25,17 +26,13 @@ public:
 
     // True when this process owns the instance and now listens for others.
     bool claim();
-    // Hands files to the owner. False when the owner did not confirm in time.
-    bool forward(const QStringList &files, const QString &activationToken, int timeoutMs = 4000) const;
-
-    // Turns command line arguments into absolute local paths, relative to this
-    // process's working directory, which the owner does not share.
-    static QStringList filesFromArguments(const QStringList &arguments);
+    // Hands a request to the owner. False when it did not confirm in time.
+    bool forward(const StartRequest &request, int timeoutMs = 4000) const;
 
 signals:
-    // Another start was redirected here. The list is empty when the user only
-    // opened Vanta again, which means "show the window".
-    void activated(const QStringList &files, const QString &activationToken);
+    // Another start was redirected here. An empty request means the user only
+    // opened Vanta again, so the window should come forward.
+    void activated(const StartRequest &request);
 
 private:
     void acceptConnections();

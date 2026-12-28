@@ -1263,7 +1263,7 @@ void MainWindow::quickAddFiles(const QStringList &files)
         warn(problems.join(QStringLiteral("\n\n")));
 }
 
-void MainWindow::openFromAnotherStart(const QStringList &files, const QString &activationToken)
+void MainWindow::openFromAnotherStart(const StartRequest &request)
 {
     if (isMinimized())
         setWindowState(windowState() & ~Qt::WindowMinimized);
@@ -1272,12 +1272,33 @@ void MainWindow::openFromAnotherStart(const QStringList &files, const QString &a
     // Wayland only lets a window take focus with a token from the application
     // the user acted in. Qt reads it from the environment, where it must not
     // stay: a game started later would inherit it.
-    if (!activationToken.isEmpty())
-        qputenv("XDG_ACTIVATION_TOKEN", activationToken.toUtf8());
+    if (!request.activationToken.isEmpty())
+        qputenv("XDG_ACTIVATION_TOKEN", request.activationToken.toUtf8());
     activateWindow();
     qunsetenv("XDG_ACTIVATION_TOKEN");
-    if (!files.isEmpty())
-        quickAddFiles(files);
+    handleStartRequest(request);
+}
+
+void MainWindow::handleStartRequest(const StartRequest &request)
+{
+    if (!request.files.isEmpty())
+        quickAddFiles(request.files);
+    if (request.launchGameId.isEmpty())
+        return;
+    if (!m_library.hasGame(request.launchGameId)) {
+        warn(Vanta::tr("The game this shortcut starts is no longer in the library."));
+        return;
+    }
+    // An open dialog may be a question about another launch, and answering it
+    // later would act on the wrong game.
+    if (QApplication::activeModalWidget()) {
+        setStatusMessage(Vanta::tr("Close the open dialog, then use the shortcut again."), 12000);
+        return;
+    }
+    m_selectedGameId = request.launchGameId;
+    m_libraryView->setSelectedGame(m_selectedGameId);
+    refreshSelectionBar();
+    requestLaunch(request.launchGameId);
 }
 
 namespace {
@@ -1322,6 +1343,22 @@ void MainWindow::dropEvent(QDropEvent *event)
     // Adding can open a message box, and the application the files came from
     // stays blocked until this handler returns.
     QTimer::singleShot(0, this, [this, files] { quickAddFiles(files); });
+}
+
+void MainWindow::createShortcut(const QString &gameId, DesktopShortcut::Location location)
+{
+    bool found = false;
+    const Game game = m_library.gameById(gameId, &found);
+    if (!found)
+        return;
+    QString error;
+    if (DesktopShortcut::create(game, location, &error).isEmpty()) {
+        warn(error);
+        return;
+    }
+    setStatusMessage(location == DesktopShortcut::Location::Desktop
+                         ? Vanta::tr("Added a shortcut for %1 to the desktop.").arg(game.name)
+                         : Vanta::tr("Added %1 to the application menu.").arg(game.name));
 }
 
 void MainWindow::fetchCoverForGame(const QString &gameId, const QString &gameName)
@@ -1753,6 +1790,15 @@ void MainWindow::showContextMenu(const QString &gameId, const QPoint &globalPosi
         auto *prefixAction = menu.addAction(Vanta::tr("Open prefix folder"));
         connect(prefixAction, &QAction::triggered, this, [this, gameId] { openGamePrefix(gameId); });
     }
+    QMenu *shortcutMenu = menu.addMenu(Vanta::tr("Create shortcut"));
+    auto *menuShortcut = shortcutMenu->addAction(Vanta::tr("In the application menu"));
+    connect(menuShortcut, &QAction::triggered, this, [this, gameId] {
+        createShortcut(gameId, DesktopShortcut::Location::ApplicationMenu);
+    });
+    auto *desktopShortcut = shortcutMenu->addAction(Vanta::tr("On the desktop"));
+    connect(desktopShortcut, &QAction::triggered, this, [this, gameId] {
+        createShortcut(gameId, DesktopShortcut::Location::Desktop);
+    });
     menu.addSeparator();
     auto *removeAction = menu.addAction(Vanta::tr("Remove from library"));
     connect(removeAction, &QAction::triggered, this, [this, gameId] { removeGame(gameId); });
@@ -2424,8 +2470,8 @@ void MainWindow::removeGame(const QString &gameId)
     box.setIcon(QMessageBox::Question);
     box.setWindowTitle(Vanta::tr("Remove game"));
     box.setText(Vanta::tr("Remove %1 from the library?").arg(game.name));
-    box.setInformativeText(Vanta::tr("Game files are not touched. Only the library entry and its cached scan "
-                                          "result are removed."));
+    box.setInformativeText(Vanta::tr("Game files are not touched. Only the library entry, its cached scan result "
+                                          "and the shortcuts Vanta made for it are removed."));
     box.setStandardButtons(QMessageBox::Cancel | QMessageBox::Yes);
     box.setDefaultButton(QMessageBox::Cancel);
     if (box.exec() != QMessageBox::Yes)
@@ -2438,6 +2484,8 @@ void MainWindow::removeGame(const QString &gameId)
         warn(Vanta::tr("The game could not be removed from the library."));
         return;
     }
+    // A shortcut without its entry could only report that the game is gone.
+    DesktopShortcut::removeAll(gameId);
     if (m_selectedGameId == gameId)
         m_selectedGameId.clear();
     setStatusMessage(Vanta::tr("Removed %1.").arg(game.name));

@@ -1,6 +1,7 @@
 #include "I18n.h"
 #include "MainWindow.h"
 #include "SingleInstance.h"
+#include "StartRequest.h"
 #include "Storage.h"
 #include "Version.h"
 
@@ -33,12 +34,13 @@ int main(int argc, char *argv[])
 
     // Qt has removed its own options from arguments() by now, so what is left is
     // the program name and whatever a file manager passed along.
-    const QStringList files = SingleInstance::filesFromArguments(QApplication::arguments().mid(1));
+    StartRequest request = StartRequest::fromArguments(QApplication::arguments().mid(1));
+    request.activationToken = qEnvironmentVariable("XDG_ACTIVATION_TOKEN");
 
     Storage storage;
     SingleInstance instance(storage.settingsPath());
     while (!instance.claim()) {
-        if (instance.forward(files, qEnvironmentVariable("XDG_ACTIVATION_TOKEN")))
+        if (instance.forward(request))
             return 0;
         // The other process was quitting, or it is stuck. A second window would
         // overwrite what the first one saves, so there is none until it is gone.
@@ -63,7 +65,6 @@ int main(int argc, char *argv[])
     MainWindow window(loadWarnings);
     window.show();
     QObject::connect(&instance, &SingleInstance::activated, &window, &MainWindow::openFromAnotherStart);
-    if (!files.isEmpty())
-        QTimer::singleShot(0, &window, [&window, files] { window.quickAddFiles(files); });
+    QTimer::singleShot(0, &window, [&window, request] { window.handleStartRequest(request); });
     return app.exec();
 }

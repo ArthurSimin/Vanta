@@ -81,6 +81,8 @@ set(VANTA_CORE_SOURCES
     src/core/LaunchLogs.h
     src/core/CoverFetcher.cpp
     src/core/CoverFetcher.h
+    src/core/DesktopShortcut.cpp
+    src/core/DesktopShortcut.h
     src/core/IniFile.cpp
     src/core/IniFile.h
     src/core/Launcher.cpp
@@ -107,6 +109,8 @@ set(VANTA_CORE_SOURCES
     src/core/Scanner.h
     src/core/SingleInstance.cpp
     src/core/SingleInstance.h
+    src/core/StartRequest.cpp
+    src/core/StartRequest.h
     src/core/SteamPrecondition.cpp
     src/core/SteamPrecondition.h
     src/core/Storage.cpp

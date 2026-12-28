@@ -1,7 +1,6 @@
 #include "SingleInstance.h"
 #include "TestEnvironment.h"
 
-#include <QSignalSpy>
 #include <QThread>
 #include <QtTest>
 
@@ -14,12 +13,16 @@ private slots:
 
     void readsFileArguments()
     {
-        const QStringList files = SingleInstance::filesFromArguments(
-            {QStringLiteral("/a b.exe"), QStringLiteral("-x"), QStringLiteral("file:///c%20d.exe"),
+        const StartRequest request = StartRequest::fromArguments(
+            {QStringLiteral("/a b.exe"), QStringLiteral("-x"), QStringLiteral("--launch"),
+             QStringLiteral("some-id"), QStringLiteral("file:///c%20d.exe"),
              QStringLiteral("rel.exe"), QStringLiteral("/a b.exe"), QStringLiteral("--"),
              QStringLiteral("-dash.exe")});
         const QDir here = QDir::current();
-        QCOMPARE(files, QStringList({QStringLiteral("/a b.exe"), QStringLiteral("/c d.exe"),
+        QCOMPARE(request.launchGameId, QStringLiteral("some-id"));
+        QCOMPARE(StartRequest::fromArguments({QStringLiteral("--launch=x")}).launchGameId, QStringLiteral("x"));
+        QCOMPARE(StartRequest::fromArguments({QStringLiteral("--launch")}).launchGameId, QString());
+        QCOMPARE(request.files, QStringList({QStringLiteral("/a b.exe"), QStringLiteral("/c d.exe"),
                                      here.filePath(QStringLiteral("rel.exe")),
                                      here.filePath(QStringLiteral("-dash.exe"))}));
     }
@@ -34,18 +37,26 @@ private slots:
         QVERIFY(!second.claim());
         QVERIFY(unrelated.claim());
 
-        QSignalSpy spy(owner.get(), &SingleInstance::activated);
+        QList<StartRequest> received;
+        connect(owner.get(), &SingleInstance::activated, this,
+                [&received](const StartRequest &request) { received.append(request); });
         bool delivered = false;
         // forward() blocks, so it needs a thread of its own as the second
         // process would have.
         std::unique_ptr<QThread> thread(QThread::create([&] {
-            delivered = SingleInstance(key).forward({QStringLiteral("/z é.exe")}, QStringLiteral("token"));
+            StartRequest request;
+            request.files = QStringList{QStringLiteral("/z é.exe")};
+            request.launchGameId = QStringLiteral("id");
+            request.activationToken = QStringLiteral("token");
+            delivered = SingleInstance(key).forward(request);
         }));
         thread->start();
         QTRY_VERIFY(thread->isFinished());
         QVERIFY(delivered);
-        QCOMPARE(spy.size(), 1);
-        QCOMPARE(spy.at(0).at(0).toStringList(), QStringList({QStringLiteral("/z é.exe")}));
+        QCOMPARE(received.size(), 1);
+        QCOMPARE(received.at(0).files, QStringList({QStringLiteral("/z é.exe")}));
+        QCOMPARE(received.at(0).launchGameId, QStringLiteral("id"));
+        QCOMPARE(received.at(0).activationToken, QStringLiteral("token"));
 
         owner.reset();
         QVERIFY(second.claim());

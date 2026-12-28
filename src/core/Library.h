@@ -25,6 +25,9 @@ public:
     bool updateGame(const Game &game);
     bool removeGame(const QString &id);
     bool updateSettings(const AppSettings &settings);
+    // Swaps in a whole library. Either both files are written or the current
+    // games and settings stay.
+    bool replaceAll(const QList<Game> &games, const AppSettings &settings);
 
     Storage &storage() { return m_storage; }
     const Storage &storage() const { return m_storage; }
@@ -36,8 +39,10 @@ signals:
     void saveError(const QString &message);
 
 private:
-    bool saveLibrary();
-    bool saveSettings();
+    // Neither reports the error itself: the handler can open a dialog, and the
+    // change has to be rolled back before other code runs.
+    bool saveLibrary(QString *error) const;
+    bool saveSettings(QString *error) const;
 
     Storage &m_storage;
     QList<Game> m_games;

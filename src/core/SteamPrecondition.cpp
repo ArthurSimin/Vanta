@@ -222,10 +222,23 @@ QString SteamIntegration::steamRuntimeAppIdForProton(const QString &protonPath)
     if (QFileInfo(base).fileName() == QStringLiteral("bin"))
         base = QFileInfo(base).absolutePath();
 
+    // The build names the runtime it was made for, which beats any guess.
+    QFile manifest(QDir(base).filePath(QStringLiteral("toolmanifest.vdf")));
+    if (manifest.open(QIODevice::ReadOnly | QIODevice::Text)) {
+        static const QRegularExpression required(
+            QStringLiteral("\"require_tool_appid\"\\s+\"(\\d+)\""));
+        const QRegularExpressionMatch match = required.match(QString::fromUtf8(manifest.readAll()));
+        if (match.hasMatch())
+            return match.captured(1);
+    }
+
     int version = 11;
     QFile versionFile(QDir(base).filePath(QStringLiteral("version")));
     if (versionFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
-        const QString text = QString::fromUtf8(versionFile.readAll()).trimmed();
+        // The file reads "1774238111 GE-Proton10-34": a build timestamp, then
+        // the name. Only the name carries the Proton version.
+        const QString text = QString::fromUtf8(versionFile.readAll()).trimmed()
+                                 .section(QLatin1Char(' '), -1);
         const QRegularExpression expression(QStringLiteral("(\\d{1,2})"));
         const QRegularExpressionMatch match = expression.match(text);
         if (match.hasMatch()) {

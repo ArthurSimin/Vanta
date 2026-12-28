@@ -37,6 +37,8 @@ Vanta never downloads games or claims that a detected fix actually works.
 - [Installing](#installing)
 - [Usage](#usage)
   - [Adding a game](#adding-a-game)
+  - [Big-picture mode](#big-picture-mode)
+  - [Backup and restore](#backup-and-restore)
   - [Prefix layout](#prefix-layout)
   - [Environment rules](#environment-rules)
   - [Runner management](#runner-management)
@@ -58,7 +60,14 @@ Vanta never downloads games or claims that a detected fix actually works.
 ### Game library
 
 - **One library for everything.** Add a game by pointing Vanta at its executable. The game folder is taken from the executable's parent directory. Native, Wine, Proton, Flatpak and custom-wrapper launches are supported from the same window.
-- **Automatic platform detection.** Windows binaries are detected through their PE headers, not just their file extensions. Proton is selected automatically for detected Windows executables.
+- **Quick add.** Pick one or more executables and Vanta creates the entries at once, using the default runner and options from Settings. Every entry stays editable.
+- **Drag and drop.** Drop executables anywhere on the window to add them.
+- **Categories.** Sort games into groups of your own, shown in the sidebar.
+- **Configuration profiles.** Save a runner setup under a name and apply it to other games, or to every new one.
+- **Big-picture mode.** Browse and launch from the sofa with a controller, the arrow keys or a mouse.
+- **Desktop shortcuts.** Put a game in the application menu or on the desktop.
+- **Backup and restore.** Keep the library, settings and covers in one file.
+- **Automatic platform detection.** Windows binaries are detected through their PE headers, not just their file extensions. Windows executables start with your default runner, which is Proton unless you change it.
 - **Background scanning.** Every game is inspected on a worker thread through `QtConcurrent`. Results are cached in `scan-cache.json`, keyed by game ID and validated against the game path, folder modification time and selected executable.
 - **Runner discovery.** Vanta finds Wine and Proton builds installed by Steam, including extra Steam libraries, Lutris, Heroic and Bottles, including their Flatpak variants.
 - **Runner installation.** Install system Wine through your distribution's package manager or download portable Wine and GE-Proton releases.
@@ -330,6 +339,7 @@ This installs:
 | `vanta` | `<prefix>/bin/vanta` |
 | `vanta.svg` | `<prefix>/share/icons/hicolor/scalable/apps/vanta.svg` |
 | `vanta.desktop` | `<prefix>/share/applications/vanta.desktop` |
+| `vanta-servicemenu.desktop` | `<prefix>/share/kio/servicemenus/vanta.desktop` |
 | `README.md` | `<prefix>/share/doc/vanta/` |
 | `ONLINEFIX.md` | `<prefix>/share/doc/vanta/` |
 | `AGENTS.md` | `<prefix>/share/doc/vanta/` |
@@ -357,15 +367,64 @@ Press **Add game** (`Ctrl+N`) or the `+` button in the header.
 
 The editor contains five tabs:
 
-- **General** — name, source, executable, arguments, working folder and cover image. There is no separate game folder field: the folder is always the executable's parent directory.
-- **Runner** — runner type, platform, runner path, prefix folder, WineD3D, native Wayland, Steam overlay, SteamLinuxRuntime wrapping, BepInEx compatibility, DLL overrides and wrapper arguments.
+- **General** — name, source, executable, arguments, working folder, cover image and categories. There is no separate game folder field: the folder is always the executable's parent directory.
+- **Runner** — profile, runner type, platform, runner path, prefix folder, WineD3D, native Wayland, Steam overlay, SteamLinuxRuntime wrapping, BepInEx compatibility, DLL overrides and wrapper arguments.
 - **Tools** — umu-launcher, GameMode, MangoHud and gamescope, each either following the Settings default or overridden for this game, plus gamescope arguments.
 - **OnlineFix** — per-game mode (Auto, Force, Disabled), detection, app IDs, fix folder and Photon folder.
 - **Environment** — one `KEY=VALUE` pair per line. Blank lines and lines starting with `#` are ignored.
 
-Point the executable row at a `.exe` and Vanta selects Proton plus the Windows platform automatically. A native Linux binary selects Native instead.
+Point the executable row at a `.exe` and Vanta selects your default runner plus the Windows platform automatically. A native Linux binary selects Native instead.
 
 These are defaults and can be changed in the Runner tab.
+
+#### Quick add
+
+Quick add skips the editor. Open it from the arrow beside **Add game**, from the main menu, or with `Ctrl+Shift+N`, then choose one or more executables.
+
+- Windows executables use the runner, build and Proton options from **Settings → Adding games**. Without a chosen build, Vanta uses the newest GE-Proton it finds, or the newest other Proton build.
+- Native Linux executables run directly and must be marked as executable.
+- The name comes from the file, or from the game folder when the file name says little, as with `Game.exe`.
+- A file that is already in the library is selected instead of being added twice.
+
+Changing the defaults never changes games you already added.
+
+You can also drop executables from a file manager anywhere on the window. A folder is not searched; drop the executable inside it.
+
+#### File manager and command line
+
+In KDE's Dolphin, right-click an executable and choose **Add to Vanta**. In other file managers, use **Open with** and choose Vanta. Both use Quick add, and so does the command line:
+
+```bash
+vanta "/path/to/Game.exe"
+```
+
+Only one Vanta window runs at a time. Starting it again brings the open window forward and hands it the files.
+
+| Option | Effect |
+|---|---|
+| `--launch <game id>` | Starts a game from the library. Desktop shortcuts use this. |
+| `--big-picture` | Opens in big-picture mode. |
+| `--version` | Prints the version. |
+
+#### Desktop shortcuts
+
+Right-click a game and choose **Create shortcut** to put it in the application menu or on the desktop. The shortcut starts the game through Vanta, so its runner, tools and playtime work as usual. GNOME may ask you to allow a new desktop icon to launch.
+
+Removing a game from the library also removes the shortcuts Vanta made for it. Shortcuts you made yourself are never touched.
+
+#### Categories
+
+Right-click a game and choose **Categories**, or type names separated by commas in the editor. Each category gets a sidebar entry while at least one game uses it, and searching for its name finds its games.
+
+#### Configuration profiles
+
+A profile stores the runner and build, the Proton options, the tool choices, the gamescope arguments and the environment variables. It holds nothing specific to one game, such as a prefix or DLL overrides.
+
+- **Save:** set up a Windows game in the editor and press **Save as profile…** in the Runner tab.
+- **Apply:** choose the profile in the Runner tab, or right-click a game and choose **Apply profile**. Environment variables are added to the game's own; everything else is replaced.
+- **Use for new games:** choose a default profile in **Settings → Adding games**, where profiles can also be removed.
+
+Changing or removing a profile does not change games it was applied to. If its build is no longer installed, Vanta uses another one and says so.
 
 #### Cover art
 
@@ -415,6 +474,26 @@ The game details sheet still reports what was detected and explains that the mod
 Nothing is applied silently. Every file Vanta modifies is backed up first, and detection is never proof that a fix works.
 
 See [ONLINEFIX.md](ONLINEFIX.md).
+
+### Big-picture mode
+
+Press `F11`, choose **Big picture** in the main menu, or start Vanta with `--big-picture`.
+
+| Action | Controller | Keyboard |
+|---|---|---|
+| Move | D-pad or left stick | Arrow keys |
+| Play or stop | A | `Enter` |
+| Leave | B | `Esc` |
+| Favorite | X or Y | `F` |
+| Switch list | LB / RB | `Tab` or `Page Up` / `Page Down` |
+
+The names follow an Xbox controller; others use the buttons in the same positions. The controller only works in big-picture mode, and Vanta ignores it while a game has the focus. Vanta reads `/dev/input/js*`, so the kernel's `joydev` module has to be available.
+
+### Backup and restore
+
+**Back up library…** in the main menu writes your games, settings, profiles and covers to one `.vantabackup` file. Game files, prefixes and your SteamGridDB key are not included.
+
+**Restore library…** replaces the current library and settings after asking. Vanta first saves what you have to `$XDG_CONFIG_HOME/vanta/backups/`, and keeps the key and window size of this computer. Paths are restored as they were, so games stored elsewhere on a new computer need their executable chosen again.
 
 ### Prefix layout
 
@@ -711,11 +790,14 @@ Vanta follows the XDG Base Directory specification.
 |---|---|
 | Library | `$XDG_CONFIG_HOME/vanta/library.json` |
 | Settings | `$XDG_CONFIG_HOME/vanta/settings.json` |
+| Copies made before a restore | `$XDG_CONFIG_HOME/vanta/backups/` |
 | Scan cache | `$XDG_CACHE_HOME/vanta/scan-cache.json` |
 | Managed runners | `$XDG_DATA_HOME/vanta/runners/` |
 | Managed umu-launcher | `$XDG_DATA_HOME/vanta/tools/umu/` |
 | Downloaded cover art | `$XDG_DATA_HOME/vanta/covers/` |
 | Launch logs | `$XDG_DATA_HOME/vanta/logs/<game id>/` |
+| Shortcut icons | `$XDG_DATA_HOME/vanta/icons/` |
+| Application menu shortcuts you create | `$XDG_DATA_HOME/applications/vanta-game-*.desktop` |
 
 All JSON is written atomically using `QSaveFile`.
 
@@ -798,6 +880,16 @@ Build and contribution conventions are documented in:
 - [AGENTS.md](AGENTS.md) — authoritative project instructions, architecture rules and coding conventions.
 - [CLAUDE.md](CLAUDE.md) — supplementary guidance for Claude users.
 
+### Tests
+
+The core has unit tests that run without a display and only touch temporary directories:
+
+```bash
+cmake -S . -B build -G Ninja -DVANTA_BUILD_TESTS=ON
+cmake --build build -j"$(nproc)"
+ctest --test-dir build --output-on-failure
+```
+
 ### Continuous integration
 
 GitHub Actions runs the CI workflow on pushes to `main`, pull requests and manual dispatches.
@@ -807,6 +899,7 @@ The workflow:
 - Builds Release configurations with GCC and Clang.
 - Uses Qt 6.2.4.
 - Fails if compiler warnings or errors are found.
+- Runs the unit tests.
 - Runs a headless startup smoke test using Xvfb and isolated XDG directories.
 
 See [GitHub Actions](https://github.com/ArthurSimin/Vanta/actions) for build results.

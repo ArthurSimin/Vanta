@@ -399,6 +399,8 @@ QNetworkRequest CoverFetcher::makeRequest(const QUrl &url) const
     request.setHeader(QNetworkRequest::UserAgentHeader, QStringLiteral("Vanta/1.0"));
     request.setAttribute(QNetworkRequest::RedirectPolicyAttribute,
                          QNetworkRequest::NoLessSafeRedirectPolicy);
+    // Without a limit one stalled lookup blocks every cover queued behind it.
+    request.setTransferTimeout(20000);
     return request;
 }
 
@@ -470,10 +472,11 @@ void CoverFetcher::fetchCover(const QString &gameId, const QString &gameName)
 
 void CoverFetcher::listCoverArt(const QString &gameId, const QString &gameName)
 {
-    m_mode = Mode::ListArtworks;
-    m_steamArt = CoverArt();
     if (gameId.isEmpty() || gameName.trimmed().isEmpty())
         return;
+    requeueActiveFetch(gameId);
+    m_mode = Mode::ListArtworks;
+    m_steamArt = CoverArt();
     if (m_reply) {
         cleanupReply();
     }
@@ -487,15 +490,33 @@ void CoverFetcher::listCoverArt(const QString &gameId, const QString &gameName)
 
 void CoverFetcher::downloadCoverArt(const QString &gameId, const CoverArt &art)
 {
-    m_mode = Mode::SaveFirst;
     if (gameId.isEmpty() || art.fullUrl.isEmpty())
         return;
+    requeueActiveFetch(gameId);
+    // An automatic lookup for this game would replace the art just chosen.
+    for (int index = m_fetchQueue.size() - 1; index >= 0; --index) {
+        if (m_fetchQueue.at(index).first == gameId)
+            m_fetchQueue.removeAt(index);
+    }
+    m_mode = Mode::SaveFirst;
     if (m_reply) {
         cleanupReply();
     }
     m_pendingGameId = gameId;
+    // Empty marks a download the user picked, which must never be repeated as
+    // an automatic lookup.
+    m_pendingGameName.clear();
     emit started(gameId);
     downloadImage(gameId, art.fullUrl);
+}
+
+void CoverFetcher::requeueActiveFetch(const QString &interruptingGameId)
+{
+    if (!m_reply || m_mode != Mode::SaveFirst || m_pendingGameName.isEmpty()
+        || m_pendingGameId == interruptingGameId) {
+        return;
+    }
+    m_fetchQueue.prepend(qMakePair(m_pendingGameId, m_pendingGameName));
 }
 
 void CoverFetcher::resumeQueue()
@@ -823,6 +844,8 @@ void CoverFetcher::downloadThumbnail(const QString &gridId, const QString &thumb
     request.setHeader(QNetworkRequest::UserAgentHeader, QStringLiteral("Vanta/1.0"));
     request.setAttribute(QNetworkRequest::RedirectPolicyAttribute,
                          QNetworkRequest::NoLessSafeRedirectPolicy);
+
+    request.setTransferTimeout(20000);
 
     // Thumbnails are fetched concurrently: the picker asks for every artwork at
     // once, so serialising or cancelling previous requests would starve the grid.

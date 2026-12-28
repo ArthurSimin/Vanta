@@ -4,6 +4,7 @@
 #include "I18n.h"
 #include "IconFactory.h"
 #include "LaunchPlan.h"
+#include "QuickAdd.h"
 #include "RunnerDetector.h"
 #include "Scanner.h"
 #include "OnlineFix.h"
@@ -20,7 +21,9 @@
 #include <QFormLayout>
 #include <QFrame>
 #include <QHBoxLayout>
+#include <QInputDialog>
 #include <QLabel>
+#include <QMessageBox>
 #include <QLineEdit>
 #include <QPlainTextEdit>
 #include <QProcess>
@@ -82,11 +85,12 @@ QFormLayout *formFor(QWidget *content)
 }
 
 AddEditDialog::AddEditDialog(const Game &game, bool adding, const AppSettings &settings,
-                             ThemeManager *theme, QWidget *parent)
+                             const QStringList &knownCategories, ThemeManager *theme, QWidget *parent)
     : VantaDialog(adding ? Vanta::tr("Add game") : Vanta::tr("Edit game"), theme, parent)
     , m_game(game)
     , m_adding(adding)
     , m_settings(settings)
+    , m_knownCategories(knownCategories)
 {
     setObjectName(QStringLiteral("addEditDialog"));
     setMinimumSize(800, 650);
@@ -291,6 +295,13 @@ void AddEditDialog::buildGeneralTab()
     m_coverStatus->setVisible(false);
     form->addRow(QString(), m_coverStatus);
 
+    m_categoriesEdit = new QLineEdit(content);
+    m_categoriesEdit->setObjectName(QStringLiteral("categoriesEdit"));
+    m_categoriesEdit->setPlaceholderText(Vanta::tr("Optional, separated by commas"));
+    if (!m_knownCategories.isEmpty())
+        m_categoriesEdit->setToolTip(Vanta::tr("In use: %1").arg(m_knownCategories.join(QStringLiteral(", "))));
+    form->addRow(Vanta::tr("Categories"), m_categoriesEdit);
+
     m_favoriteCheck = new QCheckBox(Vanta::tr("Mark this game as a favorite"), content);
     form->addRow(QString(), m_favoriteCheck);
 
@@ -304,6 +315,26 @@ void AddEditDialog::buildRunnerTab()
 {
     auto *content = new QWidget;
     auto *form = formFor(content);
+
+    auto *profileRow = new QWidget(content);
+    auto *profileLayout = new QHBoxLayout(profileRow);
+    profileLayout->setContentsMargins(0, 0, 0, 0);
+    profileLayout->setSpacing(7);
+    m_profileCombo = new QComboBox(profileRow);
+    m_profileCombo->setObjectName(QStringLiteral("profileCombo"));
+    m_profileCombo->setToolTip(Vanta::tr("Fills in the runner, its options, the tools and the environment "
+                                         "variables from a saved profile."));
+    profileLayout->addWidget(m_profileCombo, 1);
+    m_saveProfileButton = new QPushButton(Vanta::tr("Save as profile…"), profileRow);
+    m_saveProfileButton->setCursor(Qt::PointingHandCursor);
+    m_saveProfileButton->setAutoDefault(false);
+    UiHelp::makeFlat(m_saveProfileButton);
+    profileLayout->addWidget(m_saveProfileButton);
+    form->addRow(Vanta::tr("Profile"), profileRow);
+    connect(m_profileCombo, QOverload<int>::of(&QComboBox::activated), this,
+            &AddEditDialog::applyChosenProfile);
+    connect(m_saveProfileButton, &QPushButton::clicked, this, &AddEditDialog::saveAsProfile);
+    refreshProfiles();
 
     m_runnerCombo = new QComboBox(content);
     m_runnerCombo->addItem(runnerDisplayName(RunnerType::Native), static_cast<int>(RunnerType::Native));
@@ -607,30 +638,12 @@ void AddEditDialog::loadFromGame()
     m_workingDirectoryEdit->setText(m_game.workingDirectory);
     m_coverEdit->setText(m_game.coverPath);
     m_favoriteCheck->setChecked(m_game.favorite);
+    m_categoriesEdit->setText(m_game.categories.join(QStringLiteral(", ")));
 
-    const int runnerIndex = m_runnerCombo->findData(static_cast<int>(m_game.runner));
-    m_runnerCombo->setCurrentIndex(runnerIndex >= 0 ? runnerIndex : 0);
-    const int platformIndex = m_platformCombo->findData(static_cast<int>(m_game.platform));
-    m_platformCombo->setCurrentIndex(platformIndex >= 0 ? platformIndex : 0);
-    m_runnerPathEdit->setText(m_game.runnerPath);
     m_prefixEdit->setText(m_game.winePrefix);
-    m_wineD3DCheck->setChecked(m_game.wineD3D);
-    m_nativeWaylandCheck->setChecked(m_game.nativeWayland);
-    m_steamOverlayCheck->setChecked(m_game.steamOverlay);
-    m_steamRuntimeCheck->setChecked(m_game.useSteamRuntime);
     m_bepInExCheck->setChecked(m_game.bepinexCompatibility);
     m_overridesEdit->setText(m_game.wineDllOverrides);
     m_preArgumentsEdit->setText(m_game.preArguments);
-
-    const auto selectToggle = [](QComboBox *combo, ToolToggle value) {
-        const int index = combo->findData(static_cast<int>(value));
-        combo->setCurrentIndex(index >= 0 ? index : 0);
-    };
-    selectToggle(m_umuCombo, m_game.umuToggle);
-    selectToggle(m_gameModeCombo, m_game.gameModeToggle);
-    selectToggle(m_mangoHudCombo, m_game.mangoHudToggle);
-    selectToggle(m_gamescopeCombo, m_game.gamescopeToggle);
-    m_gamescopeArgsEdit->setText(m_game.gamescopeArguments);
 
     const int modeIndex = m_onlineFixModeCombo->findData(static_cast<int>(m_game.onlineFixMode));
     m_onlineFixModeCombo->setCurrentIndex(modeIndex >= 0 ? modeIndex : 0);
@@ -638,7 +651,119 @@ void AddEditDialog::loadFromGame()
     m_fakeAppIdEdit->setText(m_game.fakeAppId);
     m_fixPathEdit->setText(m_game.fixPath);
     m_photonDirectoryEdit->setText(m_game.photonLauncherDir);
-    m_environmentEdit->setPlainText(UiHelp::environmentToText(m_game.environment));
+    loadRunnerFields(m_game);
+}
+
+void AddEditDialog::loadRunnerFields(const Game &game)
+{
+    // The build list picks its entry from the path, so that comes first.
+    m_runnerPathEdit->setText(game.runnerPath);
+    const int runnerIndex = m_runnerCombo->findData(static_cast<int>(game.runner));
+    m_runnerCombo->setCurrentIndex(runnerIndex >= 0 ? runnerIndex : 0);
+    const int platformIndex = m_platformCombo->findData(static_cast<int>(game.platform));
+    m_platformCombo->setCurrentIndex(platformIndex >= 0 ? platformIndex : 0);
+    m_wineD3DCheck->setChecked(game.wineD3D);
+    m_nativeWaylandCheck->setChecked(game.nativeWayland);
+    m_steamOverlayCheck->setChecked(game.steamOverlay);
+    m_steamRuntimeCheck->setChecked(game.useSteamRuntime);
+
+    const auto selectToggle = [](QComboBox *combo, ToolToggle value) {
+        const int index = combo->findData(static_cast<int>(value));
+        combo->setCurrentIndex(index >= 0 ? index : 0);
+    };
+    selectToggle(m_umuCombo, game.umuToggle);
+    selectToggle(m_gameModeCombo, game.gameModeToggle);
+    selectToggle(m_mangoHudCombo, game.mangoHudToggle);
+    selectToggle(m_gamescopeCombo, game.gamescopeToggle);
+    m_gamescopeArgsEdit->setText(game.gamescopeArguments);
+    m_environmentEdit->setPlainText(UiHelp::environmentToText(game.environment));
+}
+
+Game AddEditDialog::runnerFieldsFromForm() const
+{
+    const auto toggle = [](const QComboBox *combo) {
+        return static_cast<ToolToggle>(combo->currentData().toInt());
+    };
+    Game game;
+    game.runner = static_cast<RunnerType>(m_runnerCombo->currentData().toInt());
+    game.platform = static_cast<Platform>(m_platformCombo->currentData().toInt());
+    game.runnerPath = m_runnerPathEdit->text().trimmed();
+    game.wineD3D = m_wineD3DCheck->isChecked();
+    game.nativeWayland = m_nativeWaylandCheck->isChecked();
+    game.steamOverlay = m_steamOverlayCheck->isChecked();
+    game.useSteamRuntime = m_steamRuntimeCheck->isChecked();
+    game.umuToggle = toggle(m_umuCombo);
+    game.gameModeToggle = toggle(m_gameModeCombo);
+    game.mangoHudToggle = toggle(m_mangoHudCombo);
+    game.gamescopeToggle = toggle(m_gamescopeCombo);
+    game.gamescopeArguments = m_gamescopeArgsEdit->text().trimmed();
+    UiHelp::parseEnvironment(m_environmentEdit->toPlainText(), &game.environment);
+    return game;
+}
+
+void AddEditDialog::refreshProfiles()
+{
+    m_profileCombo->clear();
+    m_profileCombo->addItem(m_settings.profiles.isEmpty() ? Vanta::tr("No profiles saved yet")
+                                                          : Vanta::tr("Choose a profile to apply"));
+    for (const ConfigProfile &profile : m_settings.profiles)
+        m_profileCombo->addItem(profile.name, profile.name);
+    m_profileCombo->setEnabled(!m_settings.profiles.isEmpty());
+}
+
+void AddEditDialog::applyChosenProfile()
+{
+    const ConfigProfile *profile = m_settings.profile(m_profileCombo->currentData().toString());
+    if (!profile)
+        return;
+    m_errorLabel->setVisible(false);
+    Game fields = runnerFieldsFromForm();
+    QString error;
+    QStringList notes;
+    const bool usable = QuickAdd::applyProfile(fields, *profile, m_settings, &error, &notes);
+    loadRunnerFields(fields);
+    updateRunnerUi();
+    // The fields are filled in either way, so the user can correct them here.
+    if (!usable)
+        showError(error, -1);
+    else if (!notes.isEmpty())
+        showError(notes.join(QLatin1Char(' ')), -1);
+}
+
+void AddEditDialog::saveAsProfile()
+{
+    QMap<QString, QString> environment;
+    QString message;
+    if (!UiHelp::parseEnvironment(m_environmentEdit->toPlainText(), &environment, &message)) {
+        showError(message, -1);
+        return;
+    }
+    bool accepted = false;
+    const QString name = QInputDialog::getText(this, Vanta::tr("Save as profile"), Vanta::tr("Profile name"),
+                                               QLineEdit::Normal, m_profileCombo->currentData().toString(),
+                                               &accepted).simplified();
+    if (!accepted || name.isEmpty())
+        return;
+
+    const ConfigProfile profile = ConfigProfile::fromGame(name, runnerFieldsFromForm());
+    bool replaced = false;
+    for (ConfigProfile &existing : m_settings.profiles) {
+        if (existing.name != name)
+            continue;
+        const auto reply = QMessageBox::question(
+            this, Vanta::tr("Save as profile"),
+            Vanta::tr("Replace the profile “%1”? Games that already use its values keep them.").arg(name),
+            QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
+        if (reply != QMessageBox::Yes)
+            return;
+        existing = profile;
+        replaced = true;
+    }
+    if (!replaced)
+        m_settings.profiles.append(profile);
+    refreshProfiles();
+    m_profileCombo->setCurrentIndex(m_profileCombo->findData(name));
+    emit profilesChanged(m_settings.profiles);
 }
 
 void AddEditDialog::updateRunnerUi()
@@ -649,6 +774,8 @@ void AddEditDialog::updateRunnerUi()
     const bool native = runner == RunnerType::Native;
 
     m_runnerPathEdit->setEnabled(!native);
+    // A profile describes how to run a Windows game.
+    m_saveProfileButton->setEnabled(wineLike);
     m_prefixEdit->setEnabled(wineLike);
     m_prefixBrowseButton->setVisible(wineLike);
     m_wineD3DCheck->setEnabled(proton);
@@ -835,13 +962,13 @@ void AddEditDialog::browseExecutable()
         ? QDir::homePath() : QFileInfo(m_executableEdit->text()).absolutePath();
     const QString file = QFileDialog::getOpenFileName(
         this, Vanta::tr("Choose game executable"), start,
-        QStringLiteral("Windows executables (*.exe);;All files (*)"));
+        Vanta::tr("Windows executables (*.exe);;All files (*)"));
     if (file.isEmpty())
         return;
     m_executableEdit->setText(file);
     const QFileInfo info(file);
     if (m_nameEdit->text().trimmed().isEmpty())
-        m_nameEdit->setText(info.completeBaseName());
+        m_nameEdit->setText(QuickAdd::suggestedName(info.absoluteFilePath()));
     applyDetectedRunner(file);
     refreshDetection(false);
 }
@@ -876,17 +1003,28 @@ void AddEditDialog::applyDetectedRunner(const QString &executable)
         const auto current = static_cast<RunnerType>(m_runnerCombo->currentData().toInt());
         if (current != RunnerType::Wine && current != RunnerType::Proton
             && current != RunnerType::Flatpak && current != RunnerType::Custom) {
-            selectRunner(RunnerType::Proton);
+            // Start from the same defaults as Quick add. A runner without a
+            // usable build still gets selected: this form lets the user fix it.
+            Game defaults = runnerFieldsFromForm();
+            QuickAdd::applyWindowsDefaults(defaults, m_settings);
+            if (m_adding) {
+                loadRunnerFields(defaults);
+            } else {
+                m_runnerPathEdit->setText(defaults.runnerPath);
+                selectRunner(defaults.runner);
+            }
         }
         selectPlatform(Platform::Windows);
         if (m_detectedRunner) {
+            const auto selected = static_cast<RunnerType>(m_runnerCombo->currentData().toInt());
             m_detectedRunner->setText(
-                Vanta::tr("Windows executable detected — Proton selected. Change the runner in the Runner tab if needed."));
+                Vanta::tr("Windows executable detected — runner: %1. Change it in the Runner tab if needed.")
+                    .arg(runnerDisplayName(selected)));
             m_detectedRunner->setVisible(true);
         }
     } else {
         const auto current = static_cast<RunnerType>(m_runnerCombo->currentData().toInt());
-        if (current == RunnerType::Proton)
+        if (current == RunnerType::Proton || current == RunnerType::Wine)
             selectRunner(RunnerType::Native);
         selectPlatform(Platform::Linux);
         if (m_detectedRunner) {
@@ -1145,6 +1283,7 @@ void AddEditDialog::validateAndAccept()
     game.wineDllOverrides = overrides;
     game.coverPath = cover;
     game.favorite = m_favoriteCheck->isChecked();
+    game.categories = categoriesFromText(m_categoriesEdit->text(), m_knownCategories);
     game.onlineFixMode = static_cast<OnlineFixMode>(m_onlineFixModeCombo->currentData().toInt());
     game.realAppId = realAppId;
     game.fakeAppId = fakeAppId;

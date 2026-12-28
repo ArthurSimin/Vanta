@@ -22,10 +22,14 @@ class AddEditDialog : public VantaDialog
 
 public:
     AddEditDialog(const Game &game, bool adding, const AppSettings &settings,
-                  ThemeManager *theme, QWidget *parent = nullptr);
+                  const QStringList &knownCategories, ThemeManager *theme, QWidget *parent = nullptr);
 
     Game resultGame() const { return m_game; }
     bool isAdding() const { return m_adding; }
+
+signals:
+    // Profiles are stored at once: they stay useful when this game is not saved.
+    void profilesChanged(const QList<ConfigProfile> &profiles);
 
 private:
     void buildGeneralTab();
@@ -34,6 +38,12 @@ private:
     void buildOnlineFixTab();
     void buildEnvironmentTab();
     void loadFromGame();
+    // The part of the form a profile covers, in both directions.
+    void loadRunnerFields(const Game &game);
+    Game runnerFieldsFromForm() const;
+    void refreshProfiles();
+    void applyChosenProfile();
+    void saveAsProfile();
     void updateRunnerUi();
     void updateToolsUi();
     void populateBuildCombo(RunnerType runner);
@@ -54,6 +64,7 @@ private:
     Game m_game;
     bool m_adding = false;
     AppSettings m_settings;
+    QStringList m_knownCategories;
 
     QTabWidget *m_tabs = nullptr;
     QLabel *m_errorLabel = nullptr;
@@ -71,7 +82,10 @@ private:
     CoverFetcher *m_coverFetcher = nullptr;
     QList<CoverArt> m_pendingArtworks;
     QCheckBox *m_favoriteCheck = nullptr;
+    QLineEdit *m_categoriesEdit = nullptr;
 
+    QComboBox *m_profileCombo = nullptr;
+    QPushButton *m_saveProfileButton = nullptr;
     QComboBox *m_runnerCombo = nullptr;
     QComboBox *m_platformCombo = nullptr;
     QComboBox *m_runnerBuildCombo = nullptr;

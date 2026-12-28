@@ -6,6 +6,7 @@
 #include <QColor>
 #include <QDateTime>
 #include <QJsonObject>
+#include <QList>
 #include <QMap>
 #include <QString>
 #include <QStringList>
@@ -57,6 +58,9 @@ struct Game
     qint64 playtimeSeconds = 0;
     QDateTime lastPlayed;
     bool favorite = false;
+    // Names the user made up. Kept in the order they were given, without
+    // duplicates that differ only in case.
+    QStringList categories;
     QDateTime addedAt;
     QDateTime modifiedAt;
 
@@ -86,6 +90,34 @@ struct Game
     QJsonObject toJson() const;
     static Game fromJson(const QJsonObject &object);
     static Game create();
+};
+
+// A named set of runner choices that can be put on any Windows game. It only
+// holds what is not specific to one game, so no paths into a game folder, no
+// prefix and no DLL overrides.
+struct ConfigProfile
+{
+    QString name;
+    RunnerType runner = RunnerType::Proton;
+    // Empty follows the newest Proton build, or the custom or system Wine.
+    QString runnerPath;
+    bool wineD3D = false;
+    bool nativeWayland = false;
+    bool steamOverlay = true;
+    bool useSteamRuntime = false;
+    ToolToggle umuToggle = ToolToggle::UseDefault;
+    ToolToggle gameModeToggle = ToolToggle::UseDefault;
+    ToolToggle mangoHudToggle = ToolToggle::UseDefault;
+    ToolToggle gamescopeToggle = ToolToggle::UseDefault;
+    QString gamescopeArguments;
+    QMap<QString, QString> environment;
+
+    static ConfigProfile fromGame(const QString &name, const Game &game);
+    // Environment variables are added to the game's own; everything else is
+    // replaced. The runner path is copied as it is, without checking it.
+    void applyTo(Game &game) const;
+    QJsonObject toJson() const;
+    static ConfigProfile fromJson(const QJsonObject &object);
 };
 
 struct AppSettings
@@ -128,6 +160,24 @@ struct AppSettings
     bool defaultGamescope = false;
     QString defaultGamescopeArguments;
 
+    // What a newly added Windows game starts with. An empty Proton path lets
+    // Vanta pick the newest build, and an empty Wine path means the custom or
+    // system Wine. Existing games are never touched by a change here.
+    RunnerType defaultWindowsRunner = RunnerType::Proton;
+    QString defaultProtonPath;
+    QString defaultWinePath;
+    bool defaultWineD3D = false;
+    bool defaultNativeWayland = false;
+    bool defaultSteamOverlay = true;
+    bool defaultSteamRuntime = false;
+
+    QList<ConfigProfile> profiles;
+    // Name of the profile new Windows games start with. It takes the place of
+    // the individual defaults above; empty uses those.
+    QString defaultProfile;
+    // Null when no profile has this name.
+    const ConfigProfile *profile(const QString &name) const;
+
     // Persisted filter list. `hideNeedsAttention` removes the games the scan
     // flagged from every view, and `hiddenRunners` holds the display name of
     // each runner to hide (for example "Native" for a Windows-only library).
@@ -138,6 +188,12 @@ struct AppSettings
     QJsonObject toJson() const;
     static AppSettings fromJson(const QJsonObject &object);
 };
+
+// Splits "RPG, co-op" into clean names. A name that `known` already has in
+// another case takes that spelling, so one category cannot end up as two.
+QStringList categoriesFromText(const QString &text, const QStringList &known = {});
+// Every category in use, sorted for display.
+QStringList categoriesInUse(const QList<Game> &games);
 
 QString formatPlaytime(qint64 seconds);
 QString formatLastPlayed(const QDateTime &dateTime);

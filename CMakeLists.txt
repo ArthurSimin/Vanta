@@ -2,8 +2,8 @@ cmake_minimum_required(VERSION 3.21)
 
 # The version is the single source of truth for the binary, the packages and the
 # About dialog. Release builds pass -DVANTA_VERSION=<tag without v> so a tagged
-# build reports exactly what was released; otherwise default to 1.10.0.
-set(VANTA_VERSION "1.10.0" CACHE STRING "Version reported by the application")
+# build reports exactly what was released; otherwise default to 1.11.0.
+set(VANTA_VERSION "1.11.0" CACHE STRING "Version reported by the application")
 # This is a cache entry, so a reused build directory keeps the value it was
 # configured with after a bump. Reconfigure with -U VANTA_VERSION (or use a
 # fresh build directory) to pick up the new default; FORCE is not used because
@@ -26,7 +26,7 @@ endif()
 
 string(REGEX MATCH "^[0-9]+(\\.[0-9]+)*" VANTA_NUMERIC_VERSION "${VANTA_VERSION}")
 if(NOT VANTA_NUMERIC_VERSION)
-    set(VANTA_NUMERIC_VERSION "1.10.0")
+    set(VANTA_NUMERIC_VERSION "1.11.0")
 endif()
 
 project(Vanta
@@ -64,10 +64,12 @@ if(COMMAND qt_standard_project_setup)
     qt_standard_project_setup()
 endif()
 
-set(VANTA_SOURCES
-    src/main.cpp
-
+# Everything below src/core, built once and shared by the application and the
+# tests. It must stay free of Widgets.
+set(VANTA_CORE_SOURCES
     src/core/Game.cpp
+    src/core/Gamepad.cpp
+    src/core/Gamepad.h
     src/core/Game.h
     src/core/I18n.cpp
     src/core/I18n.h
@@ -81,6 +83,8 @@ set(VANTA_SOURCES
     src/core/LaunchLogs.h
     src/core/CoverFetcher.cpp
     src/core/CoverFetcher.h
+    src/core/DesktopShortcut.cpp
+    src/core/DesktopShortcut.h
     src/core/IniFile.cpp
     src/core/IniFile.h
     src/core/Launcher.cpp
@@ -89,12 +93,16 @@ set(VANTA_SOURCES
     src/core/LaunchPlan.h
     src/core/Library.cpp
     src/core/Library.h
+    src/core/LibraryBackup.cpp
+    src/core/LibraryBackup.h
     src/core/LibraryImporter.cpp
     src/core/LibraryImporter.h
     src/core/OnlineFix.cpp
     src/core/OnlineFix.h
     src/core/Prerequisites.cpp
     src/core/Prerequisites.h
+    src/core/QuickAdd.cpp
+    src/core/QuickAdd.h
     src/core/RunnerDetector.cpp
     src/core/RunnerDetector.h
     src/core/RunnerInstaller.cpp
@@ -103,6 +111,10 @@ set(VANTA_SOURCES
     src/core/ScanController.h
     src/core/Scanner.cpp
     src/core/Scanner.h
+    src/core/SingleInstance.cpp
+    src/core/SingleInstance.h
+    src/core/StartRequest.cpp
+    src/core/StartRequest.h
     src/core/SteamPrecondition.cpp
     src/core/SteamPrecondition.h
     src/core/Storage.cpp
@@ -120,11 +132,17 @@ set(VANTA_SOURCES
     src/core/UmuInstaller.cpp
     src/core/UmuInstaller.h
     src/Version.h
+)
+
+set(VANTA_SOURCES
+    src/main.cpp
 
     src/ui/AboutDialog.cpp
     src/ui/AboutDialog.h
     src/ui/AddEditDialog.cpp
     src/ui/AddEditDialog.h
+    src/ui/BigPictureView.cpp
+    src/ui/BigPictureView.h
     src/ui/Common.cpp
     src/ui/Common.h
     src/ui/GameCard.cpp
@@ -177,31 +195,37 @@ set(VANTA_SOURCES
     resources.qrc
 )
 
-qt_add_executable(vanta
-    MANUAL_FINALIZATION
-    ${VANTA_SOURCES}
-)
-
-target_include_directories(vanta PRIVATE
+add_library(vanta_core STATIC ${VANTA_CORE_SOURCES})
+target_include_directories(vanta_core PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/src
     ${CMAKE_CURRENT_SOURCE_DIR}/src/core
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/ui
 )
-
-target_link_libraries(vanta PRIVATE
+# ThemeManager styles the QApplication, which is the one reason Widgets is
+# linked here.
+target_link_libraries(vanta_core PUBLIC
     Qt6::Widgets
     Qt6::Svg
     Qt6::Concurrent
     Qt6::Network
     ZLIB::ZLIB
 )
-
-target_compile_definitions(vanta PRIVATE
+target_compile_definitions(vanta_core PUBLIC
     QT_NO_CAST_FROM_ASCII
     QT_NO_CAST_TO_ASCII
     QT_USE_QSTRINGBUILDER
     VANTA_VERSION="${VANTA_VERSION}"
 )
+
+qt_add_executable(vanta
+    MANUAL_FINALIZATION
+    ${VANTA_SOURCES}
+)
+
+target_include_directories(vanta PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/ui
+)
+
+target_link_libraries(vanta PRIVATE vanta_core)
 
 set_target_properties(vanta PROPERTIES
     OUTPUT_NAME vanta
@@ -224,8 +248,23 @@ install(FILES packaging/vanta.desktop
     DESTINATION ${CMAKE_INSTALL_DATADIR}/applications
 )
 
+# The "Add to Vanta" entry in Dolphin's context menu. KDE only trusts a service
+# menu outside the system folders when it is executable, which matters for an
+# install into the home directory.
+install(PROGRAMS packaging/vanta-servicemenu.desktop
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/kio/servicemenus
+    RENAME vanta.desktop
+)
+
 install(FILES README.md ONLINEFIX.md AGENTS.md LICENSE
     DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/vanta
 )
 
 qt_finalize_executable(vanta)
+
+# Off by default so a package build needs neither Qt Test nor the extra time.
+option(VANTA_BUILD_TESTS "Build the unit tests for src/core" OFF)
+if(VANTA_BUILD_TESTS)
+    enable_testing()
+    add_subdirectory(tests)
+endif()

@@ -222,9 +222,12 @@ void GameLauncher::stopGame(const QString &gameId)
         // game alive and unparented.
         const Instance instance = *it;
         signalProcessGroup(instance, SIGTERM);
-        QTimer::singleShot(2500, this, [this, gameId] {
+        // Compared by process, not only by game: the same game may have been
+        // started again by the time this fires, and that session must live.
+        const QPointer<QProcess> stopping = it->process;
+        QTimer::singleShot(2500, this, [this, gameId, stopping] {
             auto pending = m_instances.find(gameId);
-            if (pending == m_instances.end() || !pending->process)
+            if (pending == m_instances.end() || !stopping || pending->process != stopping)
                 return;
             if (pending->process->state() != QProcess::NotRunning)
                 signalProcessGroup(*pending, SIGKILL);

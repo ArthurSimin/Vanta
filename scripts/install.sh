@@ -893,6 +893,13 @@ case "$FORMAT" in
                 /usr/local/share/icons/hicolor/scalable/apps \
                 /usr/local/share/icons/hicolor/scalable/apps/vanta.svg \
                 /usr/local/share/doc
+            # Archives from before 1.11 have no service menu.
+            if [ -e /usr/local/share/kio/servicemenus/vanta.desktop ]; then
+                chown root:root \
+                    /usr/local/share/kio \
+                    /usr/local/share/kio/servicemenus \
+                    /usr/local/share/kio/servicemenus/vanta.desktop
+            fi
             chown -R root:root /usr/local/share/doc/vanta
             if command -v update-desktop-database >/dev/null 2>&1; then
                 update-desktop-database /usr/local/share/applications >/dev/null 2>&1 || true

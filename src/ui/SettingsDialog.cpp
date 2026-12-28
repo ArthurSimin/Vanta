@@ -4,6 +4,7 @@
 #include "IconFactory.h"
 #include "Library.h"
 #include "LibraryImportDialog.h"
+#include "QuickAdd.h"
 #include "RunnerDetector.h"
 #include "RunnerInstallDialog.h"
 #include "Storage.h"
@@ -61,7 +62,7 @@ SettingsDialog::SettingsDialog(const AppSettings &settings, ThemeManager *theme,
 {
     setObjectName(QStringLiteral("settingsDialog"));
     setMinimumSize(760, 620);
-    resize(820, 720);
+    resize(880, 720);
     m_originalTheme = m_theme ? m_theme->choice() : settings.theme;
     m_umuInstaller = new UmuInstaller(this);
     connect(m_umuInstaller, &UmuInstaller::finished, this, [this](const QString &message) {
@@ -250,6 +251,7 @@ void SettingsDialog::buildUi()
     wineLayout->setSpacing(7);
     m_winePathEdit = new QLineEdit(wineRow);
     m_winePathEdit->setPlaceholderText(Vanta::tr("Optional custom Wine executable or build folder"));
+    connect(m_winePathEdit, &QLineEdit::editingFinished, this, &SettingsDialog::refreshDefaultBuilds);
     wineLayout->addWidget(m_winePathEdit, 1);
     auto *wineBrowse = new QPushButton(Vanta::tr("Browse…"), wineRow);
     wineBrowse->setCursor(Qt::PointingHandCursor);
@@ -303,6 +305,70 @@ void SettingsDialog::buildUi()
                   "installations. Detected runners are available in the game editor without extra setup."),
         runners));
     tabs->addTab(scrollPage(runners, tabs), Vanta::tr("Runners"));
+
+    auto *adding = new QWidget;
+    auto *addingForm = formFor(adding);
+    addingForm->addRow(UiHelp::helpLabel(
+        Vanta::tr("Quick add creates an entry straight from an executable. New Windows games start with "
+                  "these defaults, in Quick add and in the game editor, and every game can be changed "
+                  "afterwards. Native Linux games run directly."),
+        adding));
+
+    m_defaultProfileCombo = new QComboBox(adding);
+    m_defaultProfileCombo->setObjectName(QStringLiteral("defaultProfileCombo"));
+    connect(m_defaultProfileCombo, QOverload<int>::of(&QComboBox::currentIndexChanged), this,
+            &SettingsDialog::updateDefaultsEnabled);
+    addingForm->addRow(Vanta::tr("Default profile"), m_defaultProfileCombo);
+
+    m_defaultRunnerCombo = new QComboBox(adding);
+    m_defaultRunnerCombo->setObjectName(QStringLiteral("defaultRunnerCombo"));
+    for (RunnerType runner : {RunnerType::Proton, RunnerType::Wine})
+        m_defaultRunnerCombo->addItem(runnerDisplayName(runner), static_cast<int>(runner));
+    connect(m_defaultRunnerCombo, QOverload<int>::of(&QComboBox::currentIndexChanged), this,
+            &SettingsDialog::refreshDefaultBuilds);
+    addingForm->addRow(Vanta::tr("Default runner"), m_defaultRunnerCombo);
+
+    m_defaultBuildCombo = new QComboBox(adding);
+    m_defaultBuildCombo->setObjectName(QStringLiteral("defaultBuildCombo"));
+    // Build names can be long; without this the widest one sets the page width.
+    m_defaultBuildCombo->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
+    m_defaultBuildCombo->setMinimumContentsLength(24);
+    connect(m_defaultBuildCombo, QOverload<int>::of(&QComboBox::activated), this, [this] {
+        const auto runner = static_cast<RunnerType>(m_defaultRunnerCombo->currentData().toInt());
+        QString &choice = runner == RunnerType::Wine ? m_defaultWineChoice : m_defaultProtonChoice;
+        choice = m_defaultBuildCombo->currentData().toString();
+    });
+    addingForm->addRow(Vanta::tr("Default build"), m_defaultBuildCombo);
+
+    m_defaultOverlayCheck = new QCheckBox(Vanta::tr("Enable Steam overlay environment"), adding);
+    addingForm->addRow(Vanta::tr("Proton options"), m_defaultOverlayCheck);
+    m_defaultSteamRuntimeCheck = new QCheckBox(Vanta::tr("Wrap Proton with SteamLinuxRuntime"), adding);
+    addingForm->addRow(QString(), m_defaultSteamRuntimeCheck);
+    m_defaultWaylandCheck = new QCheckBox(Vanta::tr("Enable Proton native Wayland"), adding);
+    addingForm->addRow(QString(), m_defaultWaylandCheck);
+    m_defaultWineD3DCheck = new QCheckBox(Vanta::tr("Use WineD3D instead of DXVK (Proton)"), adding);
+    addingForm->addRow(QString(), m_defaultWineD3DCheck);
+    addingForm->addRow(UiHelp::helpLabel(
+        Vanta::tr("umu-launcher, GameMode, MangoHud and gamescope have their own defaults in the Tools tab. "
+                  "Games you already added keep their settings."),
+        adding));
+    m_profileList = new QListWidget(adding);
+    m_profileList->setObjectName(QStringLiteral("profileList"));
+    m_profileList->setMaximumHeight(110);
+    addingForm->addRow(Vanta::tr("Profiles"), m_profileList);
+    m_removeProfileButton = new QPushButton(Vanta::tr("Remove profile"), adding);
+    m_removeProfileButton->setCursor(Qt::PointingHandCursor);
+    m_removeProfileButton->setAutoDefault(false);
+    UiHelp::makeFlat(m_removeProfileButton);
+    connect(m_removeProfileButton, &QPushButton::clicked, this, &SettingsDialog::removeSelectedProfile);
+    connect(m_profileList, &QListWidget::currentRowChanged, this,
+            [this](int row) { m_removeProfileButton->setEnabled(row >= 0); });
+    addingForm->addRow(QString(), m_removeProfileButton);
+    addingForm->addRow(UiHelp::helpLabel(
+        Vanta::tr("A profile is a named set of runner, options, tools and environment variables. Save one from "
+                  "the Runner tab of any Windows game."),
+        adding));
+    tabs->addTab(scrollPage(adding, tabs), Vanta::tr("Adding games"));
 
     auto *tools = new QWidget;
     auto *toolsForm = formFor(tools);
@@ -428,7 +494,7 @@ void SettingsDialog::buildUi()
     storageForm->addRow(Vanta::tr("Data files"), m_dataPaths);
     storageForm->addRow(UiHelp::helpLabel(
         Vanta::tr("Vanta stores everything under the XDG config and cache directories using atomic writes. "
-                  "Library and settings files can be copied to another machine to move your setup."),
+                  "To move your setup or keep a copy, use Back up library in the main menu."),
         storage));
 
     auto *importPanel = new QFrame(storage);
@@ -500,6 +566,17 @@ void SettingsDialog::loadFromSettings()
     for (const QString &path : m_settings.customProtonPaths)
         m_protonList->addItem(path);
 
+    m_defaultProtonChoice = m_settings.defaultProtonPath;
+    m_defaultWineChoice = m_settings.defaultWinePath;
+    index = m_defaultRunnerCombo->findData(static_cast<int>(m_settings.defaultWindowsRunner));
+    m_defaultRunnerCombo->setCurrentIndex(index >= 0 ? index : 0);
+    m_defaultOverlayCheck->setChecked(m_settings.defaultSteamOverlay);
+    m_defaultSteamRuntimeCheck->setChecked(m_settings.defaultSteamRuntime);
+    m_defaultWaylandCheck->setChecked(m_settings.defaultNativeWayland);
+    m_defaultWineD3DCheck->setChecked(m_settings.defaultWineD3D);
+    refreshDefaultBuilds();
+    refreshProfiles();
+
     m_defaultUmuCheck->setChecked(m_settings.defaultUmu);
     m_defaultGameModeCheck->setChecked(m_settings.defaultGameMode);
     m_defaultMangoHudCheck->setChecked(m_settings.defaultMangoHud);
@@ -561,6 +638,15 @@ void SettingsDialog::saveAndAccept()
     }
     m_settings.customProtonPaths = protons;
 
+    m_settings.defaultWindowsRunner = static_cast<RunnerType>(m_defaultRunnerCombo->currentData().toInt());
+    m_settings.defaultProfile = m_defaultProfileCombo->currentData().toString();
+    m_settings.defaultProtonPath = m_defaultProtonChoice;
+    m_settings.defaultWinePath = m_defaultWineChoice;
+    m_settings.defaultSteamOverlay = m_defaultOverlayCheck->isChecked();
+    m_settings.defaultSteamRuntime = m_defaultSteamRuntimeCheck->isChecked();
+    m_settings.defaultNativeWayland = m_defaultWaylandCheck->isChecked();
+    m_settings.defaultWineD3D = m_defaultWineD3DCheck->isChecked();
+
     m_settings.defaultUmu = m_defaultUmuCheck->isChecked();
     m_settings.defaultGameMode = m_defaultGameModeCheck->isChecked();
     m_settings.defaultMangoHud = m_defaultMangoHudCheck->isChecked();
@@ -576,8 +662,10 @@ void SettingsDialog::browseWine()
 {
     const QString file = QFileDialog::getOpenFileName(this, Vanta::tr("Select a Wine executable"),
                                                       m_winePathEdit->text(), QStringLiteral("All files (*)"));
-    if (!file.isEmpty())
-        m_winePathEdit->setText(file);
+    if (file.isEmpty())
+        return;
+    m_winePathEdit->setText(file);
+    refreshDefaultBuilds();
 }
 
 void SettingsDialog::addProtonPath()
@@ -588,6 +676,7 @@ void SettingsDialog::addProtonPath()
         return;
     if (m_protonList->findItems(directory, Qt::MatchExactly).isEmpty())
         m_protonList->addItem(directory);
+    refreshDefaultBuilds();
 }
 
 void SettingsDialog::removeProtonPath()
@@ -595,6 +684,7 @@ void SettingsDialog::removeProtonPath()
     const int row = m_protonList->currentRow();
     if (row >= 0)
         delete m_protonList->takeItem(row);
+    refreshDefaultBuilds();
 }
 
 void SettingsDialog::openRunnersDialog()
@@ -602,6 +692,7 @@ void SettingsDialog::openRunnersDialog()
     RunnerInstallDialog dialog(m_theme, this);
     connect(&dialog, &RunnerInstallDialog::runnersChanged, this, [this] {
         refreshRunnerSummary();
+        refreshDefaultBuilds();
         emit runnersChanged();
     });
     dialog.exec();
@@ -650,12 +741,96 @@ void SettingsDialog::refreshToolsUi()
     m_defaultGamescopeArgsEdit->setEnabled(m_defaultGamescopeCheck->isChecked());
 }
 
+AppSettings SettingsDialog::runnerProbe() const
+{
+    AppSettings probe = m_settings;
+    probe.customWinePath = m_winePathEdit->text().trimmed();
+    probe.customProtonPaths.clear();
+    for (int row = 0; row < m_protonList->count(); ++row)
+        probe.customProtonPaths.append(m_protonList->item(row)->text().trimmed());
+    return probe;
+}
+
+void SettingsDialog::refreshDefaultBuilds()
+{
+    const auto runner = static_cast<RunnerType>(m_defaultRunnerCombo->currentData().toInt());
+    const bool wine = runner == RunnerType::Wine;
+    const AppSettings probe = runnerProbe();
+    const QString choice = wine ? m_defaultWineChoice : m_defaultProtonChoice;
+
+    m_defaultBuildCombo->clear();
+    if (wine) {
+        m_defaultBuildCombo->addItem(Vanta::tr("Custom or system Wine (chosen at launch)"), QString());
+    } else {
+        const QString automatic = QuickAdd::automaticProtonPath(probe);
+        m_defaultBuildCombo->addItem(
+            automatic.isEmpty()
+                ? Vanta::tr("Automatic (no Proton build was found)")
+                : Vanta::tr("Automatic — newest build, now %1")
+                      .arg(QFileInfo(RunnerDetector::protonBaseDirectory(automatic)).fileName()),
+            QString());
+    }
+    const QList<RunnerEntry> entries = wine ? RunnerDetector::wineEntries(probe)
+                                            : RunnerDetector::protonEntries(probe);
+    for (const RunnerEntry &entry : entries)
+        m_defaultBuildCombo->addItem(entry.name, entry.path);
+
+    int index = m_defaultBuildCombo->findData(choice);
+    if (index < 0) {
+        // A build that was removed stays visible instead of silently turning
+        // into another choice the next time settings are saved.
+        m_defaultBuildCombo->addItem(Vanta::tr("%1 (missing)").arg(choice), choice);
+        index = m_defaultBuildCombo->count() - 1;
+    }
+    m_defaultBuildCombo->setCurrentIndex(index);
+
+    updateDefaultsEnabled();
+}
+
+void SettingsDialog::updateDefaultsEnabled()
+{
+    const bool single = m_defaultProfileCombo->currentData().toString().isEmpty();
+    const bool proton =
+        static_cast<RunnerType>(m_defaultRunnerCombo->currentData().toInt()) == RunnerType::Proton;
+    m_defaultRunnerCombo->setEnabled(single);
+    m_defaultBuildCombo->setEnabled(single);
+    for (QCheckBox *check : {m_defaultOverlayCheck, m_defaultSteamRuntimeCheck,
+                             m_defaultWaylandCheck, m_defaultWineD3DCheck}) {
+        // The first build refresh runs while the page is still being built.
+        if (check)
+            check->setEnabled(single && proton);
+    }
+}
+
+void SettingsDialog::refreshProfiles()
+{
+    m_defaultProfileCombo->clear();
+    m_defaultProfileCombo->addItem(Vanta::tr("None — use the choices below"), QString());
+    m_profileList->clear();
+    for (const ConfigProfile &profile : m_settings.profiles) {
+        m_defaultProfileCombo->addItem(profile.name, profile.name);
+        m_profileList->addItem(profile.name);
+    }
+    const int index = m_defaultProfileCombo->findData(m_settings.defaultProfile);
+    m_defaultProfileCombo->setCurrentIndex(index >= 0 ? index : 0);
+    m_removeProfileButton->setEnabled(m_profileList->currentRow() >= 0);
+}
+
+void SettingsDialog::removeSelectedProfile()
+{
+    const int row = m_profileList->currentRow();
+    if (row < 0 || row >= m_settings.profiles.size())
+        return;
+    m_settings.defaultProfile = m_defaultProfileCombo->currentData().toString();
+    m_settings.profiles.removeAt(row);
+    refreshProfiles();
+}
+
 void SettingsDialog::refreshRunnerSummary()
 {
     if (!m_runnerSummary)
         return;
-    AppSettings probe = m_settings;
-    probe.customWinePath = m_winePathEdit->text().trimmed();
+    const AppSettings probe = runnerProbe();
     const QList<RunnerEntry> wines = RunnerDetector::wineEntries(probe);
     const QList<RunnerEntry> protons = RunnerDetector::protonEntries(probe);
     QStringList lines;

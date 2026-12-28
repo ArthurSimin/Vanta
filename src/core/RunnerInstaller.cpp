@@ -759,7 +759,9 @@ void RunnerInstaller::handleDownloadFinished(QNetworkReply *reply)
 
     if (error != QNetworkReply::NoError) {
         if (error == QNetworkReply::OperationCanceledError)
-            failOperation(Vanta::tr("The download was cancelled."));
+            // A user's cancel detaches the reply first, so this is the timeout
+            // as older Qt 6 releases report it.
+            failOperation(Vanta::tr("The download stopped responding. Check your connection and try again."));
         else
             failOperation(Vanta::tr("The download failed: %1").arg(errorText));
         return;
@@ -793,28 +795,50 @@ void RunnerInstaller::beginExtraction()
     // anything is written. GNU tar already refuses ".." and strips a leading
     // slash, but validating first means the failure is Vanta's own message
     // rather than a page of tar output.
-    QProcess listing;
-    listing.start(tar, {QStringLiteral("-tf"), m_temporaryFile});
-    if (!listing.waitForFinished(30000) || listing.exitStatus() != QProcess::NormalExit
-        || listing.exitCode() != 0) {
-        failOperation(Vanta::tr("The downloaded archive could not be read."));
-        return;
-    }
-    const QStringList members = QString::fromLocal8Bit(listing.readAllStandardOutput())
-                                    .split(QLatin1Char('\n'), Qt::SkipEmptyParts);
-    for (const QString &rawMember : members) {
-        const QString member = rawMember.trimmed();
-        const QStringList parts = member.split(QLatin1Char('/'), Qt::SkipEmptyParts);
-        if (member.startsWith(QLatin1Char('/')) || member.startsWith(QLatin1Char('\\'))
-            || parts.contains(QStringLiteral(".."))) {
-            failOperation(Vanta::tr("The downloaded archive contains a path outside its own folder: %1")
-                              .arg(member));
-            return;
-        }
-    }
-
+    //
+    // Listing decompresses the whole archive, which takes seconds for a Proton
+    // build, so it runs beside the event loop and Cancel can stop it.
     beginOperation(Operation::Extracting,
                    Vanta::tr("Extracting %1…").arg(m_releaseTag.isEmpty() ? m_downloadName : m_releaseTag));
+    auto *listing = new QProcess(this);
+    m_process = listing;
+    connect(listing, QOverload<int, QProcess::ExitStatus>::of(&QProcess::finished), this,
+            [this, listing, tar](int exitCode, QProcess::ExitStatus status) {
+        listing->deleteLater();
+        // cancel() clears m_process, and another operation may own it by now.
+        if (m_process != listing)
+            return;
+        m_process = nullptr;
+        if (status != QProcess::NormalExit || exitCode != 0) {
+            failOperation(Vanta::tr("The downloaded archive could not be read."));
+            return;
+        }
+        const QStringList members = QString::fromLocal8Bit(listing->readAllStandardOutput())
+                                        .split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+        for (const QString &rawMember : members) {
+            const QString member = rawMember.trimmed();
+            const QStringList parts = member.split(QLatin1Char('/'), Qt::SkipEmptyParts);
+            if (member.startsWith(QLatin1Char('/')) || member.startsWith(QLatin1Char('\\'))
+                || parts.contains(QStringLiteral(".."))) {
+                failOperation(Vanta::tr("The downloaded archive contains a path outside its own folder: %1")
+                                  .arg(member));
+                return;
+            }
+        }
+        extractArchive(tar);
+    });
+    connect(listing, &QProcess::errorOccurred, this, [this, listing](QProcess::ProcessError error) {
+        if (error != QProcess::FailedToStart || m_process != listing)
+            return;
+        m_process = nullptr;
+        listing->deleteLater();
+        failOperation(Vanta::tr("The tar command could not be started."));
+    });
+    listing->start(tar, {QStringLiteral("-tf"), m_temporaryFile});
+}
+
+void RunnerInstaller::extractArchive(const QString &tar)
+{
     m_processOutput.clear();
 
     // Extract beside the final tree and move it into place only after tar
@@ -869,12 +893,14 @@ void RunnerInstaller::handleExtractionFinished(int exitCode, QProcess::ExitStatu
         QFile::remove(m_temporaryFile);
         m_temporaryFile.clear();
     }
-    if (firstExistingRunnerInRoot(m_stagingRoot, m_requestedType).isEmpty()) {
+    const QString stagedRunner = firstExistingRunnerInRoot(m_stagingRoot, m_requestedType);
+    if (stagedRunner.isEmpty()) {
         failOperation(m_requestedType == RunnerType::Proton
             ? Vanta::tr("The downloaded archive does not contain a Proton launcher.")
             : Vanta::tr("The downloaded archive does not contain a Wine executable."));
         return;
     }
+    m_installedRunner = QDir(m_stagingRoot).relativeFilePath(stagedRunner);
     QString moveError;
     if (!commitExtraction(&moveError)) {
         failOperation(moveError);
@@ -927,8 +953,10 @@ bool RunnerInstaller::commitExtraction(QString *error)
 
 void RunnerInstaller::validateManagedRunner()
 {
-    const QString runner = firstExistingRunnerInRoot(m_extractionRoot, m_requestedType);
-    if (runner.isEmpty()) {
+    // Looked up by its own path: older builds share the folder, and the first
+    // one found there is not necessarily the one just installed.
+    const QString runner = QDir(m_extractionRoot).filePath(m_installedRunner);
+    if (!QFileInfo(runner).isFile()) {
         failOperation(m_requestedType == RunnerType::Proton
             ? Vanta::tr("The archive was extracted, but no Proton launcher was found in %1.").arg(m_extractionRoot)
             : Vanta::tr("The archive was extracted, but no Wine executable was found in %1.").arg(m_extractionRoot));

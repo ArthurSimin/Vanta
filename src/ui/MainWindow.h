@@ -1,9 +1,12 @@
 #pragma once
 
+#include "DesktopShortcut.h"
 #include "Game.h"
+#include "Gamepad.h"
 #include "OnlineFix.h"
 #include "Prerequisites.h"
 #include "Scanner.h"
+#include "StartRequest.h"
 #include "Storage.h"
 #include "Library.h"
 #include "ScanController.h"
@@ -26,6 +29,7 @@ class QFrame;
 class LibraryView;
 class Sidebar;
 class TutorialOverlay;
+class BigPictureView;
 class LaunchProgressDialog;
 class SteamPrecondition;
 class CoverFetcher;
@@ -40,9 +44,20 @@ public:
     explicit MainWindow(const QStringList &startupWarnings = QStringList(), QWidget *parent = nullptr);
     ~MainWindow() override;
 
+    // Adds each file with the defaults from Settings, without opening the
+    // editor. Files already in the library are pointed out, not duplicated.
+    void quickAddFiles(const QStringList &files);
+    // Handles a second start that was redirected to this window.
+    void openFromAnotherStart(const StartRequest &request);
+    // Does what this start of Vanta was asked to do on the command line.
+    void handleStartRequest(const StartRequest &request);
+
 protected:
     void closeEvent(QCloseEvent *event) override;
     void changeEvent(QEvent *event) override;
+    void dragEnterEvent(QDragEnterEvent *event) override;
+    void dragLeaveEvent(QDragLeaveEvent *event) override;
+    void dropEvent(QDropEvent *event) override;
 
 private:
     void buildUi();
@@ -53,6 +68,14 @@ private:
     void connectSignals();
     void restoreState();
     void saveWindowState();
+    void storeWindowGeometry(AppSettings &settings) const;
+    void toggleBigPicture();
+    void enterBigPicture();
+    void leaveBigPicture();
+    void refreshBigPicture();
+    void handleGamepad(GamepadAction action);
+    // Starts the game, or asks before stopping one that is running.
+    void activateFromBigPicture(const QString &gameId);
 
     void refreshLibrary();
     void refreshLibraryImmediately();
@@ -74,15 +97,24 @@ private:
 
     void selectFilter(const QString &id);
     void openAddDialog();
+    void openQuickAdd();
+    // Scan and cover lookup for entries that just joined the library.
+    void prepareAddedGames(const QList<Game> &games);
     void fetchCoverForGame(const QString &gameId, const QString &gameName);
     void chooseCoverArt(const QString &gameId);
     void openEditDialog(const QString &gameId);
+    void storeProfiles(const QList<ConfigProfile> &profiles);
+    void applyProfile(const QString &gameId, const QString &profileName);
     void openDetailsDialog(const QString &gameId);
     void openOnlineFixDialog(const QString &gameId);
     void openModManager(const QString &gameId);
     void openLogs(const QString &gameId, const QString &path = QString());
     void openLogsForSelection();
     void openSettingsDialog();
+    // Brings the window in line with the stored settings after they changed.
+    void applyStoredSettings(const QString &previousLanguage);
+    void backUpLibrary();
+    void restoreLibrary();
     void openAboutDialog();
     void openRunnerInstallDialog();
     void openLibraryImportDialog();
@@ -123,7 +155,10 @@ private:
     void scanGame(const QString &gameId, bool force);
     void scanLibrary(bool force);
     void toggleFavorite(const QString &gameId);
+    void setCategory(const QString &gameId, const QString &category, bool member);
+    void addToNewCategory(const QString &gameId);
     void removeGame(const QString &gameId);
+    void createShortcut(const QString &gameId, DesktopShortcut::Location location);
     void openGameFolder(const QString &gameId);
     void openGamePrefix(const QString &gameId);
     void showGameInFileManager(const QString &path);
@@ -148,12 +183,18 @@ private:
     QToolButton *m_viewOptionsButton = nullptr;
     QToolButton *m_viewMenuButton = nullptr;
     QToolButton *m_addButton = nullptr;
+    QToolButton *m_addMenuButton = nullptr;
     QToolButton *m_mainMenuButton = nullptr;
     QLabel *m_titleLabel = nullptr;
     QLabel *m_subtitleLabel = nullptr;
     QLabel *m_statusLabel = nullptr;
     QLabel *m_runningLabel = nullptr;
     TutorialOverlay *m_tutorial = nullptr;
+    // Covers the window while files are dragged over it.
+    QLabel *m_dropOverlay = nullptr;
+    BigPictureView *m_bigPicture = nullptr;
+    Gamepad *m_gamepad = nullptr;
+    Qt::WindowStates m_stateBeforeBigPicture;
     UpdateBanner *m_updateBanner = nullptr;
     UpdateChecker m_updateChecker;
     // Set once the user dismisses the banner, so a periodic check cannot bring
@@ -162,6 +203,7 @@ private:
     bool m_updateCheckManual = false;
 
     QMenu *m_filterMenu = nullptr;
+    QMenu *m_addMenu = nullptr;
     QMenu *m_viewMenu = nullptr;
     QMenu *m_mainMenu = nullptr;
 
@@ -202,6 +244,9 @@ private:
     // library entry the chosen image belongs to.
     QString m_pendingPickGameId;
     QString m_pendingPickName;
+    // Where the last Quick Add picker was, so adding several games from one
+    // folder does not start at the home folder every time.
+    QString m_quickAddDirectory;
     OnlineFixInfo m_pendingInfo;
     bool m_pendingApplyFix = false;
     bool m_pendingUmuPrompted = false;

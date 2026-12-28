@@ -26,6 +26,7 @@ private:
     void populateGames();
     void selectAll(bool select);
     void importSelected();
+    void updateImportButton();
     void refreshIcons();
 
     GameLibrary *m_library = nullptr;

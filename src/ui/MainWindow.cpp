@@ -44,6 +44,7 @@
 #include <QMimeData>
 #include <QGridLayout>
 #include <QHBoxLayout>
+#include <QInputDialog>
 #include <QLabel>
 #include <QLineEdit>
 #include <QMenu>
@@ -994,6 +995,7 @@ bool MainWindow::matchesSearch(const Game &game) const
         || game.source.contains(needle, Qt::CaseInsensitive)
         || game.gameDirectory.contains(needle, Qt::CaseInsensitive)
         || game.executable.contains(needle, Qt::CaseInsensitive)
+        || !game.categories.filter(needle, Qt::CaseInsensitive).isEmpty()
         || runnerDisplayName(game.runner).contains(needle, Qt::CaseInsensitive);
 }
 
@@ -1056,6 +1058,8 @@ bool MainWindow::matchesFilter(const Game &game) const
             return false;
         return game.lastPlayed >= QDateTime::currentDateTime().addDays(-30);
     }
+    if (m_filterId.startsWith(QStringLiteral("category.")))
+        return game.categories.contains(m_filterId.mid(9), Qt::CaseInsensitive);
     if (m_filterId.startsWith(QStringLiteral("source.")))
         // The sidebar counts a game without a source as Manual.
         return (game.source.isEmpty() ? QStringLiteral("Manual") : game.source)
@@ -1169,7 +1173,8 @@ void MainWindow::scanLibrary(bool force)
 
 void MainWindow::openAddDialog()
 {
-    AddEditDialog dialog(Game::create(), true, m_library.settings(), &m_theme, this);
+    AddEditDialog dialog(Game::create(), true, m_library.settings(),
+                         categoriesInUse(m_library.games()), &m_theme, this);
     connect(&dialog, &AddEditDialog::profilesChanged, this, &MainWindow::storeProfiles);
     if (dialog.exec() != QDialog::Accepted)
         return;
@@ -1403,7 +1408,7 @@ void MainWindow::openEditDialog(const QString &gameId)
     const Game game = m_library.gameById(gameId, &found);
     if (!found)
         return;
-    AddEditDialog dialog(game, false, m_library.settings(), &m_theme, this);
+    AddEditDialog dialog(game, false, m_library.settings(), categoriesInUse(m_library.games()), &m_theme, this);
     connect(&dialog, &AddEditDialog::profilesChanged, this, &MainWindow::storeProfiles);
     if (dialog.exec() != QDialog::Accepted)
         return;
@@ -1885,6 +1890,19 @@ void MainWindow::showContextMenu(const QString &gameId, const QPoint &globalPosi
     auto *favoriteAction = menu.addAction(game.favorite ? Vanta::tr("Remove from favorites")
                                                         : Vanta::tr("Add to favorites"));
     connect(favoriteAction, &QAction::triggered, this, [this, gameId] { toggleFavorite(gameId); });
+    QMenu *categoryMenu = menu.addMenu(Vanta::tr("Categories"));
+    for (const QString &category : categoriesInUse(m_library.games())) {
+        auto *action = categoryMenu->addAction(UiHelp::menuText(category));
+        action->setCheckable(true);
+        action->setChecked(game.categories.contains(category, Qt::CaseInsensitive));
+        connect(action, &QAction::triggered, this, [this, gameId, category](bool checked) {
+            setCategory(gameId, category, checked);
+        });
+    }
+    if (!categoryMenu->isEmpty())
+        categoryMenu->addSeparator();
+    auto *newCategoryAction = categoryMenu->addAction(Vanta::tr("New category…"));
+    connect(newCategoryAction, &QAction::triggered, this, [this, gameId] { addToNewCategory(gameId); });
     auto *scanAction = menu.addAction(Vanta::tr("Scan now"));
     connect(scanAction, &QAction::triggered, this, [this, gameId] { scanGame(gameId, true); });
     auto *onlineFixAction = menu.addAction(Vanta::tr("OnlineFix…"));
@@ -2580,6 +2598,38 @@ void MainWindow::toggleFavorite(const QString &gameId)
     game.modifiedAt = QDateTime::currentDateTime();
     m_library.updateGame(game);
     setStatusMessage(game.favorite ? Vanta::tr("Added to favorites.") : Vanta::tr("Removed from favorites."));
+}
+
+void MainWindow::setCategory(const QString &gameId, const QString &category, bool member)
+{
+    bool found = false;
+    Game game = m_library.gameById(gameId, &found);
+    if (!found)
+        return;
+    QStringList categories;
+    for (const QString &existing : game.categories) {
+        if (existing.compare(category, Qt::CaseInsensitive) != 0)
+            categories.append(existing);
+    }
+    if (member)
+        categories.append(category);
+    game.categories = categories;
+    if (!m_library.updateGame(game))
+        return;
+    setStatusMessage(member ? Vanta::tr("Added %1 to “%2”.").arg(game.name, category)
+                            : Vanta::tr("Removed %1 from “%2”.").arg(game.name, category));
+}
+
+void MainWindow::addToNewCategory(const QString &gameId)
+{
+    bool accepted = false;
+    const QString text = QInputDialog::getText(this, Vanta::tr("New category"), Vanta::tr("Category name"),
+                                               QLineEdit::Normal, QString(), &accepted);
+    if (!accepted)
+        return;
+    const QStringList names = categoriesFromText(text, categoriesInUse(m_library.games()));
+    for (const QString &name : names)
+        setCategory(gameId, name, true);
 }
 
 void MainWindow::removeGame(const QString &gameId)

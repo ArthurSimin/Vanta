@@ -85,11 +85,12 @@ QFormLayout *formFor(QWidget *content)
 }
 
 AddEditDialog::AddEditDialog(const Game &game, bool adding, const AppSettings &settings,
-                             ThemeManager *theme, QWidget *parent)
+                             const QStringList &knownCategories, ThemeManager *theme, QWidget *parent)
     : VantaDialog(adding ? Vanta::tr("Add game") : Vanta::tr("Edit game"), theme, parent)
     , m_game(game)
     , m_adding(adding)
     , m_settings(settings)
+    , m_knownCategories(knownCategories)
 {
     setObjectName(QStringLiteral("addEditDialog"));
     setMinimumSize(800, 650);
@@ -293,6 +294,13 @@ void AddEditDialog::buildGeneralTab()
     m_coverStatus = UiHelp::helpLabel(QString(), content);
     m_coverStatus->setVisible(false);
     form->addRow(QString(), m_coverStatus);
+
+    m_categoriesEdit = new QLineEdit(content);
+    m_categoriesEdit->setObjectName(QStringLiteral("categoriesEdit"));
+    m_categoriesEdit->setPlaceholderText(Vanta::tr("Optional, separated by commas"));
+    if (!m_knownCategories.isEmpty())
+        m_categoriesEdit->setToolTip(Vanta::tr("In use: %1").arg(m_knownCategories.join(QStringLiteral(", "))));
+    form->addRow(Vanta::tr("Categories"), m_categoriesEdit);
 
     m_favoriteCheck = new QCheckBox(Vanta::tr("Mark this game as a favorite"), content);
     form->addRow(QString(), m_favoriteCheck);
@@ -630,6 +638,7 @@ void AddEditDialog::loadFromGame()
     m_workingDirectoryEdit->setText(m_game.workingDirectory);
     m_coverEdit->setText(m_game.coverPath);
     m_favoriteCheck->setChecked(m_game.favorite);
+    m_categoriesEdit->setText(m_game.categories.join(QStringLiteral(", ")));
 
     m_prefixEdit->setText(m_game.winePrefix);
     m_bepInExCheck->setChecked(m_game.bepinexCompatibility);
@@ -1274,6 +1283,7 @@ void AddEditDialog::validateAndAccept()
     game.wineDllOverrides = overrides;
     game.coverPath = cover;
     game.favorite = m_favoriteCheck->isChecked();
+    game.categories = categoriesFromText(m_categoriesEdit->text(), m_knownCategories);
     game.onlineFixMode = static_cast<OnlineFixMode>(m_onlineFixModeCombo->currentData().toInt());
     game.realAppId = realAppId;
     game.fakeAppId = fakeAppId;

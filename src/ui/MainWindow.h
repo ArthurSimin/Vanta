@@ -145,6 +145,8 @@ private:
     void scanGame(const QString &gameId, bool force);
     void scanLibrary(bool force);
     void toggleFavorite(const QString &gameId);
+    void setCategory(const QString &gameId, const QString &category, bool member);
+    void addToNewCategory(const QString &gameId);
     void removeGame(const QString &gameId);
     void createShortcut(const QString &gameId, DesktopShortcut::Location location);
     void openGameFolder(const QString &gameId);

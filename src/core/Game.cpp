@@ -8,6 +8,8 @@
 #include <QRegularExpression>
 #include <QUuid>
 
+#include <algorithm>
+
 namespace {
 
 constexpr int kFallbackColorCount = 12;
@@ -170,6 +172,7 @@ QJsonObject Game::toJson() const
     object.insert(QStringLiteral("playtimeSeconds"), playtimeSeconds);
     object.insert(QStringLiteral("lastPlayed"), dateToString(lastPlayed));
     object.insert(QStringLiteral("favorite"), favorite);
+    object.insert(QStringLiteral("categories"), QJsonArray::fromStringList(categories));
     object.insert(QStringLiteral("addedAt"), dateToString(addedAt));
     object.insert(QStringLiteral("modifiedAt"), dateToString(modifiedAt));
     return object;
@@ -225,6 +228,11 @@ Game Game::fromJson(const QJsonObject &object)
     game.playtimeSeconds = static_cast<qint64>(object.value(QStringLiteral("playtimeSeconds")).toDouble());
     game.lastPlayed = dateFromString(object.value(QStringLiteral("lastPlayed")).toString());
     game.favorite = object.value(QStringLiteral("favorite")).toBool(false);
+    QStringList storedCategories;
+    const QJsonArray categoryArray = object.value(QStringLiteral("categories")).toArray();
+    for (const QJsonValue &value : categoryArray)
+        storedCategories.append(value.toString());
+    game.categories = categoriesFromText(storedCategories.join(QLatin1Char(',')));
     game.addedAt = dateFromString(object.value(QStringLiteral("addedAt")).toString());
     game.modifiedAt = dateFromString(object.value(QStringLiteral("modifiedAt")).toString());
     return game;
@@ -438,6 +446,37 @@ AppSettings AppSettings::fromJson(const QJsonObject &object)
             settings.hiddenRunners.append(runner);
     }
     return settings;
+}
+
+QStringList categoriesFromText(const QString &text, const QStringList &known)
+{
+    QStringList result;
+    const QStringList parts = text.split(QLatin1Char(','), Qt::SkipEmptyParts);
+    for (const QString &part : parts) {
+        QString name = part.simplified();
+        for (const QString &existing : known) {
+            if (existing.compare(name, Qt::CaseInsensitive) == 0)
+                name = existing;
+        }
+        if (!name.isEmpty() && !result.contains(name, Qt::CaseInsensitive))
+            result.append(name);
+    }
+    return result;
+}
+
+QStringList categoriesInUse(const QList<Game> &games)
+{
+    QStringList result;
+    for (const Game &game : games) {
+        for (const QString &category : game.categories) {
+            if (!result.contains(category, Qt::CaseInsensitive))
+                result.append(category);
+        }
+    }
+    std::sort(result.begin(), result.end(), [](const QString &left, const QString &right) {
+        return QString::localeAwareCompare(left, right) < 0;
+    });
+    return result;
 }
 
 QString formatPlaytime(qint64 seconds)

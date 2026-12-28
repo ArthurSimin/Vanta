@@ -451,6 +451,19 @@ void Sidebar::rebuild()
     }
     sections[QStringLiteral("library")].append(recent);
 
+    for (const QString &category : categoriesInUse(m_games)) {
+        RowSpec row;
+        row.id = QStringLiteral("category.") + category;
+        row.label = category;
+        row.icon = glyphIcons(Glyph::Folder).first;
+        row.selectedIcon = glyphIcons(Glyph::Folder).second;
+        for (const Game &game : m_games) {
+            if (game.categories.contains(category, Qt::CaseInsensitive))
+                ++row.count;
+        }
+        sections[QStringLiteral("categories")].append(row);
+    }
+
     QMap<QString, int> sourceCounts;
     QMap<RunnerType, int> runnerCounts;
     QMap<Platform, int> platformCounts;
@@ -558,6 +571,7 @@ void Sidebar::rebuild()
 
     const QList<QPair<QString, QString>> groupOrder = {
         {QStringLiteral("library"), Vanta::tr("Library")},
+        {QStringLiteral("categories"), Vanta::tr("Categories")},
         {QStringLiteral("sources"), Vanta::tr("Sources")},
         {QStringLiteral("runners"), Vanta::tr("Runners")},
         {QStringLiteral("platforms"), Vanta::tr("Platforms")},

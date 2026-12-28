@@ -57,6 +57,21 @@ private slots:
         QCOMPARE(kept.size(), 1);
     }
 
+    void categoriesKeepOneSpelling()
+    {
+        const QStringList known = {QStringLiteral("Co-op")};
+        QCOMPARE(categoriesFromText(QStringLiteral(" RPG,, co-op ,rpg,  Long   name "), known),
+                 QStringList({QStringLiteral("RPG"), QStringLiteral("Co-op"), QStringLiteral("Long name")}));
+
+        Game first = Game::create();
+        first.categories = QStringList{QStringLiteral("RPG"), QStringLiteral("Action")};
+        Game second = Game::create();
+        second.categories = QStringList{QStringLiteral("rpg")};
+        QCOMPARE(categoriesInUse({first, second}),
+                 QStringList({QStringLiteral("Action"), QStringLiteral("RPG")}));
+        QCOMPARE(Game::fromJson(first.toJson()).categories, first.categories);
+    }
+
     void settingsRoundTrip()
     {
         AppSettings settings;

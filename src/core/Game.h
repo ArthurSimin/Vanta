@@ -58,6 +58,9 @@ struct Game
     qint64 playtimeSeconds = 0;
     QDateTime lastPlayed;
     bool favorite = false;
+    // Names the user made up. Kept in the order they were given, without
+    // duplicates that differ only in case.
+    QStringList categories;
     QDateTime addedAt;
     QDateTime modifiedAt;
 
@@ -185,6 +188,12 @@ struct AppSettings
     QJsonObject toJson() const;
     static AppSettings fromJson(const QJsonObject &object);
 };
+
+// Splits "RPG, co-op" into clean names. A name that `known` already has in
+// another case takes that spelling, so one category cannot end up as two.
+QStringList categoriesFromText(const QString &text, const QStringList &known = {});
+// Every category in use, sorted for display.
+QStringList categoriesInUse(const QList<Game> &games);
 
 QString formatPlaytime(qint64 seconds);
 QString formatLastPlayed(const QDateTime &dateTime);

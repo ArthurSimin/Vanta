@@ -153,7 +153,7 @@ bool QuickAdd::applyWindowsDefaults(Game &game, const AppSettings &settings,
             if (RunnerDetector::validateWine(settings.defaultWinePath)) {
                 game.runnerPath = settings.defaultWinePath;
             } else if (notes) {
-                notes->append(Vanta::tr("The default Wine build is missing (%1), so the system Wine is used.")
+                notes->append(Vanta::tr("The default Wine build is missing (%1), so the custom or system Wine is used.")
                                   .arg(settings.defaultWinePath));
             }
         }

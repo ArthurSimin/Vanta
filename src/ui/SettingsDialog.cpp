@@ -251,6 +251,7 @@ void SettingsDialog::buildUi()
     wineLayout->setSpacing(7);
     m_winePathEdit = new QLineEdit(wineRow);
     m_winePathEdit->setPlaceholderText(Vanta::tr("Optional custom Wine executable or build folder"));
+    connect(m_winePathEdit, &QLineEdit::editingFinished, this, &SettingsDialog::refreshDefaultBuilds);
     wineLayout->addWidget(m_winePathEdit, 1);
     auto *wineBrowse = new QPushButton(Vanta::tr("Browse…"), wineRow);
     wineBrowse->setCursor(Qt::PointingHandCursor);
@@ -637,8 +638,10 @@ void SettingsDialog::browseWine()
 {
     const QString file = QFileDialog::getOpenFileName(this, Vanta::tr("Select a Wine executable"),
                                                       m_winePathEdit->text(), QStringLiteral("All files (*)"));
-    if (!file.isEmpty())
-        m_winePathEdit->setText(file);
+    if (file.isEmpty())
+        return;
+    m_winePathEdit->setText(file);
+    refreshDefaultBuilds();
 }
 
 void SettingsDialog::addProtonPath()

@@ -36,8 +36,10 @@ signals:
     void saveError(const QString &message);
 
 private:
-    bool saveLibrary();
-    bool saveSettings();
+    // Neither reports the error itself: the handler can open a dialog, and the
+    // change has to be rolled back before other code runs.
+    bool saveLibrary(QString *error) const;
+    bool saveSettings(QString *error) const;
 
     Storage &m_storage;
     QList<Game> m_games;

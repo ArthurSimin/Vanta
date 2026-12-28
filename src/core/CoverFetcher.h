@@ -107,6 +107,8 @@ private:
     void requestGrids(const QString &gameId, const QString &steamGridId, const QString &matchedName);
     void downloadImage(const QString &gameId, const QString &imageUrl, bool fallBackToGrids = false);
     void queueNextFetch();
+    // Puts an automatic fetch that is about to be interrupted back in line.
+    void requeueActiveFetch(const QString &interruptingGameId);
     void emitFailed(const QString &gameId, const QString &message);
     void emitFinished(const QString &gameId, const QString &coverPath);
     bool offerSteamArtOnly(const QString &gameId, const QString &matchedName);

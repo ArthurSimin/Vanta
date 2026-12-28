@@ -24,6 +24,7 @@ LibraryImportDialog::LibraryImportDialog(GameLibrary *library, ThemeManager *the
 
     buildUi();
     populateGames();
+    connect(m_tree, &QTreeWidget::itemChanged, this, &LibraryImportDialog::updateImportButton);
     if (m_theme)
         connect(m_theme, &ThemeManager::themeChanged, this, &LibraryImportDialog::refreshIcons);
     refreshIcons();
@@ -154,26 +155,32 @@ void LibraryImportDialog::populateGames()
                  QString::number(newCount),
                  QString::number(alreadyInCount)));
 
-    m_importButton->setEnabled(newCount > 0);
-    m_importButton->setText(Vanta::tr("Port %1 games to Vanta").arg(newCount));
+    updateImportButton();
 }
 
-void LibraryImportDialog::selectAll(bool select)
+// The button names the number of ticked games, so it follows every tick.
+void LibraryImportDialog::updateImportButton()
 {
     int checkedCount = 0;
     for (int i = 0; i < m_tree->topLevelItemCount(); ++i) {
-        auto *item = m_tree->topLevelItem(i);
-        const int index = item->data(0, Qt::UserRole).toInt();
-        if (index >= 0 && index < m_candidates.size() && !m_candidates.at(index).alreadyInLibrary) {
-            item->setCheckState(0, select ? Qt::Checked : Qt::Unchecked);
-            if (select)
-                ++checkedCount;
-        }
+        if (m_tree->topLevelItem(i)->checkState(0) == Qt::Checked)
+            ++checkedCount;
     }
     m_importButton->setEnabled(checkedCount > 0);
     m_importButton->setText(checkedCount > 0
         ? Vanta::tr("Port %1 games to Vanta").arg(checkedCount)
         : Vanta::tr("Port selected games"));
+}
+
+void LibraryImportDialog::selectAll(bool select)
+{
+    for (int i = 0; i < m_tree->topLevelItemCount(); ++i) {
+        auto *item = m_tree->topLevelItem(i);
+        const int index = item->data(0, Qt::UserRole).toInt();
+        if (index >= 0 && index < m_candidates.size() && !m_candidates.at(index).alreadyInLibrary)
+            item->setCheckState(0, select ? Qt::Checked : Qt::Unchecked);
+    }
+    updateImportButton();
 }
 
 void LibraryImportDialog::importSelected()

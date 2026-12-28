@@ -344,7 +344,9 @@ QList<ThunderstoreVersion> Thunderstore::resolveDependencies(const ThunderstoreP
         byKey.insert(package.fullName.toLower(), &package);
 
     QList<ThunderstoreVersion> ordered;
-    QSet<QString> visited;
+    // The root is already being installed, so a dependency cycle that leads back
+    // to it must not add it a second time.
+    QSet<QString> visited{root.fullName.toLower()};
 
     std::function<void(const ThunderstoreVersion &)> visit = [&](const ThunderstoreVersion &version) {
         for (const QString &text : version.dependencies) {
@@ -500,8 +502,13 @@ void Thunderstore::handleReply(QNetworkReply *reply)
     const QByteArray payload = reply->readAll();
     reply->deleteLater();
 
-    if (error == QNetworkReply::OperationCanceledError)
+    // cancel() detaches the reply before aborting it, so a cancelled operation
+    // that still arrives here is the transfer timeout, which older Qt 6 releases
+    // report this way. Returning quietly would leave the dialog waiting forever.
+    if (error == QNetworkReply::OperationCanceledError) {
+        emit failed(context, Vanta::tr("Thunderstore stopped responding. Try again in a moment."));
         return;
+    }
 
     if (error != QNetworkReply::NoError || status >= 400) {
         emit failed(context, describeFailure(status, payload, errorText, context));

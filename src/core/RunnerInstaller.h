@@ -82,6 +82,7 @@ private:
     void startDownload(const QString &url, const QString &name, qint64 expectedSize);
     void handleDownloadFinished(QNetworkReply *reply);
     void beginExtraction();
+    void extractArchive(const QString &tar);
     void handleExtractionFinished(int exitCode, QProcess::ExitStatus status);
     bool commitExtraction(QString *error);
     void startPackageInstall();
@@ -106,6 +107,9 @@ private:
     QString m_releaseTag;
     QString m_extractionRoot;
     QString m_stagingRoot;
+    // The launcher of the build being installed, relative to the staging folder
+    // and, after the move, to the runner folder.
+    QString m_installedRunner;
     QString m_processOutput;
     qint64 m_expectedSize = -1;
     bool m_cancelRequested = false;

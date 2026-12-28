@@ -27,6 +27,10 @@ public:
     Game resultGame() const { return m_game; }
     bool isAdding() const { return m_adding; }
 
+signals:
+    // Profiles are stored at once: they stay useful when this game is not saved.
+    void profilesChanged(const QList<ConfigProfile> &profiles);
+
 private:
     void buildGeneralTab();
     void buildRunnerTab();
@@ -34,6 +38,12 @@ private:
     void buildOnlineFixTab();
     void buildEnvironmentTab();
     void loadFromGame();
+    // The part of the form a profile covers, in both directions.
+    void loadRunnerFields(const Game &game);
+    Game runnerFieldsFromForm() const;
+    void refreshProfiles();
+    void applyChosenProfile();
+    void saveAsProfile();
     void updateRunnerUi();
     void updateToolsUi();
     void populateBuildCombo(RunnerType runner);
@@ -72,6 +82,8 @@ private:
     QList<CoverArt> m_pendingArtworks;
     QCheckBox *m_favoriteCheck = nullptr;
 
+    QComboBox *m_profileCombo = nullptr;
+    QPushButton *m_saveProfileButton = nullptr;
     QComboBox *m_runnerCombo = nullptr;
     QComboBox *m_platformCombo = nullptr;
     QComboBox *m_runnerBuildCombo = nullptr;

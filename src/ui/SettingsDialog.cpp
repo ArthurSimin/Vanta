@@ -314,6 +314,12 @@ void SettingsDialog::buildUi()
                   "afterwards. Native Linux games run directly."),
         adding));
 
+    m_defaultProfileCombo = new QComboBox(adding);
+    m_defaultProfileCombo->setObjectName(QStringLiteral("defaultProfileCombo"));
+    connect(m_defaultProfileCombo, QOverload<int>::of(&QComboBox::currentIndexChanged), this,
+            &SettingsDialog::updateDefaultsEnabled);
+    addingForm->addRow(Vanta::tr("Default profile"), m_defaultProfileCombo);
+
     m_defaultRunnerCombo = new QComboBox(adding);
     m_defaultRunnerCombo->setObjectName(QStringLiteral("defaultRunnerCombo"));
     for (RunnerType runner : {RunnerType::Proton, RunnerType::Wine})
@@ -345,6 +351,22 @@ void SettingsDialog::buildUi()
     addingForm->addRow(UiHelp::helpLabel(
         Vanta::tr("umu-launcher, GameMode, MangoHud and gamescope have their own defaults in the Tools tab. "
                   "Games you already added keep their settings."),
+        adding));
+    m_profileList = new QListWidget(adding);
+    m_profileList->setObjectName(QStringLiteral("profileList"));
+    m_profileList->setMaximumHeight(110);
+    addingForm->addRow(Vanta::tr("Profiles"), m_profileList);
+    m_removeProfileButton = new QPushButton(Vanta::tr("Remove profile"), adding);
+    m_removeProfileButton->setCursor(Qt::PointingHandCursor);
+    m_removeProfileButton->setAutoDefault(false);
+    UiHelp::makeFlat(m_removeProfileButton);
+    connect(m_removeProfileButton, &QPushButton::clicked, this, &SettingsDialog::removeSelectedProfile);
+    connect(m_profileList, &QListWidget::currentRowChanged, this,
+            [this](int row) { m_removeProfileButton->setEnabled(row >= 0); });
+    addingForm->addRow(QString(), m_removeProfileButton);
+    addingForm->addRow(UiHelp::helpLabel(
+        Vanta::tr("A profile is a named set of runner, options, tools and environment variables. Save one from "
+                  "the Runner tab of any Windows game."),
         adding));
     tabs->addTab(scrollPage(adding, tabs), Vanta::tr("Adding games"));
 
@@ -553,6 +575,7 @@ void SettingsDialog::loadFromSettings()
     m_defaultWaylandCheck->setChecked(m_settings.defaultNativeWayland);
     m_defaultWineD3DCheck->setChecked(m_settings.defaultWineD3D);
     refreshDefaultBuilds();
+    refreshProfiles();
 
     m_defaultUmuCheck->setChecked(m_settings.defaultUmu);
     m_defaultGameModeCheck->setChecked(m_settings.defaultGameMode);
@@ -616,6 +639,7 @@ void SettingsDialog::saveAndAccept()
     m_settings.customProtonPaths = protons;
 
     m_settings.defaultWindowsRunner = static_cast<RunnerType>(m_defaultRunnerCombo->currentData().toInt());
+    m_settings.defaultProfile = m_defaultProfileCombo->currentData().toString();
     m_settings.defaultProtonPath = m_defaultProtonChoice;
     m_settings.defaultWinePath = m_defaultWineChoice;
     m_settings.defaultSteamOverlay = m_defaultOverlayCheck->isChecked();
@@ -760,11 +784,46 @@ void SettingsDialog::refreshDefaultBuilds()
     }
     m_defaultBuildCombo->setCurrentIndex(index);
 
+    updateDefaultsEnabled();
+}
+
+void SettingsDialog::updateDefaultsEnabled()
+{
+    const bool single = m_defaultProfileCombo->currentData().toString().isEmpty();
+    const bool proton =
+        static_cast<RunnerType>(m_defaultRunnerCombo->currentData().toInt()) == RunnerType::Proton;
+    m_defaultRunnerCombo->setEnabled(single);
+    m_defaultBuildCombo->setEnabled(single);
     for (QCheckBox *check : {m_defaultOverlayCheck, m_defaultSteamRuntimeCheck,
                              m_defaultWaylandCheck, m_defaultWineD3DCheck}) {
+        // The first build refresh runs while the page is still being built.
         if (check)
-            check->setEnabled(!wine);
+            check->setEnabled(single && proton);
     }
+}
+
+void SettingsDialog::refreshProfiles()
+{
+    m_defaultProfileCombo->clear();
+    m_defaultProfileCombo->addItem(Vanta::tr("None — use the choices below"), QString());
+    m_profileList->clear();
+    for (const ConfigProfile &profile : m_settings.profiles) {
+        m_defaultProfileCombo->addItem(profile.name, profile.name);
+        m_profileList->addItem(profile.name);
+    }
+    const int index = m_defaultProfileCombo->findData(m_settings.defaultProfile);
+    m_defaultProfileCombo->setCurrentIndex(index >= 0 ? index : 0);
+    m_removeProfileButton->setEnabled(m_profileList->currentRow() >= 0);
+}
+
+void SettingsDialog::removeSelectedProfile()
+{
+    const int row = m_profileList->currentRow();
+    if (row < 0 || row >= m_settings.profiles.size())
+        return;
+    m_settings.defaultProfile = m_defaultProfileCombo->currentData().toString();
+    m_settings.profiles.removeAt(row);
+    refreshProfiles();
 }
 
 void SettingsDialog::refreshRunnerSummary()

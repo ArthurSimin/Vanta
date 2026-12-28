@@ -109,6 +109,45 @@ QString comparablePath(const QString &path)
     return canonical.isEmpty() ? QDir::cleanPath(info.absoluteFilePath()) : canonical;
 }
 
+// Turns the runner path a default or profile asks for into one that exists.
+bool resolveBuild(Game &game, const AppSettings &settings, QString *error, QStringList *notes)
+{
+    const QString wanted = game.runnerPath;
+    if (game.runner == RunnerType::Wine) {
+        if (!wanted.isEmpty() && RunnerDetector::validateWine(wanted))
+            return true;
+        // An empty path is resolved to the custom or system Wine at launch.
+        game.runnerPath.clear();
+        if (RunnerDetector::wineExecutable(settings).isEmpty()) {
+            if (error)
+                *error = Vanta::tr("Wine was not found. Install it with Download runners in the main menu, or "
+                                   "choose Proton in Settings → Adding games.");
+            return false;
+        }
+        if (!wanted.isEmpty() && notes) {
+            notes->append(Vanta::tr("The chosen Wine build is missing (%1), so the custom or system Wine is used.")
+                              .arg(wanted));
+        }
+        return true;
+    }
+
+    if (!wanted.isEmpty() && RunnerDetector::validateProton(wanted))
+        return true;
+    game.runnerPath = QuickAdd::automaticProtonPath(settings);
+    if (game.runnerPath.isEmpty()) {
+        if (error)
+            *error = Vanta::tr("No Proton build was found. Install one with Download runners in the main menu, "
+                               "or choose Wine in Settings → Adding games.");
+        return false;
+    }
+    if (!wanted.isEmpty() && notes) {
+        notes->append(Vanta::tr("The chosen Proton build is missing (%1), so %2 is used.")
+                          .arg(wanted,
+                               QFileInfo(RunnerDetector::protonBaseDirectory(game.runnerPath)).fileName()));
+    }
+    return true;
+}
+
 } // namespace
 
 bool QuickAdd::needsWindowsRunner(const QString &path)
@@ -140,52 +179,25 @@ QString QuickAdd::automaticProtonPath(const AppSettings &settings)
 bool QuickAdd::applyWindowsDefaults(Game &game, const AppSettings &settings,
                                     QString *error, QStringList *notes)
 {
+    if (const ConfigProfile *profile = settings.profile(settings.defaultProfile))
+        return applyProfile(game, *profile, settings, error, notes);
+
+    const bool wine = settings.defaultWindowsRunner == RunnerType::Wine;
     game.platform = Platform::Windows;
     game.wineD3D = settings.defaultWineD3D;
     game.nativeWayland = settings.defaultNativeWayland;
     game.steamOverlay = settings.defaultSteamOverlay;
     game.useSteamRuntime = settings.defaultSteamRuntime;
+    game.runner = wine ? RunnerType::Wine : RunnerType::Proton;
+    game.runnerPath = wine ? settings.defaultWinePath : settings.defaultProtonPath;
+    return resolveBuild(game, settings, error, notes);
+}
 
-    if (settings.defaultWindowsRunner == RunnerType::Wine) {
-        game.runner = RunnerType::Wine;
-        game.runnerPath.clear();
-        if (!settings.defaultWinePath.isEmpty()) {
-            if (RunnerDetector::validateWine(settings.defaultWinePath)) {
-                game.runnerPath = settings.defaultWinePath;
-            } else if (notes) {
-                notes->append(Vanta::tr("The default Wine build is missing (%1), so the custom or system Wine is used.")
-                                  .arg(settings.defaultWinePath));
-            }
-        }
-        if (game.runnerPath.isEmpty() && RunnerDetector::wineExecutable(settings).isEmpty()) {
-            if (error)
-                *error = Vanta::tr("Wine was not found. Install it with Download runners in the main menu, or "
-                                   "choose Proton in Settings → Adding games.");
-            return false;
-        }
-        return true;
-    }
-
-    game.runner = RunnerType::Proton;
-    game.runnerPath.clear();
-    const bool configured = !settings.defaultProtonPath.isEmpty();
-    if (configured && RunnerDetector::validateProton(settings.defaultProtonPath)) {
-        game.runnerPath = settings.defaultProtonPath;
-        return true;
-    }
-    game.runnerPath = automaticProtonPath(settings);
-    if (game.runnerPath.isEmpty()) {
-        if (error)
-            *error = Vanta::tr("No Proton build was found. Install one with Download runners in the main menu, "
-                               "or choose Wine in Settings → Adding games.");
-        return false;
-    }
-    if (configured && notes) {
-        notes->append(Vanta::tr("The default Proton build is missing (%1), so %2 is used.")
-                          .arg(settings.defaultProtonPath,
-                               QFileInfo(RunnerDetector::protonBaseDirectory(game.runnerPath)).fileName()));
-    }
-    return true;
+bool QuickAdd::applyProfile(Game &game, const ConfigProfile &profile, const AppSettings &settings,
+                            QString *error, QStringList *notes)
+{
+    profile.applyTo(game);
+    return resolveBuild(game, settings, error, notes);
 }
 
 QString QuickAdd::suggestedName(const QString &executable)

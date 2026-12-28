@@ -6,6 +6,7 @@
 #include <QColor>
 #include <QDateTime>
 #include <QJsonObject>
+#include <QList>
 #include <QMap>
 #include <QString>
 #include <QStringList>
@@ -88,6 +89,34 @@ struct Game
     static Game create();
 };
 
+// A named set of runner choices that can be put on any Windows game. It only
+// holds what is not specific to one game, so no paths into a game folder, no
+// prefix and no DLL overrides.
+struct ConfigProfile
+{
+    QString name;
+    RunnerType runner = RunnerType::Proton;
+    // Empty follows the newest Proton build, or the custom or system Wine.
+    QString runnerPath;
+    bool wineD3D = false;
+    bool nativeWayland = false;
+    bool steamOverlay = true;
+    bool useSteamRuntime = false;
+    ToolToggle umuToggle = ToolToggle::UseDefault;
+    ToolToggle gameModeToggle = ToolToggle::UseDefault;
+    ToolToggle mangoHudToggle = ToolToggle::UseDefault;
+    ToolToggle gamescopeToggle = ToolToggle::UseDefault;
+    QString gamescopeArguments;
+    QMap<QString, QString> environment;
+
+    static ConfigProfile fromGame(const QString &name, const Game &game);
+    // Environment variables are added to the game's own; everything else is
+    // replaced. The runner path is copied as it is, without checking it.
+    void applyTo(Game &game) const;
+    QJsonObject toJson() const;
+    static ConfigProfile fromJson(const QJsonObject &object);
+};
+
 struct AppSettings
 {
     ThemeChoice theme = ThemeChoice::System;
@@ -138,6 +167,13 @@ struct AppSettings
     bool defaultNativeWayland = false;
     bool defaultSteamOverlay = true;
     bool defaultSteamRuntime = false;
+
+    QList<ConfigProfile> profiles;
+    // Name of the profile new Windows games start with. It takes the place of
+    // the individual defaults above; empty uses those.
+    QString defaultProfile;
+    // Null when no profile has this name.
+    const ConfigProfile *profile(const QString &name) const;
 
     // Persisted filter list. `hideNeedsAttention` removes the games the scan
     // flagged from every view, and `hiddenRunners` holds the display name of

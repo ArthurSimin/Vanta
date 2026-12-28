@@ -44,6 +44,10 @@ private:
     void refreshRunnerSummary();
     void refreshToolsUi();
     void refreshDefaultBuilds();
+    void refreshProfiles();
+    void removeSelectedProfile();
+    // The single defaults only count while no profile is chosen.
+    void updateDefaultsEnabled();
     // The settings with the runner paths as they are typed right now, so the
     // build lists follow edits that were not saved yet.
     AppSettings runnerProbe() const;
@@ -74,6 +78,9 @@ private:
     QListWidget *m_protonList = nullptr;
     QLabel *m_runnerSummary = nullptr;
     QComboBox *m_wineLogCombo = nullptr;
+    QComboBox *m_defaultProfileCombo = nullptr;
+    QListWidget *m_profileList = nullptr;
+    QPushButton *m_removeProfileButton = nullptr;
     QComboBox *m_defaultRunnerCombo = nullptr;
     QComboBox *m_defaultBuildCombo = nullptr;
     // Remembered per runner, so switching the runner back and forth in the

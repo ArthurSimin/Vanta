@@ -1170,6 +1170,7 @@ void MainWindow::scanLibrary(bool force)
 void MainWindow::openAddDialog()
 {
     AddEditDialog dialog(Game::create(), true, m_library.settings(), &m_theme, this);
+    connect(&dialog, &AddEditDialog::profilesChanged, this, &MainWindow::storeProfiles);
     if (dialog.exec() != QDialog::Accepted)
         return;
     Game game = dialog.resultGame();
@@ -1403,6 +1404,7 @@ void MainWindow::openEditDialog(const QString &gameId)
     if (!found)
         return;
     AddEditDialog dialog(game, false, m_library.settings(), &m_theme, this);
+    connect(&dialog, &AddEditDialog::profilesChanged, this, &MainWindow::storeProfiles);
     if (dialog.exec() != QDialog::Accepted)
         return;
     Game updated = dialog.resultGame();
@@ -1415,6 +1417,32 @@ void MainWindow::openEditDialog(const QString &gameId)
     setStatusMessage(Vanta::tr("Saved %1.").arg(updated.name));
     if (m_library.settings().automaticScanning)
         scanGame(gameId, false);
+}
+
+void MainWindow::storeProfiles(const QList<ConfigProfile> &profiles)
+{
+    AppSettings settings = m_library.settings();
+    settings.profiles = profiles;
+    m_library.updateSettings(settings);
+}
+
+void MainWindow::applyProfile(const QString &gameId, const QString &profileName)
+{
+    bool found = false;
+    Game game = m_library.gameById(gameId, &found);
+    const ConfigProfile *profile = m_library.settings().profile(profileName);
+    if (!found || !profile)
+        return;
+    QString error;
+    QStringList notes;
+    if (!QuickAdd::applyProfile(game, *profile, m_library.settings(), &error, &notes)) {
+        warn(error);
+        return;
+    }
+    if (!m_library.updateGame(game))
+        return;
+    notes.prepend(Vanta::tr("Applied the profile “%1” to %2.").arg(profileName, game.name));
+    setStatusMessage(notes.join(QLatin1Char(' ')), 9000);
 }
 
 void MainWindow::openDetailsDialog(const QString &gameId)
@@ -1875,6 +1903,14 @@ void MainWindow::showContextMenu(const QString &gameId, const QPoint &globalPosi
     if (runnerIsWineLike(game.runner)) {
         auto *prefixAction = menu.addAction(Vanta::tr("Open prefix folder"));
         connect(prefixAction, &QAction::triggered, this, [this, gameId] { openGamePrefix(gameId); });
+    }
+    if (game.platform == Platform::Windows && !m_library.settings().profiles.isEmpty()) {
+        QMenu *profileMenu = menu.addMenu(Vanta::tr("Apply profile"));
+        for (const ConfigProfile &profile : m_library.settings().profiles) {
+            const QString name = profile.name;
+            auto *action = profileMenu->addAction(UiHelp::menuText(name));
+            connect(action, &QAction::triggered, this, [this, gameId, name] { applyProfile(gameId, name); });
+        }
     }
     QMenu *shortcutMenu = menu.addMenu(Vanta::tr("Create shortcut"));
     auto *menuShortcut = shortcutMenu->addAction(Vanta::tr("In the application menu"));

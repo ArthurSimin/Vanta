@@ -230,6 +230,76 @@ Game Game::fromJson(const QJsonObject &object)
     return game;
 }
 
+ConfigProfile ConfigProfile::fromGame(const QString &name, const Game &game)
+{
+    ConfigProfile profile;
+    profile.name = name;
+    profile.runner = game.runner == RunnerType::Wine ? RunnerType::Wine : RunnerType::Proton;
+    profile.runnerPath = game.runnerPath;
+    profile.wineD3D = game.wineD3D;
+    profile.nativeWayland = game.nativeWayland;
+    profile.steamOverlay = game.steamOverlay;
+    profile.useSteamRuntime = game.useSteamRuntime;
+    profile.umuToggle = game.umuToggle;
+    profile.gameModeToggle = game.gameModeToggle;
+    profile.mangoHudToggle = game.mangoHudToggle;
+    profile.gamescopeToggle = game.gamescopeToggle;
+    profile.gamescopeArguments = game.gamescopeArguments;
+    profile.environment = game.environment;
+    return profile;
+}
+
+void ConfigProfile::applyTo(Game &game) const
+{
+    game.runner = runner;
+    game.platform = Platform::Windows;
+    game.runnerPath = runnerPath;
+    game.wineD3D = wineD3D;
+    game.nativeWayland = nativeWayland;
+    game.steamOverlay = steamOverlay;
+    game.useSteamRuntime = useSteamRuntime;
+    game.umuToggle = umuToggle;
+    game.gameModeToggle = gameModeToggle;
+    game.mangoHudToggle = mangoHudToggle;
+    game.gamescopeToggle = gamescopeToggle;
+    game.gamescopeArguments = gamescopeArguments;
+    for (auto it = environment.cbegin(); it != environment.cend(); ++it)
+        game.environment.insert(it.key(), it.value());
+}
+
+QJsonObject ConfigProfile::toJson() const
+{
+    // The same keys and tokens as a game, so both are read by one parser.
+    Game game;
+    applyTo(game);
+    const QJsonObject all = game.toJson();
+    QJsonObject object;
+    for (const QString &key : {QStringLiteral("runner"), QStringLiteral("runnerPath"),
+                               QStringLiteral("wineD3D"), QStringLiteral("nativeWayland"),
+                               QStringLiteral("steamOverlay"), QStringLiteral("useSteamRuntime"),
+                               QStringLiteral("umuToggle"), QStringLiteral("gameModeToggle"),
+                               QStringLiteral("mangoHudToggle"), QStringLiteral("gamescopeToggle"),
+                               QStringLiteral("gamescopeArguments"), QStringLiteral("environment")}) {
+        object.insert(key, all.value(key));
+    }
+    object.insert(QStringLiteral("name"), name);
+    return object;
+}
+
+ConfigProfile ConfigProfile::fromJson(const QJsonObject &object)
+{
+    return fromGame(object.value(QStringLiteral("name")).toString().simplified(), Game::fromJson(object));
+}
+
+const ConfigProfile *AppSettings::profile(const QString &name) const
+{
+    for (const ConfigProfile &candidate : profiles) {
+        if (!name.isEmpty() && candidate.name == name)
+            return &candidate;
+    }
+    return nullptr;
+}
+
 QJsonObject AppSettings::toJson() const
 {
     QJsonArray protons;
@@ -276,6 +346,11 @@ QJsonObject AppSettings::toJson() const
     object.insert(QStringLiteral("defaultNativeWayland"), defaultNativeWayland);
     object.insert(QStringLiteral("defaultSteamOverlay"), defaultSteamOverlay);
     object.insert(QStringLiteral("defaultSteamRuntime"), defaultSteamRuntime);
+    QJsonArray profileArray;
+    for (const ConfigProfile &entry : profiles)
+        profileArray.append(entry.toJson());
+    object.insert(QStringLiteral("profiles"), profileArray);
+    object.insert(QStringLiteral("defaultProfile"), defaultProfile);
     QJsonArray hiddenRunnersArray;
     for (const QString &runner : hiddenRunners)
         hiddenRunnersArray.append(runner);
@@ -346,6 +421,15 @@ AppSettings AppSettings::fromJson(const QJsonObject &object)
     settings.defaultNativeWayland = object.value(QStringLiteral("defaultNativeWayland")).toBool(false);
     settings.defaultSteamOverlay = object.value(QStringLiteral("defaultSteamOverlay")).toBool(true);
     settings.defaultSteamRuntime = object.value(QStringLiteral("defaultSteamRuntime")).toBool(false);
+    const QJsonArray profileArray = object.value(QStringLiteral("profiles")).toArray();
+    for (const QJsonValue &value : profileArray) {
+        const ConfigProfile entry = ConfigProfile::fromJson(value.toObject());
+        if (!entry.name.isEmpty() && !settings.profile(entry.name))
+            settings.profiles.append(entry);
+    }
+    const QString defaultProfile = object.value(QStringLiteral("defaultProfile")).toString();
+    if (settings.profile(defaultProfile))
+        settings.defaultProfile = defaultProfile;
     settings.hideNeedsAttention = object.value(QStringLiteral("hideNeedsAttention")).toBool(false);
     const QJsonArray hiddenRunnersArray = object.value(QStringLiteral("hiddenRunners")).toArray();
     for (const QJsonValue &value : hiddenRunnersArray) {

@@ -87,6 +87,8 @@ bool validateDllOverrides(const QString &text, QString *message = nullptr);
 bool parseEnvironment(const QString &text, QMap<QString, QString> *environment, QString *message = nullptr);
 QString environmentToText(const QMap<QString, QString> &environment);
 QString dataSize(qint64 bytes);
+// Text the user typed, safe for a menu: a lone & would become a mnemonic.
+QString menuText(QString text);
 void openContainingDirectory(const QString &path);
 }
 

@@ -35,6 +35,11 @@ public:
     static bool applyWindowsDefaults(Game &game, const AppSettings &settings,
                                      QString *error = nullptr, QStringList *notes = nullptr);
 
+    // Puts a profile on a game. A build that is no longer installed is replaced
+    // the way the defaults above replace theirs.
+    static bool applyProfile(Game &game, const ConfigProfile &profile, const AppSettings &settings,
+                             QString *error = nullptr, QStringList *notes = nullptr);
+
     // The Proton build used when Settings leaves the choice to Vanta: the
     // newest GE-Proton, otherwise the newest other build. Empty without Proton.
     static QString automaticProtonPath(const AppSettings &settings);

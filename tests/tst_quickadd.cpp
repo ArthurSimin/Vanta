@@ -68,6 +68,48 @@ private slots:
         QCOMPARE(result.notes.size(), 1);
     }
 
+    void defaultProfileReplacesTheSingleDefaults()
+    {
+        const QString older = m_env->addProton(QStringLiteral("GE-Proton9-27"), "1 GE-Proton9-27");
+        const QString newer = m_env->addProton(QStringLiteral("GE-Proton10-2"), "1 GE-Proton10-2");
+        const QString exe = m_env->write(QStringLiteral("lib/A/a.exe"), "MZ");
+        Game model = Game::create();
+        model.runner = RunnerType::Proton;
+        model.runnerPath = older;
+        model.nativeWayland = true;
+        model.mangoHudToggle = ToolToggle::AlwaysOn;
+        model.environment.insert(QStringLiteral("DXVK_HUD"), QStringLiteral("fps"));
+
+        AppSettings settings;
+        settings.defaultWineD3D = true;
+        settings.profiles = {ConfigProfile::fromGame(QStringLiteral("Handheld"), model)};
+        settings.defaultProfile = QStringLiteral("Handheld");
+        settings = AppSettings::fromJson(settings.toJson());
+        QCOMPARE(settings.profiles.size(), 1);
+
+        QuickAddResult result = QuickAdd::build(exe, settings);
+        QVERIFY(result.ok());
+        QCOMPARE(result.game.runnerPath, older);
+        QVERIFY(result.game.nativeWayland);
+        QVERIFY(!result.game.wineD3D);
+        QCOMPARE(result.game.mangoHudToggle, ToolToggle::AlwaysOn);
+        QCOMPARE(result.game.environment.value(QStringLiteral("DXVK_HUD")), QStringLiteral("fps"));
+
+        // Applying to a game keeps the variables that game already had.
+        Game other = Game::create();
+        other.environment.insert(QStringLiteral("OWN"), QStringLiteral("1"));
+        settings.profiles[0].runnerPath = QStringLiteral("/gone/proton");
+        QStringList notes;
+        QVERIFY(QuickAdd::applyProfile(other, settings.profiles.at(0), settings, nullptr, &notes));
+        QCOMPARE(other.environment.size(), 2);
+        QCOMPARE(other.runnerPath, newer);
+        QCOMPARE(notes.size(), 1);
+
+        // A default that names a removed profile is dropped when loading.
+        settings.profiles.clear();
+        QCOMPARE(AppSettings::fromJson(settings.toJson()).defaultProfile, QString());
+    }
+
     void handlesNativeFiles()
     {
         const QString script = m_env->write(QStringLiteral("lib/Tool/tool.sh"), "#!/bin/sh\n", true);

@@ -399,6 +399,11 @@ QString environmentToText(const QMap<QString, QString> &environment)
     return lines.join(QLatin1Char('\n'));
 }
 
+QString menuText(QString text)
+{
+    return text.replace(QLatin1Char('&'), QStringLiteral("&&"));
+}
+
 QString dataSize(qint64 bytes)
 {
     if (bytes < 0)

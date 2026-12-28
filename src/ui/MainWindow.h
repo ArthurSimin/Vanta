@@ -93,6 +93,8 @@ private:
     void fetchCoverForGame(const QString &gameId, const QString &gameName);
     void chooseCoverArt(const QString &gameId);
     void openEditDialog(const QString &gameId);
+    void storeProfiles(const QList<ConfigProfile> &profiles);
+    void applyProfile(const QString &gameId, const QString &profileName);
     void openDetailsDialog(const QString &gameId);
     void openOnlineFixDialog(const QString &gameId);
     void openModManager(const QString &gameId);

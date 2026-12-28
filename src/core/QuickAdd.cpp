@@ -221,6 +221,10 @@ QuickAddResult QuickAdd::build(const QString &path, const AppSettings &settings)
 {
     QuickAddResult result;
     const QFileInfo info(path);
+    if (info.isDir()) {
+        result.error = Vanta::tr("%1 is a folder. Choose the game's executable inside it.").arg(info.fileName());
+        return result;
+    }
     if (path.trimmed().isEmpty() || !info.isFile()) {
         result.error = Vanta::tr("The executable does not exist: %1").arg(path);
         return result;

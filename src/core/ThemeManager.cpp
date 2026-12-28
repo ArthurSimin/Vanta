@@ -347,6 +347,14 @@ QToolButton#addMenuButton {
     border-bottom-right-radius: 8px;
     padding: 0;
 }
+QLabel#dropOverlay {
+    background: %ACCENTSOFT%;
+    color: %TEXT%;
+    border: 2px dashed %ACCENT%;
+    border-radius: 14px;
+    font-size: 22px;
+    font-weight: 600;
+}
 QToolButton#addMenuButton::menu-indicator {
     image: none;
 }

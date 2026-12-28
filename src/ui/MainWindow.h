@@ -49,6 +49,9 @@ public:
 protected:
     void closeEvent(QCloseEvent *event) override;
     void changeEvent(QEvent *event) override;
+    void dragEnterEvent(QDragEnterEvent *event) override;
+    void dragLeaveEvent(QDragLeaveEvent *event) override;
+    void dropEvent(QDropEvent *event) override;
 
 private:
     void buildUi();
@@ -164,6 +167,8 @@ private:
     QLabel *m_statusLabel = nullptr;
     QLabel *m_runningLabel = nullptr;
     TutorialOverlay *m_tutorial = nullptr;
+    // Covers the window while files are dragged over it.
+    QLabel *m_dropOverlay = nullptr;
     UpdateBanner *m_updateBanner = nullptr;
     UpdateChecker m_updateChecker;
     // Set once the user dismisses the banner, so a periodic check cannot bring

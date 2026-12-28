@@ -36,9 +36,11 @@
 #include <QCloseEvent>
 #include <QDesktopServices>
 #include <QDir>
+#include <QDragEnterEvent>
 #include <QFileDialog>
 #include <QFileInfo>
 #include <QFrame>
+#include <QMimeData>
 #include <QGridLayout>
 #include <QHBoxLayout>
 #include <QLabel>
@@ -243,6 +245,16 @@ void MainWindow::buildUi()
 
     m_tutorial = new TutorialOverlay(&m_theme, central);
     m_tutorial->setGeometry(central->rect());
+
+    m_dropOverlay = new QLabel(Vanta::tr("Drop executables here to add them"), central);
+    m_dropOverlay->setObjectName(QStringLiteral("dropOverlay"));
+    m_dropOverlay->setAlignment(Qt::AlignCenter);
+    // The drag has to keep reaching the window underneath.
+    m_dropOverlay->setAttribute(Qt::WA_TransparentForMouseEvents);
+    m_dropOverlay->hide();
+    setAcceptDrops(true);
+    // A line edit takes a dropped file as text.
+    m_searchField->setAcceptDrops(false);
 }
 
 void MainWindow::buildHeader()
@@ -1268,6 +1280,50 @@ void MainWindow::openFromAnotherStart(const QStringList &files, const QString &a
         quickAddFiles(files);
 }
 
+namespace {
+QStringList droppedFiles(const QMimeData *data)
+{
+    QStringList files;
+    for (const QUrl &url : data->urls()) {
+        if (url.isLocalFile())
+            files.append(url.toLocalFile());
+    }
+    return files;
+}
+}
+
+void MainWindow::dragEnterEvent(QDragEnterEvent *event)
+{
+    if (droppedFiles(event->mimeData()).isEmpty())
+        return;
+    // Copy, whatever the source prefers: a file manager would delete the
+    // original after a move.
+    event->setDropAction(Qt::CopyAction);
+    event->accept();
+    m_dropOverlay->setGeometry(centralWidget()->rect());
+    m_dropOverlay->raise();
+    m_dropOverlay->show();
+}
+
+void MainWindow::dragLeaveEvent(QDragLeaveEvent *event)
+{
+    m_dropOverlay->hide();
+    QMainWindow::dragLeaveEvent(event);
+}
+
+void MainWindow::dropEvent(QDropEvent *event)
+{
+    m_dropOverlay->hide();
+    const QStringList files = droppedFiles(event->mimeData());
+    if (files.isEmpty())
+        return;
+    event->setDropAction(Qt::CopyAction);
+    event->accept();
+    // Adding can open a message box, and the application the files came from
+    // stays blocked until this handler returns.
+    QTimer::singleShot(0, this, [this, files] { quickAddFiles(files); });
+}
+
 void MainWindow::fetchCoverForGame(const QString &gameId, const QString &gameName)
 {
     if (!m_coverFetcher)
@@ -1532,6 +1588,8 @@ void MainWindow::retranslateUi()
         m_addButton->setText(Vanta::tr("Add game"));
         m_addButton->setToolTip(Vanta::tr("Add game (Ctrl+N)"));
     }
+    if (m_dropOverlay)
+        m_dropOverlay->setText(Vanta::tr("Drop executables here to add them"));
     if (m_addMenuButton) {
         m_addMenuButton->setToolTip(Vanta::tr("Quick add and other ways to add games"));
         m_addMenuButton->setAccessibleName(m_addMenuButton->toolTip());

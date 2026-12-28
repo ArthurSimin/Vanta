@@ -133,6 +133,27 @@ private slots:
         QVERIFY(!LibraryBackup::read(newer, &contents, &error));
     }
 
+    void rollsBackBeforeReportingAFailedSave()
+    {
+        Storage storage;
+        GameLibrary library(storage);
+        Game failed = Game::create();
+        failed.name = QStringLiteral("Failed");
+        Game late = Game::create();
+        late.name = QStringLiteral("Late");
+        QVERIFY(QDir().mkpath(storage.libraryPath() + QStringLiteral("/x")));
+        // The window shows a dialog here, during which another start can add a
+        // game once the disk is writable again.
+        connect(&library, &GameLibrary::saveError, this, [&] {
+            QVERIFY(QDir(storage.libraryPath()).removeRecursively());
+            QVERIFY(library.addGame(late));
+        });
+        QVERIFY(!library.addGame(failed));
+        QCOMPARE(library.games().size(), 1);
+        QCOMPARE(library.games().constFirst().name, QStringLiteral("Late"));
+        QCOMPARE(storage.loadLibrary().size(), 1);
+    }
+
     void failedReplaceKeepsTheLibrary()
     {
         Storage storage;

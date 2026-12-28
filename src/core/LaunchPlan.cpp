@@ -147,7 +147,8 @@ QString LaunchPlanBuilder::effectiveWinePrefix(const Game &game)
     return QDir(effectivePrefix(game)).filePath(QStringLiteral("pfx"));
 }
 
-QString LaunchPlanBuilder::wineServerFor(const Game &game, const QString &protonProgram)
+QString LaunchPlanBuilder::wineServerFor(const Game &game, const AppSettings &settings,
+                                         const QString &protonProgram)
 {
     if (game.runner == RunnerType::Proton) {
         QString base;
@@ -170,14 +171,18 @@ QString LaunchPlanBuilder::wineServerFor(const Game &game, const QString &proton
         return {};
     }
     QString wine;
-    if (!game.runnerPath.trimmed().isEmpty()) {
+    // The same fallback the launch command uses: stopping a game through another
+    // build's wineserver fails when the two versions differ.
+    const QString configuredWine = game.runnerPath.trimmed().isEmpty()
+        ? settings.customWinePath : game.runnerPath;
+    if (!configuredWine.trimmed().isEmpty()) {
         // A build folder is valid input, and its wineserver lives next to the
         // wine binary, not at the folder root.
-        const QString resolvedWine = wineExecutableInBuildFolder(game.runnerPath);
+        const QString resolvedWine = wineExecutableInBuildFolder(configuredWine);
         if (!resolvedWine.isEmpty())
             wine = QFileInfo(resolvedWine).absolutePath();
-        else if (QFileInfo(game.runnerPath).isFile())
-            wine = QFileInfo(game.runnerPath).absolutePath();
+        else if (QFileInfo(configuredWine).isFile())
+            wine = QFileInfo(configuredWine).absolutePath();
     }
     if (wine.isEmpty()) {
         const QString found = QStandardPaths::findExecutable(QStringLiteral("wine"));
@@ -330,7 +335,7 @@ LaunchPlan LaunchPlanBuilder::build(const Game &game, const AppSettings &setting
         setEnvironment(QStringLiteral("WINEPREFIX"), plan.winePrefix);
         setEnvironment(QStringLiteral("WINEDLLOVERRIDES"), overrides);
         setEnvironment(QStringLiteral("WINEDEBUG"), wineDebugValue(settings.wineLogLevel));
-        plan.wineServer = wineServerFor(game, QString());
+        plan.wineServer = wineServerFor(game, settings, QString());
     } else if (game.runner == RunnerType::Proton) {
         if (!executableInfo.exists() || !executableInfo.isFile()) {
             if (error)
@@ -455,7 +460,7 @@ LaunchPlan LaunchPlanBuilder::build(const Game &game, const AppSettings &setting
                 }
             }
         }
-        plan.wineServer = wineServerFor(game, proton);
+        plan.wineServer = wineServerFor(game, settings, proton);
     } else if (game.runner == RunnerType::Flatpak) {
         const QString flatpak = QStandardPaths::findExecutable(QStringLiteral("flatpak"));
         if (flatpak.isEmpty()) {

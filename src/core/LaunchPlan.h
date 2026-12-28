@@ -58,7 +58,8 @@ public:
                                         const QStringList &arguments, QString *error = nullptr);
     static QString effectivePrefix(const Game &game);
     static QString effectiveWinePrefix(const Game &game);
-    static QString wineServerFor(const Game &game, const QString &protonProgram);
+    static QString wineServerFor(const Game &game, const AppSettings &settings,
+                                 const QString &protonProgram);
     static QString overridePreview(const Game &game, const OnlineFixInfo &onlineFixInfo,
                                    bool includeOnlineFix, bool includeBepInEx = false);
     static QStringList splitArguments(const QString &arguments);

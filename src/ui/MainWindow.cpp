@@ -129,8 +129,10 @@ MainWindow::MainWindow(const QStringList &startupWarnings, QWidget *parent)
                     return;
                 }
                 const CoverArt chosen = picker.selectedArt();
-                if (chosen.fullUrl.isEmpty())
+                if (chosen.fullUrl.isEmpty()) {
+                    m_coverFetcher->resumeQueue();
                     return;
+                }
                 setStatusMessage(Vanta::tr("Downloading the selected artwork…"));
                 m_coverFetcher->downloadCoverArt(gameId, chosen);
             });
@@ -460,9 +462,12 @@ void MainWindow::connectSignals()
         bool found = false;
         Game game = m_library.gameById(gameId, &found);
         if (found) {
+            // The start-up scan mostly returns cached results. Saving those
+            // would rewrite the whole library once per game for nothing.
+            const QJsonObject before = game.toJson();
             GameScanner::applyResultToGame(game, result);
-            game.modifiedAt = QDateTime::currentDateTime();
-            m_library.updateGame(game);
+            if (game.toJson() != before)
+                m_library.updateGame(game);
         }
         refreshStatus();
     });
@@ -563,6 +568,9 @@ void MainWindow::restoreState()
 
     if (settings.rememberSidebarSelection && !settings.lastSidebarItem.isEmpty())
         m_filterId = settings.lastSidebarItem;
+    // Source, runner and platform rows only exist once the sidebar knows the
+    // games, so checking earlier would discard every remembered one.
+    m_sidebar->setGames(m_library.games());
     if (m_sidebar->targetFor(m_filterId) == nullptr)
         m_filterId = QStringLiteral("library.games");
     m_sidebar->setCurrentItem(m_filterId);
@@ -614,6 +622,10 @@ void MainWindow::refreshSidebar()
     if (!m_sidebar)
         return;
     m_sidebar->setGames(m_library.games());
+    // The row disappears with its last game. Keeping the filter would show an
+    // empty list under a sidebar that highlights All games.
+    if (m_sidebar->targetFor(m_filterId) == nullptr)
+        m_filterId = QStringLiteral("library.games");
     m_sidebar->setCurrentItem(m_filterId);
 }
 
@@ -993,7 +1005,9 @@ bool MainWindow::matchesFilter(const Game &game) const
         return game.lastPlayed >= QDateTime::currentDateTime().addDays(-30);
     }
     if (m_filterId.startsWith(QStringLiteral("source.")))
-        return game.source.compare(m_filterId.mid(7), Qt::CaseInsensitive) == 0;
+        // The sidebar counts a game without a source as Manual.
+        return (game.source.isEmpty() ? QStringLiteral("Manual") : game.source)
+                   .compare(m_filterId.mid(7), Qt::CaseInsensitive) == 0;
     if (m_filterId.startsWith(QStringLiteral("runner.")))
         return runnerName(game.runner) == m_filterId.mid(7);
     if (m_filterId.startsWith(QStringLiteral("platform.")))
@@ -1012,21 +1026,19 @@ void MainWindow::sortGames(QList<Game> &games) const
 {
     const AppSettings &settings = m_library.settings();
     const bool ascending = settings.ascending;
-    auto compare = [settings](const Game &left, const Game &right) {
-        switch (settings.sortMode) {
-        case SortMode::LastPlayed:
-            return left.lastPlayed < right.lastPlayed;
-        case SortMode::Playtime:
-            return left.playtimeSeconds < right.playtimeSeconds;
-        case SortMode::Name:
-            break;
-        }
-        return QString::localeAwareCompare(left.name, right.name) < 0;
-    };
-    std::sort(games.begin(), games.end(), [compare, ascending](const Game &left, const Game &right) {
-        if (left.name.compare(right.name, Qt::CaseInsensitive) == 0)
-            return false;
-        return ascending ? compare(left, right) : compare(right, left);
+    const SortMode mode = settings.sortMode;
+    // Only the chosen key follows the direction. Ties fall back to the name and
+    // then the id, so equal games keep one order across refreshes instead of
+    // swapping places.
+    std::sort(games.begin(), games.end(), [mode, ascending](const Game &left, const Game &right) {
+        if (mode == SortMode::LastPlayed && left.lastPlayed != right.lastPlayed)
+            return (left.lastPlayed < right.lastPlayed) == ascending;
+        if (mode == SortMode::Playtime && left.playtimeSeconds != right.playtimeSeconds)
+            return (left.playtimeSeconds < right.playtimeSeconds) == ascending;
+        const int byName = QString::localeAwareCompare(left.name, right.name);
+        if (byName != 0)
+            return (byName < 0) == (ascending || mode != SortMode::Name);
+        return left.id < right.id;
     });
 }
 
@@ -1659,7 +1671,8 @@ OnlineFixInfo MainWindow::onlineFixInfoFor(const Game &game) const
     const QString directory = game.effectiveDirectory();
     OnlineFixInfo info;
     if (!directory.isEmpty())
-        info = OnlineFixDetector::detect(game.executable, directory);
+        info = OnlineFixDetector::detect(
+            game.executable.isEmpty() ? directory : QFileInfo(game.executable).absolutePath(), directory);
     if (!info.detected && game.fixKind != FixKind::Unknown) {
         info.detected = true;
         info.kind = game.fixKind;
@@ -1818,6 +1831,14 @@ void MainWindow::createLaunchDialog(const QString &gameId, const QString &gameNa
     connect(m_launchDialog, &LaunchProgressDialog::logRequested, this, [this, gameId](const QString &path) {
         openLogs(gameId, path);
     });
+    // A dialog left open by a failure is closed by the user. It has to go then:
+    // the next launch would otherwise report into the hidden one.
+    LaunchProgressDialog *dialog = m_launchDialog;
+    connect(dialog, &QDialog::finished, this, [this, dialog] {
+        if (m_launchDialog == dialog)
+            m_launchDialog.clear();
+        dialog->deleteLater();
+    });
     m_launchDialog->show();
 }
 
@@ -1967,10 +1988,8 @@ void MainWindow::abortLaunch(const QString &message, const QString &detail)
 
 void MainWindow::closeLaunchDialog()
 {
-    if (!m_launchDialog)
-        return;
-    m_launchDialog->finishAndClose();
-    m_launchDialog.clear();
+    if (m_launchDialog)
+        m_launchDialog->finishAndClose();
 }
 
 void MainWindow::showDiagnostics(const QString &title, const QString &message, const QString &detail)

@@ -64,9 +64,9 @@ if(COMMAND qt_standard_project_setup)
     qt_standard_project_setup()
 endif()
 
-set(VANTA_SOURCES
-    src/main.cpp
-
+# Everything below src/core, built once and shared by the application and the
+# tests. It must stay free of Widgets.
+set(VANTA_CORE_SOURCES
     src/core/Game.cpp
     src/core/Game.h
     src/core/I18n.cpp
@@ -124,6 +124,10 @@ set(VANTA_SOURCES
     src/core/UmuInstaller.cpp
     src/core/UmuInstaller.h
     src/Version.h
+)
+
+set(VANTA_SOURCES
+    src/main.cpp
 
     src/ui/AboutDialog.cpp
     src/ui/AboutDialog.h
@@ -181,31 +185,37 @@ set(VANTA_SOURCES
     resources.qrc
 )
 
-qt_add_executable(vanta
-    MANUAL_FINALIZATION
-    ${VANTA_SOURCES}
-)
-
-target_include_directories(vanta PRIVATE
+add_library(vanta_core STATIC ${VANTA_CORE_SOURCES})
+target_include_directories(vanta_core PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/src
     ${CMAKE_CURRENT_SOURCE_DIR}/src/core
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/ui
 )
-
-target_link_libraries(vanta PRIVATE
+# ThemeManager styles the QApplication, which is the one reason Widgets is
+# linked here.
+target_link_libraries(vanta_core PUBLIC
     Qt6::Widgets
     Qt6::Svg
     Qt6::Concurrent
     Qt6::Network
     ZLIB::ZLIB
 )
-
-target_compile_definitions(vanta PRIVATE
+target_compile_definitions(vanta_core PUBLIC
     QT_NO_CAST_FROM_ASCII
     QT_NO_CAST_TO_ASCII
     QT_USE_QSTRINGBUILDER
     VANTA_VERSION="${VANTA_VERSION}"
 )
+
+qt_add_executable(vanta
+    MANUAL_FINALIZATION
+    ${VANTA_SOURCES}
+)
+
+target_include_directories(vanta PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/ui
+)
+
+target_link_libraries(vanta PRIVATE vanta_core)
 
 set_target_properties(vanta PROPERTIES
     OUTPUT_NAME vanta
@@ -241,3 +251,10 @@ install(FILES README.md ONLINEFIX.md AGENTS.md LICENSE
 )
 
 qt_finalize_executable(vanta)
+
+# Off by default so a package build needs neither Qt Test nor the extra time.
+option(VANTA_BUILD_TESTS "Build the unit tests for src/core" OFF)
+if(VANTA_BUILD_TESTS)
+    enable_testing()
+    add_subdirectory(tests)
+endif()
